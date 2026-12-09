@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Now共有</title>
+<meta name="description" content="仲いい人同士で、今聞いてる音楽・今見てる動画・スマホの状態を共有するアプリ">
+<style>
+  :root{
+    --accent:#4f46e5;
+    --accent-soft:#eef2ff;
+    --text:#111827;
+    --muted:#6b7280;
+    --faint:#9ca3af;
+    --line:#e5e7eb;
+    --bg:#ffffff;
+    --bg-soft:#f9fafb;
+    --danger:#b91c1c;
+    --danger-bg:#fef2f2;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg-soft);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:15px;line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit;color:var(--text)}
+  .shell{max-width:520px;margin:0 auto;background:var(--bg);min-height:100dvh;
+    border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);padding:14px 20px;display:flex;
+    align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-weight:700;font-size:17px;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  .name-chip{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:4px 12px;font-size:13px;color:var(--muted);max-width:45vw;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .name-chip b{color:var(--text);font-weight:600}
+  main{padding:20px}
+  section{margin-bottom:32px}
+  h2{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em;
+    text-transform:uppercase;margin:0 0 12px}
+  h3{font-size:16px;margin:0 0 4px}
+  p.note{color:var(--muted);font-size:13px;margin:4px 0 12px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .input,select.input,textarea.input{width:100%;border:1px solid var(--line);
+    border-radius:var(--radius);padding:11px 12px;background:#fff;outline:none}
+  .input:focus{border-color:var(--accent)}
+  textarea.input{resize:vertical;min-height:44px}
+  .row{display:flex;gap:8px}
+  .row .input{flex:1;min-width:0}
+  .btn{border:1px solid var(--accent);background:var(--accent);color:#fff;
+    border-radius:var(--radius);padding:11px 18px;font-weight:600;white-space:nowrap}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .btn.plain{background:#fff;color:var(--text);border-color:var(--line);font-weight:500}
+  .btn.small{padding:6px 14px;font-size:13px;border-radius:999px}
+  .error{display:none;background:var(--danger-bg);color:var(--danger);
+    border:1px solid #fecaca;border-radius:var(--radius);padding:10px 12px;
+    font-size:13px;margin-bottom:16px;word-break:break-word}
+  .error.show{display:block}
+  /* ルーム一覧（罫線区切りのリスト型） */
+  .list{border-top:1px solid var(--line)}
+  .list-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#fff;border:none;border-bottom:1px solid var(--line);
+    padding:16px 4px;cursor:pointer}
+  .list-item:active{background:var(--bg-soft)}
+  .avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px}
+  .list-item .grow{flex:1;min-width:0}
+  .list-item .title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list-item .sub{font-size:12px;color:var(--faint)}
+  .chevron{color:var(--faint);flex:none}
+  .empty{padding:24px 4px;color:var(--faint);font-size:14px;border-bottom:1px solid var(--line)}
+  /* ルーム画面 */
+  .back{background:none;border:none;color:var(--accent);padding:0;font-size:14px;margin-bottom:8px}
+  .room-head{margin-bottom:8px}
+  .room-head h3{font-size:20px}
+  .invite{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:6px 0 0}
+  .invite code{background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;font-size:14px;letter-spacing:.15em;color:var(--text)}
+  .invite button{background:none;border:none;color:var(--accent);font-size:13px;padding:2px}
+  .members{font-size:12px;color:var(--faint);margin-top:4px}
+  /* 投稿フォーム */
+  .composer{border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0 24px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:6px 14px;font-size:13px;color:var(--muted)}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .meta-preview{display:none;gap:10px;align-items:center;border:1px solid var(--line);
+    border-radius:var(--radius);padding:8px;margin-bottom:12px}
+  .meta-preview.show{display:flex}
+  .meta-preview img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg-soft)}
+  .meta-preview .t{font-size:13px;font-weight:600;line-height:1.4}
+  .meta-preview .s{font-size:12px;color:var(--muted);line-height:1.4}
+  .status-line{font-size:12px;color:var(--muted);min-height:18px;margin-top:6px}
+  /* 投稿ログ */
+  .date-head{font-size:13px;font-weight:700;color:var(--muted);margin:24px 0 4px;
+    padding-bottom:6px;border-bottom:2px solid var(--line)}
+  .post{padding:14px 0;border-bottom:1px solid var(--line)}
+  .post-top{display:flex;gap:10px}
+  .post-thumb{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg-soft)}
+  .post-thumb-ph{flex:none;width:56px;height:56px;border-radius:10px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-size:22px}
+  .post-body{flex:1;min-width:0}
+  .post-kind{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.05em}
+  .post-kind .service{color:var(--faint);font-weight:600}
+  .post-title{font-weight:600;line-height:1.45;word-break:break-word}
+  .post-title a{color:var(--text)}
+  .post-title a:active{color:var(--accent)}
+  .post-sub{font-size:13px;color:var(--muted);word-break:break-word}
+  .post-meta{font-size:12px;color:var(--faint);margin-top:2px}
+  .post-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+  .mark-btn{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:5px 12px;font-size:13px;color:var(--muted)}
+  .mark-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .emoji-btn{border:1px solid transparent;background:none;border-radius:999px;
+    padding:4px 8px;font-size:14px;color:var(--muted)}
+  .emoji-btn.on{background:var(--accent-soft);border-color:var(--accent)}
+  .emoji-btn .n{font-size:12px;margin-left:2px}
+  .who{font-size:12px;color:var(--faint);margin-top:6px;word-break:break-word}
+  .who:empty{display:none}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:#111827;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+  .hidden{display:none !important}
+  footer{padding:20px;color:var(--faint);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="logo">Now<span>共有</span></div>
+    <button class="name-chip" id="nameChip" title="名前を変更">名前：<b>未設定</b></button>
+  </header>
+
+  <main>
+    <div class="error" id="globalError"></div>
+
+    <!-- ===== ホーム ===== -->
+    <div id="view-home">
+      <section id="nameSection">
+        <h2>あなたの名前</h2>
+        <p class="note">友達に表示される名前です。端末の中だけに保存されます。</p>
+        <div class="row">
+          <input class="input" id="nameInput" type="text" maxlength="30" placeholder="例：あべ" autocomplete="off">
+          <button class="btn" id="nameSaveBtn">保存</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>ルームを作る</h2>
+        <div class="row">
+          <input class="input" id="roomNameInput" type="text" maxlength="50" placeholder="ルーム名（例：いつメン）" autocomplete="off">
+          <button class="btn" id="createRoomBtn">作る</button>
+        </div>
+        <p class="note">作ると6文字の招待コードが発行されます。テーマ別ではなく、友達グループごとに分ける想定です。</p>
+      </section>
+
+      <section>
+        <h2>招待コードで参加</h2>
+        <div class="row">
+          <input class="input" id="inviteInput" type="text" maxlength="6" placeholder="招待コード（6文字）" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+          <button class="btn ghost" id="joinRoomBtn">参加</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>参加中のルーム</h2>
+        <div class="list" id="roomList"></div>
+      </section>
+    </div>
+
+    <!-- ===== ルーム ===== -->
+    <div id="view-room" class="hidden">
+      <button class="back" id="backBtn">← ルーム一覧へ</button>
+      <div class="room-head">
+        <h3 id="roomTitle">ルーム</h3>
+        <div class="invite">招待コード <code id="roomCode">------</code><button id="copyCodeBtn">コピー</button></div>
+        <div class="members" id="roomMembers"></div>
+      </div>
+
+      <div class="composer">
+        <div class="tabs" id="kindTabs">
+          <button class="tab active" data-kind="music">🎵 音楽</button>
+          <button class="tab" data-kind="video">📺 動画</button>
+          <button class="tab" data-kind="web">🌐 サイト</button>
+          <button class="tab" data-kind="phone">📱 スマホ状態</button>
+        </div>
+
+        <div id="urlBlock">
+          <div class="field">
+            <label id="urlLabel" for="postUrl">リンク（YouTube / Spotify / Apple Music など）</label>
+            <div class="row">
+              <input class="input" id="postUrl" type="url" placeholder="https://…" autocomplete="off">
+              <button class="btn plain" id="fetchMetaBtn" type="button">読み取る</button>
+            </div>
+            <div class="status-line" id="fetchStatus"></div>
+          </div>
+          <div class="meta-preview" id="metaPreview">
+            <img id="metaImg" alt="">
+            <div><div class="t" id="metaTitle"></div><div class="s" id="metaSub"></div></div>
+          </div>
+          <div class="field hidden" id="serviceBlock">
+            <label for="serviceSelect">サービス（任意）</label>
+            <select class="input" id="serviceSelect">
+              <option value="">選択しない</option>
+              <option>Netflix</option>
+              <option>Prime Video</option>
+              <option>Disney+</option>
+              <option>Hulu</option>
+              <option>U-NEXT</option>
+              <option>ABEMA</option>
+              <option>TVer</option>
+              <option>YouTube</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="postTitle">タイトル</label>
+            <input class="input" id="postTitle" type="text" maxlength="200" placeholder="曲名・作品名・ページ名" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="postSubtitle">アーティスト / 補足（任意）</label>
+            <input class="input" id="postSubtitle" type="text" maxlength="200" placeholder="アーティスト名など" autocomplete="off">
+          </div>
+        </div>
+
+        <div id="phoneBlock" class="hidden">
+          <div class="field">
+            <label for="phoneText">今のスマホの状態</label>
+            <input class="input" id="phoneText" type="text" maxlength="200" placeholder="例：バッテリー64%・集中モード中" autocomplete="off">
+          </div>
+        </div>
+
+        <button class="btn" id="postBtn" style="width:100%">共有する</button>
+      </div>
+
+      <div id="postsArea"></div>
+    </div>
+  </main>
+
+  <footer>Now共有 — 投稿は消えずにルームのログとして残ります</footer>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* ===== 設定（公開前提の表側キー） ===== */
+var SUPABASE_URL = "https://mompjfgobmrvrivrsrfq.supabase.co";
+var SUPABASE_KEY = "sb_publishable_N105AE7e9tOUpNArmg43_g_tEgkuNtL";
+
+var sb = null;
+try {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} catch (e) {
+  console.error(e);
+}
+
+/* ===== 状態 ===== */
+var LS_NAME = "nowshare_name";
+var LS_ROOMS = "nowshare_rooms";
+var myName = localStorage.getItem(LS_NAME) || "";
+var joinedRooms = [];
+try { joinedRooms = JSON.parse(localStorage.getItem(LS_ROOMS) || "[]"); } catch (e) { joinedRooms = []; }
+var currentRoom = null;   // {id, name, invite_code}
+var currentKind = "music";
+var fetchedImage = "";    // 読み取りで得た画像URL
+var refreshTimer = null;
+
+var KIND_LABEL = { music: "音楽", video: "動画", web: "サイト", phone: "スマホ状態" };
+var KIND_ICON  = { music: "🎵", video: "📺", web: "🌐", phone: "📱" };
+var EMOJIS = ["❤️", "🔥", "😆", "👏"];
+
+/* ===== ユーティリティ ===== */
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function saveRooms() { localStorage.setItem(LS_ROOMS, JSON.stringify(joinedRooms)); }
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.style.opacity = "1"; t.style.transform = "translateX(-50%)";
+  setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translateX(-50%) translateY(20px)"; }, 2400);
+}
+function showError(msg) {
+  var el = $("globalError");
+  if (!msg) { el.className = "error"; el.textContent = ""; return; }
+  el.textContent = msg; el.className = "error show";
+}
+function connError(e) {
+  console.error(e);
+  showError("サーバーに接続できませんでした。通信環境を確認するか、しばらくしてから開き直してください。（" +
+    (e && e.message ? e.message : "接続エラー") + "）");
+}
+function requireName() {
+  if (myName) return true;
+  toast("先に名前を保存してください");
+  $("nameInput").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  return false;
+}
+function genCode() {
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // 紛らわしい文字を除外
+  var s = "";
+  var arr = new Uint32Array(6);
+  (window.crypto || {}).getRandomValues ? crypto.getRandomValues(arr) : arr.forEach(function (_, i) { arr[i] = Math.floor(Math.random() * 1e9); });
+  for (var i = 0; i < 6; i++) s += chars[arr[i] % chars.length];
+  return s;
+}
+function fmtTime(iso) {
+  var d = new Date(iso);
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
+function dateKey(iso) {
+  var d = new Date(iso);
+  return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+}
+function dateLabel(iso) {
+  var now = new Date(), d = new Date(iso);
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var that = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var diff = Math.round((today - that) / 86400000);
+  var base = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  if (diff === 0) return "今日（" + base + "）";
+  if (diff === 1) return "昨日（" + base + "）";
+  return base;
+}
+
+/* ===== 名前 ===== */
+function renderName() {
+  $("nameInput").value = myName;
+  $("nameChip").innerHTML = "名前：<b>" + esc(myName || "未設定") + "</b>";
+}
+$("nameSaveBtn").addEventListener("click", function () {
+  var v = $("nameInput").value.trim();
+  if (!v) { toast("名前を入力してください"); return; }
+  myName = v;
+  localStorage.setItem(LS_NAME, v);
+  renderName();
+  toast("名前を保存しました");
+});
+$("nameChip").addEventListener("click", function () {
+  closeRoom();
+  $("nameInput").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ===== ルーム一覧 ===== */
+function renderRoomList() {
+  var box = $("roomList");
+  if (!joinedRooms.length) {
+    box.innerHTML = '<div class="empty">まだ参加しているルームがありません。ルームを作るか、招待コードで参加してください。</div>';
+    return;
+  }
+  box.innerHTML = joinedRooms.map(function (r) {
+    return '<button class="list-item" data-open-room="' + esc(r.id) + '">' +
+      '<span class="avatar">' + esc((r.name || "?").slice(0, 1)) + "</span>" +
+      '<span class="grow"><span class="title">' + esc(r.name) + '</span><br>' +
+      '<span class="sub">招待コード ' + esc(r.invite_code) + "</span></span>" +
+      '<span class="chevron">›</span></button>';
+  }).join("");
+}
+$("roomList").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-open-room]");
+  if (b) openRoom(b.getAttribute("data-open-room"));
+});
+
+function upsertJoined(room) {
+  var i = joinedRooms.findIndex(function (r) { return r.id === room.id; });
+  if (i >= 0) joinedRooms[i] = room; else joinedRooms.push(room);
+  saveRooms(); renderRoomList();
+}
+
+async function ensureMember(roomId) {
+  var found = await sb.from("members").select("id").eq("room_id", roomId).eq("name", myName).limit(1);
+  if (found.error) throw found.error;
+  if (!found.data.length) {
+    var ins = await sb.from("members").insert({ room_id: roomId, name: myName });
+    if (ins.error) throw ins.error;
+  }
+}
+
+$("createRoomBtn").addEventListener("click", async function () {
+  if (!requireName()) return;
+  var name = $("roomNameInput").value.trim();
+  if (!name) { toast("ルーム名を入力してください"); return; }
+  if (!sb) { connError(null); return; }
+  var btn = $("createRoomBtn"); btn.disabled = true;
+  try {
+    showError("");
+    var res = await sb.from("rooms").insert({ name: name, invite_code: genCode() }).select().single();
+    if (res.error) throw res.error;
+    await ensureMember(res.data.id);
+    upsertJoined({ id: res.data.id, name: res.data.name, invite_code: res.data.invite_code });
+    $("roomNameInput").value = "";
+    toast("ルーム「" + name + "」を作りました");
+    openRoom(res.data.id);
+  } catch (e) { connError(e); }
+  btn.disabled = false;
+});
+
+$("joinRoomBtn").addEventListener("click", async function () {
+  if (!requireName()) return;
+  var code = $("inviteInput").value.trim().toUpperCase();
+  if (code.length !== 6) { toast("6文字の招待コードを入力してください"); return; }
+  if (!sb) { connError(null); return; }
+  var btn = $("joinRoomBtn"); btn.disabled = true;
+  try {
+    showError("");
+    var res = await sb.from("rooms").select("*").eq("invite_code", code).limit(1);
+    if (res.error) throw res.error;
+    if (!res.data.length) { toast("その招待コードのルームが見つかりませんでした"); btn.disabled = false; return; }
+    var room = res.data[0];
+    await ensureMember(room.id);
+    upsertJoined({ id: room.id, name: room.name, invite_code: room.invite_code });
+    $("inviteInput").value = "";
+    toast("ルーム「" + room.name + "」に参加しました");
+    openRoom(room.id);
+  } catch (e) { connError(e); }
+  btn.disabled = false;
+});
+
+/* ===== ルーム画面 ===== */
+function openRoom(id) {
+  var r = joinedRooms.find(function (x) { return x.id === id; });
+  if (!r) return;
+  currentRoom = r;
+  $("view-home").classList.add("hidden");
+  $("view-room").classList.remove("hidden");
+  $("roomTitle").textContent = r.name;
+  $("roomCode").textContent = r.invite_code;
+  $("roomMembers").textContent = "";
+  $("postsArea").innerHTML = '<div class="empty">読み込み中…</div>';
+  window.scrollTo({ top: 0 });
+  loadRoom();
+  clearInterval(refreshTimer);
+  refreshTimer = setInterval(function () { if (currentRoom) loadRoom(true); }, 20000);
+}
+function closeRoom() {
+  currentRoom = null;
+  clearInterval(refreshTimer);
+  $("view-room").classList.add("hidden");
+  $("view-home").classList.remove("hidden");
+  renderRoomList();
+}
+$("backBtn").addEventListener("click", closeRoom);
+$("copyCodeBtn").addEventListener("click", function () {
+  var code = currentRoom ? currentRoom.invite_code : "";
+  if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { toast("招待コードをコピーしました"); });
+  else toast("招待コード：" + code);
+});
+
+async function loadRoom(silent) {
+  if (!sb || !currentRoom) return;
+  try {
+    var roomRes = await sb.from("rooms").select("*").eq("id", currentRoom.id).single();
+    if (roomRes.error) throw roomRes.error;
+    currentRoom = { id: roomRes.data.id, name: roomRes.data.name, invite_code: roomRes.data.invite_code };
+    upsertJoined(currentRoom);
+    $("roomTitle").textContent = currentRoom.name;
+    $("roomCode").textContent = currentRoom.invite_code;
+
+    var memRes = await sb.from("members").select("name").eq("room_id", currentRoom.id).order("created_at", { ascending: true });
+    if (memRes.error) throw memRes.error;
+    $("roomMembers").textContent = "メンバー：" + memRes.data.map(function (m) { return m.name; }).join("、");
+
+    var postRes = await sb.from("posts").select("*").eq("room_id", currentRoom.id).order("created_at", { ascending: false });
+    if (postRes.error) throw postRes.error;
+    var posts = postRes.data || [];
+    var marks = [], reactions = [];
+    if (posts.length) {
+      var ids = posts.map(function (p) { return p.id; });
+      var mk = await sb.from("marks").select("*").in("post_id", ids);
+      if (mk.error) throw mk.error;
+      marks = mk.data || [];
+      var rc = await sb.from("reactions").select("*").in("post_id", ids);
+      if (rc.error) throw rc.error;
+      reactions = rc.data || [];
+    }
+    showError("");
+    renderPosts(posts, marks, reactions);
+  } catch (e) {
+    if (!silent) {
+      $("postsArea").innerHTML = '<div class="empty">投稿を読み込めませんでした。通信環境を確認して、開き直してください。</div>';
+    }
+    connError(e);
+  }
+}
+
+function renderPosts(posts, marks, reactions) {
+  var area = $("postsArea");
+  if (!posts.length) {
+    area.innerHTML = '<div class="empty">まだ投稿がありません。上のフォームから最初の「今」を共有してください。</div>';
+    return;
+  }
+  var markMap = {}, reactMap = {};
+  marks.forEach(function (m) {
+    (markMap[m.post_id] = markMap[m.post_id] || []).push(m);
+  });
+  reactions.forEach(function (r) {
+    var byPost = (reactMap[r.post_id] = reactMap[r.post_id] || {});
+    (byPost[r.emoji] = byPost[r.emoji] || []).push(r.member_name);
+  });
+
+  var html = "", lastKey = null;
+  posts.forEach(function (p) {
+    var key = dateKey(p.created_at);
+    if (key !== lastKey) {
+      html += '<div class="date-head">' + esc(dateLabel(p.created_at)) + "</div>";
+      lastKey = key;
+    }
+    html += postHtml(p, markMap[p.id] || [], reactMap[p.id] || {});
+  });
+  area.innerHTML = html;
+}
+
+function postHtml(p, marks, reacts) {
+  var kindLabel = KIND_LABEL[p.kind] || p.kind;
+  var service = p.service ? ' ・ <span class="service">' + esc(p.service) + "</span>" : "";
+  var thumb = p.image_url
+    ? '<img class="post-thumb" src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+    : '<span class="post-thumb-ph">' + (KIND_ICON[p.kind] || "•") + "</span>";
+  var titleHtml = p.url
+    ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>"
+    : esc(p.title);
+
+  var markType = p.kind === "music" ? "listened" : (p.kind === "video" || p.kind === "web") ? "watched" : null;
+  var actions = "";
+  var whoLines = [];
+  if (markType) {
+    var mine = marks.filter(function (m) { return m.mark_type === markType; });
+    var names = mine.map(function (m) { return m.member_name; });
+    var on = names.indexOf(myName) >= 0;
+    var label = markType === "listened" ? "聞いた" : "見た";
+    actions += '<button class="mark-btn' + (on ? " on" : "") + '" data-mark="' + esc(p.id) + '" data-type="' + markType + '">' +
+      (on ? "✓ " : "") + label + (names.length ? " " + names.length : "") + "</button>";
+    if (names.length) whoLines.push(label + "：" + names.join("、"));
+  }
+  EMOJIS.forEach(function (em) {
+    var names = reacts[em] || [];
+    var on = names.indexOf(myName) >= 0;
+    actions += '<button class="emoji-btn' + (on ? " on" : "") + '" data-emoji="' + esc(em) + '" data-post="' + esc(p.id) + '">' +
+      em + (names.length ? '<span class="n">' + names.length + "</span>" : "") + "</button>";
+    if (names.length) whoLines.push(em + " " + names.join("、"));
+  });
+
+  return '<article class="post">' +
+    '<div class="post-top">' + thumb +
+    '<div class="post-body">' +
+    '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
+    '<div class="post-title">' + titleHtml + "</div>" +
+    (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
+    '<div class="post-meta">' + esc(p.member_name) + " ・ " + fmtTime(p.created_at) + "</div>" +
+    '<div class="post-actions">' + actions + "</div>" +
+    '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
+    "</div></div></article>";
+}
+
+/* 反応のトグル（イベント委譲） */
+$("postsArea").addEventListener("click", async function (e) {
+  if (!requireName() || !sb) return;
+  var markBtn = e.target.closest("[data-mark]");
+  var emojiBtn = e.target.closest("[data-emoji]");
+  try {
+    if (markBtn) {
+      var postId = markBtn.getAttribute("data-mark"), type = markBtn.getAttribute("data-type");
+      var ex = await sb.from("marks").select("id").eq("post_id", postId).eq("member_name", myName).eq("mark_type", type).limit(1);
+      if (ex.error) throw ex.error;
+      var r = ex.data.length
+        ? await sb.from("marks").delete().eq("id", ex.data[0].id)
+        : await sb.from("marks").insert({ post_id: postId, member_name: myName, mark_type: type });
+      if (r.error) throw r.error;
+      loadRoom(true);
+    } else if (emojiBtn) {
+      var pid = emojiBtn.getAttribute("data-post"), em = emojiBtn.getAttribute("data-emoji");
+      var ex2 = await sb.from("reactions").select("id").eq("post_id", pid).eq("member_name", myName).eq("emoji", em).limit(1);
+      if (ex2.error) throw ex2.error;
+      var r2 = ex2.data.length
+        ? await sb.from("reactions").delete().eq("id", ex2.data[0].id)
+        : await sb.from("reactions").insert({ post_id: pid, member_name: myName, emoji: em });
+      if (r2.error) throw r2.error;
+      loadRoom(true);
+    }
+  } catch (err) { connError(err); }
+});
+
+/* ===== 投稿フォーム ===== */
+$("kindTabs").addEventListener("click", function (e) {
+  var t = e.target.closest("[data-kind]");
+  if (!t) return;
+  currentKind = t.getAttribute("data-kind");
+  Array.prototype.forEach.call(document.querySelectorAll("#kindTabs .tab"), function (el) {
+    el.classList.toggle("active", el.getAttribute("data-kind") === currentKind);
+  });
+  var isPhone = currentKind === "phone";
+  $("urlBlock").classList.toggle("hidden", isPhone);
+  $("phoneBlock").classList.toggle("hidden", !isPhone);
+  $("serviceBlock").classList.toggle("hidden", currentKind !== "video");
+  $("urlLabel").textContent = currentKind === "music" ? "リンク（Spotify / Apple Music / YouTube など）"
+    : currentKind === "video" ? "リンク（YouTube / サブスクの作品ページなど、任意）"
+    : "見ているサイトのURL";
+});
+
+function detectService(url) {
+  var u = (url || "").toLowerCase();
+  if (u.indexOf("netflix.com") >= 0) return "Netflix";
+  if (u.indexOf("primevideo.com") >= 0 || u.indexOf("amazon.co.jp") >= 0 && u.indexOf("video") >= 0) return "Prime Video";
+  if (u.indexOf("disneyplus.com") >= 0) return "Disney+";
+  if (u.indexOf("hulu.jp") >= 0 || u.indexOf("hulu.com") >= 0) return "Hulu";
+  if (u.indexOf("unext.jp") >= 0 || u.indexOf("video.unext.jp") >= 0) return "U-NEXT";
+  if (u.indexOf("abema.tv") >= 0) return "ABEMA";
+  if (u.indexOf("tver.jp") >= 0) return "TVer";
+  if (u.indexOf("youtube.com") >= 0 || u.indexOf("youtu.be") >= 0) return "YouTube";
+  return "";
+}
+
+async function fetchMeta() {
+  var url = $("postUrl").value.trim();
+  var status = $("fetchStatus");
+  if (!url) { status.textContent = "先にリンクを貼ってください。"; return; }
+  status.textContent = "読み取り中…";
+  fetchedImage = "";
+  try {
+    var meta = null;
+    if (/youtube\.com|youtu\.be/.test(url)) {
+      var r1 = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent(url) + "&format=json");
+      if (!r1.ok) throw new Error("oEmbed " + r1.status);
+      var j1 = await r1.json();
+      meta = { title: j1.title || "", subtitle: j1.author_name || "", image: j1.thumbnail_url || "" };
+    } else if (/spotify\.com/.test(url)) {
+      var r2 = await fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent(url));
+      if (!r2.ok) throw new Error("oEmbed " + r2.status);
+      var j2 = await r2.json();
+      meta = { title: j2.title || "", subtitle: "", image: j2.thumbnail_url || "" };
+    } else if (/music\.apple\.com/.test(url)) {
+      var id = null;
+      var m = url.match(/[?&]i=(\d+)/) || url.match(/\/(?:song|album|music-video)\/[^/]+\/(\d+)/) || url.match(/\/(\d+)(?:[/?#]|$)/);
+      if (m) id = m[1];
+      if (!id) throw new Error("Apple Music のIDがURLから取れませんでした");
+      var r3 = await fetch("https://itunes.apple.com/lookup?id=" + id + "&country=JP");
+      if (!r3.ok) throw new Error("iTunes Lookup " + r3.status);
+      var j3 = await r3.json();
+      var item = (j3.results || [])[0];
+      if (!item) throw new Error("作品が見つかりませんでした");
+      meta = {
+        title: item.trackName || item.collectionName || "",
+        subtitle: item.artistName || "",
+        image: (item.artworkUrl100 || "").replace("100x100", "600x600")
+      };
+    }
+    if (meta && meta.title) {
+      $("postTitle").value = meta.title;
+      if (meta.subtitle) $("postSubtitle").value = meta.subtitle;
+      fetchedImage = meta.image || "";
+      var svc = detectService(url);
+      if (svc && currentKind === "video") $("serviceSelect").value = svc;
+      var pv = $("metaPreview");
+      pv.classList.add("show");
+      $("metaImg").style.display = fetchedImage ? "" : "none";
+      if (fetchedImage) $("metaImg").src = fetchedImage;
+      $("metaTitle").textContent = meta.title;
+      $("metaSub").textContent = meta.subtitle || "";
+      status.textContent = "読み取りました。";
+    } else {
+      status.textContent = "自動で読み取れませんでした。タイトルを手で入力してください。";
+    }
+  } catch (err) {
+    console.warn(err);
+    status.textContent = "自動で読み取れませんでした。タイトルを手で入力してください。";
+  }
+}
+$("fetchMetaBtn").addEventListener("click", fetchMeta);
+$("postUrl").addEventListener("change", function () {
+  if ($("postUrl").value.trim()) fetchMeta();
+});
+
+$("postBtn").addEventListener("click", async function () {
+  if (!requireName()) return;
+  if (!currentRoom) return;
+  if (!sb) { connError(null); return; }
+  var payload;
+  if (currentKind === "phone") {
+    var text = $("phoneText").value.trim();
+    if (!text) { toast("スマホの状態を入力してください"); return; }
+    payload = { room_id: currentRoom.id, member_name: myName, kind: "phone", title: text, subtitle: null, url: null, service: null, image_url: null };
+  } else {
+    var title = $("postTitle").value.trim();
+    if (!title) { toast("タイトルを入力してください（リンクの読み取りも試せます）"); $("postTitle").focus(); return; }
+    var url = $("postUrl").value.trim();
+    payload = {
+      room_id: currentRoom.id, member_name: myName, kind: currentKind,
+      title: title,
+      subtitle: $("postSubtitle").value.trim() || null,
+      url: url || null,
+      service: currentKind === "video" ? ($("serviceSelect").value || detectService(url) || null) : (detectService(url) || null),
+      image_url: fetchedImage || null
+    };
+  }
+  var btn = $("postBtn"); btn.disabled = true;
+  try {
+    showError("");
+    var res = await sb.from("posts").insert(payload);
+    if (res.error) throw res.error;
+    $("postTitle").value = ""; $("postSubtitle").value = ""; $("postUrl").value = "";
+    $("phoneText").value = ""; $("serviceSelect").value = ""; fetchedImage = "";
+    $("metaPreview").classList.remove("show"); $("fetchStatus").textContent = "";
+    toast("共有しました");
+    loadRoom(true);
+  } catch (e) { connError(e); }
+  btn.disabled = false;
+});
+
+/* ===== 初期化 ===== */
+renderName();
+renderRoomList();
+if (!sb) {
+  showError("ライブラリの読み込みに失敗しました。通信環境を確認して開き直してください。");
+}
+</script>
+</body>
+</html>
