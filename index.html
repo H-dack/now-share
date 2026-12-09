@@ -851,6 +851,17 @@ function resizeImage(file) {
   });
 }
 
+/* 貼られた文字列から最初の http(s) URL だけを抜き出す。
+   U-NEXT等の共有テキスト（「「作品名」をU-NEXTで視聴 https://…」のような
+   文章＋URL）でも、URLだけを使ってメタデータ取得・保存ができるようにする。
+   URLが含まれていなければ空文字を返す */
+function extractUrl(text) {
+  var m = String(text == null ? "" : text).match(/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&'*+,;=%]+/);
+  if (!m) return "";
+  /* 末尾にくっついた句読点・記号はURLの一部ではないので落とす */
+  return m[0].replace(/[.,、。・:;!?…]+$/, "");
+}
+
 function detectService(url) {
   var u = (url || "").toLowerCase();
   if (u.indexOf("netflix.com") >= 0) return "Netflix";
@@ -902,9 +913,15 @@ function cleanOgpTitle(raw, siteName) {
 }
 
 async function fetchMeta() {
-  var url = $("postUrl").value.trim();
+  var rawUrl = $("postUrl").value.trim();
+  var url = extractUrl(rawUrl);
   var status = $("fetchStatus");
-  if (!url) { status.textContent = "先にリンクを貼ってください。"; return; }
+  if (!url) {
+    status.textContent = rawUrl ? "リンク（URL）が見つかりませんでした。" : "先にリンクを貼ってください。";
+    return;
+  }
+  /* 共有テキストごと貼られた場合は、抜き出したURLだけを欄に残す */
+  if (url !== rawUrl) $("postUrl").value = url;
   status.textContent = "読み取り中…";
   fetchedImage = "";
   try {
@@ -987,7 +1004,7 @@ $("postBtn").addEventListener("click", async function () {
   } else {
     var title = $("postTitle").value.trim();
     if (!title) { toast("タイトルを入力してください（リンクの読み取りも試せます）"); $("postTitle").focus(); return; }
-    var url = $("postUrl").value.trim();
+    var url = extractUrl($("postUrl").value);
     payload = {
       room_id: currentRoom.id, member_name: myName, kind: currentKind,
       title: title,
