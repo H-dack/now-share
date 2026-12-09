@@ -117,12 +117,22 @@
   .status-line{font-size:12px;color:var(--muted);min-height:18px;margin-top:6px}
   /* 投稿ログ（1枚のカードとして独立させる） */
   .date-head{font-size:13px;font-weight:700;color:var(--muted);margin:24px 0 12px}
-  .post{background:#fff;border:1px solid var(--line);border-radius:16px;
-    box-shadow:0 1px 3px rgba(17,24,39,.06),0 4px 14px rgba(17,24,39,.05);
-    padding:16px;margin-bottom:12px}
-  .post-top{display:flex;gap:10px}
-  .post-photo{display:block;width:100%;max-height:420px;object-fit:cover;
-    border-radius:12px;margin-bottom:12px;background:var(--bg-soft)}
+  .post{background:#fff;border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 1px 3px rgba(17,24,39,.06),0 6px 18px rgba(17,24,39,.06);
+    padding:14px 14px 16px;margin-bottom:16px}
+  /* 中枠：サムネイル／ジャケット／写真を入れる額縁 */
+  .post-frame{position:relative;border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;background:var(--bg-soft);aspect-ratio:1/1}
+  .post-frame img{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;display:block}
+  .post-frame-ph{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:6px;background:var(--accent-soft);
+    color:var(--accent)}
+  .post-frame-ph .ph-icon{font-size:64px;line-height:1}
+  .post-frame-ph .ph-letter{font-size:56px;font-weight:700;line-height:1}
+  .post-frame-ph .ph-label{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+  /* 中枠の下、情報とリアクションのエリア */
+  .post-info{padding:12px 4px 0}
   .photo-preview{display:none;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px}
   .photo-preview.show{display:block}
   /* カレンダー */
@@ -140,10 +150,6 @@
   .cal-day.today{border-color:var(--accent)}
   .cal-day.selected{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
   .cal-day:disabled{cursor:default;opacity:.45}
-  .post-thumb{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg-soft)}
-  .post-thumb-ph{flex:none;width:56px;height:56px;border-radius:10px;background:var(--accent-soft);
-    display:flex;align-items:center;justify-content:center;font-size:22px}
-  .post-body{flex:1;min-width:0}
   .post-kind{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.05em}
   .post-kind .service{color:var(--faint);font-weight:600}
   .post-title{font-weight:600;line-height:1.45;word-break:break-word}
@@ -716,13 +722,15 @@ $("calNextBtn").addEventListener("click", function () {
 function postHtml(p, marks, reacts) {
   var kindLabel = KIND_LABEL[p.kind] || p.kind;
   var service = p.service ? ' ・ <span class="service">' + esc(p.service) + "</span>" : "";
-  var isPhoto = p.kind === "photo" && p.image_url;
-  var photoImg = isPhoto
-    ? '<img class="post-photo" src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
-    : "";
-  var thumb = isPhoto ? "" : (p.image_url
-    ? '<img class="post-thumb" src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
-    : '<span class="post-thumb-ph">' + (KIND_ICON[p.kind] || "•") + "</span>");
+  /* 中枠：画像があれば全面に表示、無ければプレースホルダ（画像の読み込み失敗時も下に残る） */
+  var phInner = p.service
+    ? '<span class="ph-letter">' + esc(p.service.slice(0, 1)) + '</span><span class="ph-label">' + esc(p.service) + "</span>"
+    : '<span class="ph-icon">' + (KIND_ICON[p.kind] || "•") + '</span><span class="ph-label">' + esc(kindLabel) + "</span>";
+  var frame = '<div class="post-frame"><div class="post-frame-ph">' + phInner + "</div>" +
+    (p.image_url
+      ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+      : "") +
+    "</div>";
   var titleHtml = p.url
     ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>"
     : esc(p.title);
@@ -747,16 +755,15 @@ function postHtml(p, marks, reacts) {
     if (names.length) whoLines.push(em + " " + names.join("、"));
   });
 
-  return '<article class="post">' + photoImg +
-    '<div class="post-top">' + thumb +
-    '<div class="post-body">' +
+  return '<article class="post">' + frame +
+    '<div class="post-info">' +
     '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
     '<div class="post-title">' + titleHtml + "</div>" +
     (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
     '<div class="post-meta">' + esc(p.member_name) + " ・ " + fmtTime(p.created_at) + "</div>" +
     '<div class="post-actions">' + actions + "</div>" +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
-    "</div></div></article>";
+    "</div></article>";
 }
 
 /* 反応のトグル（イベント委譲：今日の投稿とカレンダーで選んだ日の両方） */
