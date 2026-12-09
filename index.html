@@ -864,6 +864,43 @@ function detectService(url) {
   return "";
 }
 
+/* Supabase Edge Function 経由でOGP（タイトル・画像など）を取得する。
+   未デプロイ・失敗時は例外を投げ、呼び出し側で従来の手入力にフォールバックする */
+async function fetchOgp(url) {
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+  try {
+    var r = await fetch(SUPABASE_URL + "/functions/v1/fetch-ogp?url=" + encodeURIComponent(url), {
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY },
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!r.ok) throw new Error("OGP取得に失敗 (" + r.status + ")");
+    return await r.json();
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/* OGPタイトルを作品名らしく整形する。
+   例：「作品名(TV番組・エンタメ / 2025) - 動画配信 | U-NEXT …」→「作品名」 */
+function cleanOgpTitle(raw, siteName) {
+  var original = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  var t = original;
+  if (!t) return "";
+  var sn = String(siteName == null ? "" : siteName).trim();
+  /* 「 - 」「 | 」「｜」等で区切られた後ろ側はサイト名・宣伝文であることが多いので、
+     先頭の部分を作品名として採用する */
+  var parts = t.split(/\s+[-|｜–—]\s+/);
+  if (parts.length > 1 && parts[0].trim()) t = parts[0].trim();
+  /* 末尾の「(TV番組・エンタメ / 2025)」のような（ジャンル / 年）の注記を落とす */
+  t = t.replace(/[\s　]*[(（][^()（）]*\/[^()（）]*[)）]\s*$/, "").trim();
+  /* 末尾にサイト名がそのまま残っていたら落とす */
+  if (sn && t.length > sn.length && t.slice(-sn.length) === sn) {
+    t = t.slice(0, t.length - sn.length).replace(/[\s　・:：|｜\-–—]+$/, "").trim();
+  }
+  return t || original;
+}
+
 async function fetchMeta() {
   var url = $("postUrl").value.trim();
   var status = $("fetchStatus");
@@ -897,6 +934,17 @@ async function fetchMeta() {
         subtitle: item.artistName || "",
         image: (item.artworkUrl100 || "").replace("100x100", "600x600")
       };
+    } else if (currentKind === "video" || currentKind === "web") {
+      /* YouTube / Spotify / Apple Music 以外は Edge Function 経由でOGP取得を試みる。
+         サービス判定はこの後の detectService（ドメイン判定）が優先される */
+      var ogp = await fetchOgp(url);
+      if (ogp && ogp.title) {
+        meta = {
+          title: cleanOgpTitle(ogp.title, ogp.site_name),
+          subtitle: "",
+          image: ogp.image || ""
+        };
+      }
     }
     if (meta && meta.title) {
       $("postTitle").value = meta.title;
