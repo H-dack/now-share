@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Now共有</title>
 <meta name="description" content="仲いい人同士で、今聞いてる音楽・今見てる動画・スマホの状態を共有するアプリ">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Now共有">
+<link rel="apple-touch-icon" href="https://mompjfgobmrvrivrsrfq.supabase.co/storage/v1/object/public/photos/pwa/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://mompjfgobmrvrivrsrfq.supabase.co/storage/v1/object/public/photos/pwa/icon-192.png">
 <style>
   :root{
     --accent:#4f46e5;
@@ -170,6 +178,17 @@
   #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
     background:#111827;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;
     opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+  /* ホーム画面追加（PWAインストール）の案内バナー */
+  .install-banner{display:none;align-items:center;gap:10px;border:1px solid var(--line);
+    border-radius:var(--radius);background:var(--accent-soft);padding:10px 12px;margin-bottom:16px}
+  .install-banner.show{display:flex}
+  .install-banner img{width:36px;height:36px;border-radius:9px;flex:none}
+  .install-banner .grow{flex:1;min-width:0;font-size:13px;line-height:1.5}
+  .install-banner .close{background:none;border:none;color:var(--muted);font-size:18px;
+    padding:4px 6px;line-height:1;flex:none}
+  /* 読み取り成功後に「共有する」ボタンを強調 */
+  .btn.attention{animation:btn-pulse 1.2s ease-in-out infinite}
+  @keyframes btn-pulse{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}50%{box-shadow:0 0 0 7px rgba(79,70,229,0)}}
   .hidden{display:none !important}
   footer{padding:20px;color:var(--faint);font-size:12px;text-align:center;border-top:1px solid var(--line)}
 </style>
@@ -186,6 +205,12 @@
 
     <!-- ===== ホーム ===== -->
     <div id="view-home">
+      <div class="install-banner" id="installBanner">
+        <img src="https://mompjfgobmrvrivrsrfq.supabase.co/storage/v1/object/public/photos/pwa/icon-192.png" alt="">
+        <div class="grow" id="installBannerText">ホーム画面に追加すると、アプリみたいにアイコンからすぐ開けます。</div>
+        <button class="btn small" id="installBtn" type="button" style="display:none">追加する</button>
+        <button class="close" id="installCloseBtn" type="button" title="閉じる">×</button>
+      </div>
       <section id="nameSection">
         <h2>あなたの名前</h2>
         <p class="note">友達に表示される名前です。端末の中だけに保存されます。</p>
@@ -254,6 +279,7 @@
         <div id="urlBlock">
           <div class="field">
             <label id="urlLabel" for="postUrl">リンク（YouTube / Spotify / Apple Music など）</label>
+            <button class="btn ghost" id="pasteFetchBtn" type="button" style="width:100%;margin-bottom:8px">📋 ペーストして読み取る</button>
             <div class="row">
               <input class="input" id="postUrl" type="url" placeholder="https://…" autocomplete="off">
               <button class="btn plain" id="fetchMetaBtn" type="button">読み取る</button>
@@ -577,6 +603,7 @@ function openRoom(id) {
   $("postsArea").innerHTML = '<div class="empty">読み込み中…</div>';
   window.scrollTo({ top: 0 });
   loadRoom();
+  if (pendingShareUrl) openComposer();
   clearInterval(refreshTimer);
   refreshTimer = setInterval(function () { if (currentRoom) loadRoom(true); }, 20000);
 }
@@ -589,7 +616,30 @@ function closeRoom() {
   $("view-home").classList.remove("hidden");
   renderRoomList();
 }
-$("fabBtn").addEventListener("click", function () { openSheet("composerSheet"); });
+/* 共有ターゲット等から受け取って、まだ流し込んでいないURL */
+var pendingShareUrl = "";
+function guessKindFromUrl(url) {
+  if (/spotify\.com|music\.apple\.com/.test(url)) return "music";
+  if (/youtube\.com|youtu\.be/.test(url)) return "video";
+  if (detectService(url)) return "video";
+  return "web";
+}
+function fillSharedUrl(url) {
+  setKind(guessKindFromUrl(url));
+  $("postUrl").value = url;
+  lastFetchAttemptUrl = "";
+  fetchMeta();
+}
+function openComposer() {
+  openSheet("composerSheet");
+  if (pendingShareUrl) {
+    var u = pendingShareUrl;
+    pendingShareUrl = "";
+    try { sessionStorage.removeItem("nowshare_pending_share"); } catch (e) {}
+    setTimeout(function () { fillSharedUrl(u); }, 60);
+  }
+}
+$("fabBtn").addEventListener("click", openComposer);
 $("backBtn").addEventListener("click", closeRoom);
 $("copyCodeBtn").addEventListener("click", function () {
   var code = currentRoom ? currentRoom.invite_code : "";
@@ -797,10 +847,8 @@ $("postsArea").addEventListener("click", onPostAreaClick);
 $("dayArea").addEventListener("click", onPostAreaClick);
 
 /* ===== 投稿フォーム ===== */
-$("kindTabs").addEventListener("click", function (e) {
-  var t = e.target.closest("[data-kind]");
-  if (!t) return;
-  currentKind = t.getAttribute("data-kind");
+function setKind(kind) {
+  currentKind = kind;
   Array.prototype.forEach.call(document.querySelectorAll("#kindTabs .tab"), function (el) {
     el.classList.toggle("active", el.getAttribute("data-kind") === currentKind);
   });
@@ -813,6 +861,11 @@ $("kindTabs").addEventListener("click", function (e) {
   $("urlLabel").textContent = currentKind === "music" ? "リンク（Spotify / Apple Music / YouTube など）"
     : currentKind === "video" ? "リンク（YouTube / サブスクの作品ページなど、任意）"
     : "見ているサイトのURL";
+}
+$("kindTabs").addEventListener("click", function (e) {
+  var t = e.target.closest("[data-kind]");
+  if (!t) return;
+  setKind(t.getAttribute("data-kind"));
 });
 
 /* 写真の選択（カメラは使わず、ファイル選択だけ） */
@@ -912,16 +965,22 @@ function cleanOgpTitle(raw, siteName) {
   return t || original;
 }
 
+var fetchInFlight = false;     // 読み取りの二重実行防止
+var lastFetchAttemptUrl = "";  // 直近に読み取りを試みたURL（自動読み取りの重複防止）
 async function fetchMeta() {
+  if (fetchInFlight) return false;
   var rawUrl = $("postUrl").value.trim();
   var url = extractUrl(rawUrl);
   var status = $("fetchStatus");
   if (!url) {
     status.textContent = rawUrl ? "リンク（URL）が見つかりませんでした。" : "先にリンクを貼ってください。";
-    return;
+    return false;
   }
   /* 共有テキストごと貼られた場合は、抜き出したURLだけを欄に残す */
   if (url !== rawUrl) $("postUrl").value = url;
+  lastFetchAttemptUrl = url;
+  fetchInFlight = true;
+  $("postBtn").classList.remove("attention");
   status.textContent = "読み取り中…";
   fetchedImage = "";
   try {
@@ -975,21 +1034,67 @@ async function fetchMeta() {
       if (fetchedImage) $("metaImg").src = fetchedImage;
       $("metaTitle").textContent = meta.title;
       $("metaSub").textContent = meta.subtitle || "";
-      status.textContent = "読み取りました。";
+      status.textContent = "読み取りました。あとは「共有する」を押すだけです。";
+      /* 実質「ペースト→送る」の2タップで投稿できるよう、送るボタンを強調してフォーカスを移す */
+      var pb = $("postBtn");
+      pb.classList.add("attention");
+      try { pb.focus({ preventScroll: true }); } catch (e) { pb.focus(); }
+      return true;
     } else {
       status.textContent = "自動で読み取れませんでした。タイトルを手で入力してください。";
     }
   } catch (err) {
     console.warn(err);
     status.textContent = "自動で読み取れませんでした。タイトルを手で入力してください。";
+  } finally {
+    fetchInFlight = false;
   }
+  return false;
 }
 $("fetchMetaBtn").addEventListener("click", fetchMeta);
+
+/* URLが貼られた／入力されたら自動で読み取りを開始する（デバウンス付き・同じURLは再実行しない） */
+var autoFetchTimer = null;
+function scheduleAutoFetch() {
+  clearTimeout(autoFetchTimer);
+  autoFetchTimer = setTimeout(function () {
+    var url = extractUrl($("postUrl").value);
+    if (!url || url === lastFetchAttemptUrl || fetchInFlight) return;
+    if (currentKind === "phone" || currentKind === "photo") return;
+    fetchMeta();
+  }, 600);
+}
+$("postUrl").addEventListener("paste", scheduleAutoFetch);
+$("postUrl").addEventListener("input", scheduleAutoFetch);
 $("postUrl").addEventListener("change", function () {
-  if ($("postUrl").value.trim()) fetchMeta();
+  var url = extractUrl($("postUrl").value);
+  if (url && url !== lastFetchAttemptUrl) fetchMeta();
+});
+
+/* 「ペーストして読み取る」：クリップボードから読み、URLを抜いて自動で読み取りする。
+   権限拒否・失敗時は静かに手貼りへフォールバックする（エラーで止めない） */
+$("pasteFetchBtn").addEventListener("click", async function () {
+  var status = $("fetchStatus");
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error("clipboard unsupported");
+    var text = await navigator.clipboard.readText();
+    var url = extractUrl(text || "");
+    if (!url) {
+      status.textContent = "クリップボードにリンクが見つかりませんでした。欄に直接貼り付けてください。";
+      $("postUrl").focus();
+      return;
+    }
+    $("postUrl").value = url;
+    lastFetchAttemptUrl = ""; // ボタン起点では常に読み取り直す
+    fetchMeta();
+  } catch (e) {
+    status.textContent = "クリップボードを読めませんでした。欄を長押しして貼り付けてください。";
+    $("postUrl").focus();
+  }
 });
 
 $("postBtn").addEventListener("click", async function () {
+  $("postBtn").classList.remove("attention");
   if (!requireName()) return;
   if (!currentRoom) return;
   if (!sb) { connError(null); return; }
@@ -1055,9 +1160,87 @@ $("postBtn").addEventListener("click", async function () {
   btn.textContent = "共有する";
 });
 
+/* ===== PWA: Service Worker 登録 ===== */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function (e) {
+      console.warn("Service Worker の登録に失敗しました", e);
+    });
+  });
+}
+
+/* ===== PWA: ホーム画面追加の案内 ===== */
+var LS_INSTALL_DISMISSED = "nowshare_install_dismissed";
+var deferredInstallPrompt = null;
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+}
+function setupInstallBanner() {
+  var banner = $("installBanner");
+  if (!banner || isStandalone()) return;
+  if (localStorage.getItem(LS_INSTALL_DISMISSED)) return;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && "ontouchend" in document);
+  if (deferredInstallPrompt) {
+    $("installBannerText").textContent = "ホーム画面に追加すると、アプリみたいにアイコンからすぐ開けます。";
+    $("installBtn").style.display = "";
+    banner.classList.add("show");
+  } else if (isIOS) {
+    $("installBannerText").innerHTML = "アプリみたいに使うには、ブラウザの<b>共有ボタン</b>から<b>「ホーム画面に追加」</b>を選んでください。アイコンからすぐ開けるようになります。";
+    banner.classList.add("show");
+  }
+}
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  setupInstallBanner();
+});
+$("installBtn").addEventListener("click", async function () {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  try { await deferredInstallPrompt.userChoice; } catch (e) {}
+  deferredInstallPrompt = null;
+  $("installBanner").classList.remove("show");
+});
+$("installCloseBtn").addEventListener("click", function () {
+  localStorage.setItem(LS_INSTALL_DISMISSED, "1");
+  $("installBanner").classList.remove("show");
+});
+window.addEventListener("appinstalled", function () {
+  localStorage.setItem(LS_INSTALL_DISMISSED, "1");
+  $("installBanner").classList.remove("show");
+});
+
+/* ===== 共有ターゲット: 起動時クエリ（title / text / url）を受け取る ===== */
+function handleShareParams() {
+  var url = "";
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var combined = [params.get("url"), params.get("text"), params.get("title")]
+      .filter(function (v) { return !!v; }).join(" ");
+    url = extractUrl(combined);
+    if (url && window.history && history.replaceState) {
+      history.replaceState(null, "", window.location.pathname);
+    }
+  } catch (e) { console.warn(e); }
+  if (!url) {
+    try { url = sessionStorage.getItem("nowshare_pending_share") || ""; } catch (e) { url = ""; }
+  }
+  if (!url) return;
+  pendingShareUrl = url;
+  try { sessionStorage.setItem("nowshare_pending_share", url); } catch (e) {}
+  /* 名前設定済み＆参加中のルームがあれば、直近のルームを開いて投稿シートに流し込む。
+     そうでなければ保持しておき、ルームを開いた時に流し込む（openRoom → openComposer） */
+  if (myName && joinedRooms.length) {
+    openRoom(joinedRooms[joinedRooms.length - 1].id);
+  }
+}
+
 /* ===== 初期化 ===== */
 renderName();
 renderRoomList();
+setupInstallBanner();
+handleShareParams();
 if (!sb) {
   showError("ライブラリの読み込みに失敗しました。通信環境を確認して開き直してください。");
 }
