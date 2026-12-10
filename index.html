@@ -278,7 +278,7 @@
 
         <div id="urlBlock">
           <div class="field">
-            <label id="urlLabel" for="postUrl">リンク（YouTube / Spotify / Apple Music など）</label>
+            <label id="urlLabel" for="postUrl">リンク（YouTube / Spotify / Apple Music / Amazon Music など）</label>
             <button class="btn ghost" id="pasteFetchBtn" type="button" style="width:100%;margin-bottom:8px">📋 ペーストして読み取る</button>
             <div class="row">
               <input class="input" id="postUrl" type="url" placeholder="https://…" autocomplete="off">
@@ -619,7 +619,7 @@ function closeRoom() {
 /* 共有ターゲット等から受け取って、まだ流し込んでいないURL */
 var pendingShareUrl = "";
 function guessKindFromUrl(url) {
-  if (/spotify\.com|music\.apple\.com/.test(url)) return "music";
+  if (/spotify\.com|music\.apple\.com/.test(url) || isAmazonMusicUrl(url)) return "music";
   if (/youtube\.com|youtu\.be/.test(url)) return "video";
   if (detectService(url)) return "video";
   return "web";
@@ -858,7 +858,7 @@ function setKind(kind) {
   $("phoneBlock").classList.toggle("hidden", !isPhone);
   $("photoBlock").classList.toggle("hidden", !isPhoto);
   $("serviceBlock").classList.toggle("hidden", currentKind !== "video");
-  $("urlLabel").textContent = currentKind === "music" ? "リンク（Spotify / Apple Music / YouTube など）"
+  $("urlLabel").textContent = currentKind === "music" ? "リンク（Spotify / Apple Music / Amazon Music / YouTube など）"
     : currentKind === "video" ? "リンク（YouTube / サブスクの作品ページなど、任意）"
     : "見ているサイトのURL";
 }
@@ -915,8 +915,20 @@ function extractUrl(text) {
   return m[0].replace(/[.,、。・:;!?…]+$/, "");
 }
 
+/* Amazon Music のURLかどうか（music.amazon.co.jp / music.amazon.com 等）。
+   通常の amazon.co.jp の商品ページ等は Amazon Music 扱いにしない */
+function isAmazonMusicUrl(url) {
+  try {
+    var host = new URL(url).hostname.toLowerCase();
+    return /^music\.amazon\.[a-z]+(\.[a-z]+)?$/.test(host);
+  } catch (e) {
+    return /^https?:\/\/music\.amazon\.[a-z]+(\.[a-z]+)?([/?#]|$)/i.test(url || "");
+  }
+}
+
 function detectService(url) {
   var u = (url || "").toLowerCase();
+  if (isAmazonMusicUrl(url)) return "Amazon Music";
   if (u.indexOf("netflix.com") >= 0) return "Netflix";
   if (u.indexOf("primevideo.com") >= 0 || u.indexOf("amazon.co.jp") >= 0 && u.indexOf("video") >= 0) return "Prime Video";
   if (u.indexOf("disneyplus.com") >= 0) return "Disney+";
@@ -1010,8 +1022,22 @@ async function fetchMeta() {
         subtitle: item.artistName || "",
         image: (item.artworkUrl100 || "").replace("100x100", "600x600")
       };
+    } else if (isAmazonMusicUrl(url)) {
+      /* Amazon Music は Edge Function 経由のOGPでタイトルとジャケット画像が取れる。
+         タイトルは曲名そのままなので整形せず、description がサービス名だけの
+         場合はサブタイトルに入れない */
+      var ogpAm = await fetchOgp(url);
+      if (ogpAm && ogpAm.title) {
+        var desc = String(ogpAm.description == null ? "" : ogpAm.description).trim();
+        var siteName = String(ogpAm.site_name == null ? "" : ogpAm.site_name).trim();
+        meta = {
+          title: String(ogpAm.title).trim(),
+          subtitle: (desc && desc !== "Amazon Music" && desc !== siteName) ? desc : "",
+          image: ogpAm.image || ""
+        };
+      }
     } else if (currentKind === "video" || currentKind === "web") {
-      /* YouTube / Spotify / Apple Music 以外は Edge Function 経由でOGP取得を試みる。
+      /* YouTube / Spotify / Apple Music / Amazon Music 以外は Edge Function 経由でOGP取得を試みる。
          サービス判定はこの後の detectService（ドメイン判定）が優先される */
       var ogp = await fetchOgp(url);
       if (ogp && ogp.title) {
@@ -1027,7 +1053,14 @@ async function fetchMeta() {
       if (meta.subtitle) $("postSubtitle").value = meta.subtitle;
       fetchedImage = meta.image || "";
       var svc = detectService(url);
-      if (svc && currentKind === "video") $("serviceSelect").value = svc;
+      if (svc && currentKind === "video") {
+        /* 選択肢に無いサービス名（Amazon Music等）では select を触らない。
+           保存時は detectService の判定が使われる */
+        var sel = $("serviceSelect");
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === svc) { sel.value = svc; break; }
+        }
+      }
       var pv = $("metaPreview");
       pv.classList.add("show");
       $("metaImg").style.display = fetchedImage ? "" : "none";
