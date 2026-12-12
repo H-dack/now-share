@@ -241,6 +241,62 @@
   @keyframes btn-pulse{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}50%{box-shadow:0 0 0 7px rgba(79,70,229,0)}}
   .hidden{display:none !important}
   footer{padding:20px;color:var(--faint);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+  /* ===== レスポンシブ調整（端末ごとの画面幅差への対応） ===== */
+  /* 横向き時の文字自動拡大を止め、はみ出しによる横スクロールを防ぐ
+     （overflow-x:clip は sticky ヘッダーを壊さない） */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{overflow-x:clip}
+  img,iframe,video{max-width:100%}
+  /* iOS Safari は入力欄の文字が16px未満だとフォーカス時に自動ズームして
+     レイアウトがずれるため、入力欄だけ16pxにする */
+  input,select,textarea{font-size:16px}
+  /* dvh 非対応の古いブラウザ向けフォールバック */
+  .shell{min-height:100vh;min-height:100dvh}
+  .sheet{max-height:88vh;max-height:88dvh}
+  /* 横向き（ノッチ）でも左右が欠けないよう safe-area を確保 */
+  header{padding-left:max(20px,env(safe-area-inset-left));
+    padding-right:max(20px,env(safe-area-inset-right))}
+  main{padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right))}
+  .sheet{padding-left:max(20px,env(safe-area-inset-left));
+    padding-right:max(20px,env(safe-area-inset-right))}
+  /* FAB が最後のカードに重ならないよう下部に余白 */
+  #view-room,#view-folder{padding-bottom:88px}
+  /* フィルタチップは小さい画面で折り返す（横はみ出し防止） */
+  .filter-bar{flex-wrap:wrap}
+  .chip{white-space:nowrap}
+  /* ルーム名が極端に潰れる幅ではボタンを次の行へ */
+  .room-bar{flex-wrap:wrap}
+  .room-bar h3{min-width:80px}
+  /* 絵文字リアクションが多い場合も折り返す */
+  .emoji-group{flex-wrap:wrap;justify-content:flex-end}
+  /* 長いタイトル・URL・名前でも折り返す */
+  .post-title,.post-sub,.who,.members,.error,.meta-preview .t,.meta-preview .s{
+    overflow-wrap:anywhere}
+  .meta-preview>div{min-width:0}
+  .invite{flex-wrap:wrap}
+  .invite code{overflow-wrap:anywhere}
+  .sheet-head h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet-close{flex:none}
+  /* トーストが画面外にはみ出さない・ホームバーに重ならない */
+  #toast{bottom:calc(24px + env(safe-area-inset-bottom));
+    width:max-content;max-width:calc(100vw - 32px)}
+  /* 小さい画面（iPhone SE・小型Android: 幅〜380px）向けに余白と文字を詰める */
+  @media (max-width:380px){
+    header{padding-top:12px;padding-bottom:12px}
+    main{padding-top:12px}
+    .post{padding:12px 12px 14px;border-radius:18px;margin-bottom:16px}
+    .post-title{font-size:17px}
+    .play-btn{padding:14px;font-size:15px}
+    .mark-btn{padding:9px 16px;font-size:14px}
+    .folder-btn{padding:7px 11px}
+    .chip{padding:6px 11px;font-size:12.5px}
+    .filter-bar{gap:6px}
+    .invite-btn{padding:5px 10px}
+    .btn{padding:11px 14px}
+    .sheet{padding-top:18px}
+    .cal-day{padding:7px 0 9px;font-size:12.5px}
+  }
 </style>
 </head>
 <body>
