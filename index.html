@@ -2368,7 +2368,7 @@ function resolveYoutubeId(item) {
   }
   var q = (item.title + (item.artist ? " " + item.artist : "")).trim();
   ytIdCache[item.id] = fetch(
-    SUPABASE_URL + "/functions/v1/yt-search?q=" + encodeURIComponent(q),
+    SUPABASE_URL + "/functions/v1/yt_search?q=" + encodeURIComponent(q),
     { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }
   ).then(function (r) {
     if (!r.ok) throw new Error("yt-search " + r.status);
