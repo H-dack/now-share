@@ -417,6 +417,28 @@
   @media (max-width:380px){
     body[data-theme="cute-blue"] .post::before{width:80px;height:23px;top:-11px}
   }
+  /* ===== 情報の並び調整：中身が主役、名前・時刻・日付は脇役 =====
+     カード内は 画像→タイトル→サブタイトル/サービス→主ボタン→反応→
+     フッター（投稿者名・時刻）の順。両テーマ共通の上書き */
+  .post-title{margin-top:0}
+  .post-kind{font-size:11px;color:var(--faint);font-weight:600;margin-top:3px}
+  .post-kind .service{color:var(--faint)}
+  /* フッター行：薄い区切り線の上に、小さく薄く */
+  .post-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--faint);overflow-wrap:anywhere}
+  /* 日付の境目：中央の小さなピルで控えめに（フォルダ画面も同じ） */
+  .date-head{display:flex;justify-content:center;margin:26px 0 14px}
+  .date-head span{font-size:11.5px;font-weight:600;color:var(--faint);
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;
+    padding:3px 12px;letter-spacing:.04em}
+  #postsArea .date-head:first-child,
+  #dayArea .date-head:first-child,
+  #folderPostsArea .date-head:first-child{margin-top:8px}
+  /* かわいい青：ピルと区切り線を水色系に寄せる（マステ装飾とは干渉しない） */
+  body[data-theme="cute-blue"] .date-head{margin:26px 0 4px}
+  body[data-theme="cute-blue"] .date-head span{background:rgba(255,255,255,.8);
+    border-color:#c4e1f7;color:#6fa8cf}
+  body[data-theme="cute-blue"] .post-foot{border-top-color:#e3f0fb}
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -1090,7 +1112,7 @@ function postsHtml(posts, maps, opts) {
   posts.forEach(function (p) {
     var key = dateKey(p.created_at);
     if (key !== lastKey) {
-      html += '<div class="date-head">' + esc(dateLabel(p.created_at)) + "</div>";
+      html += '<div class="date-head"><span>' + esc(dateLabel(p.created_at)) + "</span></div>";
       lastKey = key;
     }
     html += postHtml(p, maps.marks[p.id] || [], maps.reacts[p.id] || {}, opts);
@@ -1170,7 +1192,7 @@ function renderDay(key, maps) {
   var posts = roomPosts.filter(function (p) { return dateKey(p.created_at) === key; });
   setAreaHtml($("dayArea"), posts.length
     ? postsHtml(posts, maps)
-    : '<div class="date-head">' + esc(keyLabel(key)) + '</div><div class="empty">この日の投稿はありません。</div>');
+    : '<div class="date-head"><span>' + esc(keyLabel(key)) + '</span></div><div class="empty">この日の投稿はありません。</div>');
 }
 
 $("calGrid").addEventListener("click", function (e) {
@@ -1293,15 +1315,17 @@ function postHtml(p, marks, reacts, opts) {
   }
   if (emojiHtml) actions += '<span class="emoji-group">' + emojiHtml + "</span>";
 
+  /* 並び: 画像 → タイトル → サブタイトル/サービス → 主ボタン → 反応 →
+     最後に小さく控えめなフッター（投稿者名 ・ 時刻） */
   return '<article class="post" data-post-id="' + esc(p.id) + '">' + frame +
     '<div class="post-info">' +
-    '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
     '<div class="post-title">' + titleHtml + "</div>" +
     (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
-    '<div class="post-meta">' + esc(p.member_name) + " ・ " + fmtTime(p.created_at) + "</div>" +
+    '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
     (hasPlay ? '<button class="play-btn" type="button"' + playAttrs + ">" + playLabel + "</button>" : "") +
     '<div class="post-actions">' + actions + "</div>" +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
+    '<div class="post-foot">' + esc(p.member_name) + " ・ " + fmtTime(p.created_at) + "</div>" +
     "</div></article>";
 }
 
