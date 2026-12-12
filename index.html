@@ -520,6 +520,225 @@
   .post-room-choice input{width:16px;height:16px;accent-color:var(--accent)}
   body[data-theme="cute-blue"] .post-room-choice{border-color:#c4e1f7}
   .pl-vis-row{margin-top:8px}
+  /* ===== アークナイツ風テーマ（ダーク＋シアン＋黄色ストライプ＋角カット） =====
+     ゲームUIの雰囲気だけを借りる。ロゴ・素材・固有名称は使わない。
+     既存CSSは書き換えず、CSS変数の差し替え＋上書きで表現する。
+     レスポンシブ修正（入力欄16px・折り返し等）には触れない */
+  .theme-preview.arknights{background:#14181d;border-color:#2b333d;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+  .theme-preview.arknights::before{content:"";position:absolute;left:0;top:0;width:34px;height:5px;
+    background:repeating-linear-gradient(45deg,#facc15 0 5px,#14181d 5px 10px)}
+  .theme-preview.arknights::after{content:"";position:absolute;left:10px;right:14px;top:20px;height:8px;
+    background:#22d3ee;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 100%,0 100%)}
+  html:has(body[data-theme="arknights"]){background:#0e1218}
+  body[data-theme="arknights"]{
+    --accent:#22d3ee;
+    --accent-soft:rgba(34,211,238,.14);
+    --text:#e8edf2;
+    --muted:#9aa7b4;
+    --faint:#67727f;
+    --line:#2b333d;
+    --bg:#171c22;
+    --bg-soft:#10141a;
+    --danger:#f87171;
+    --danger-bg:rgba(248,113,113,.12);
+    --radius:2px;
+    color-scheme:dark;
+    font-family:"Helvetica Neue",Arial,-apple-system,BlinkMacSystemFont,
+      "Hiragino Sans","Noto Sans JP",sans-serif;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 44px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 44px),
+      #0e1218;
+    background-attachment:fixed;
+  }
+  body[data-theme="arknights"] ::selection{background:rgba(34,211,238,.4)}
+  body[data-theme="arknights"] .shell{background:rgba(20,24,29,.92);border-color:var(--line)}
+  body[data-theme="arknights"] header{background:rgba(14,18,24,.94);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(34,211,238,.25)}
+  body[data-theme="arknights"] .logo{letter-spacing:.1em;font-weight:800}
+  body[data-theme="arknights"] .logo span{color:var(--accent)}
+  body[data-theme="arknights"] .logo::after{content:"NOW SHARE";display:block;
+    font-size:8.5px;font-weight:600;letter-spacing:.42em;color:var(--faint);margin-top:1px}
+  body[data-theme="arknights"] .name-chip,
+  body[data-theme="arknights"] .theme-btn{background:#1a2029;border-color:var(--line);
+    color:var(--muted);border-radius:2px;
+    clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .name-chip b{color:var(--text)}
+  body[data-theme="arknights"] h2{color:var(--muted);letter-spacing:.22em}
+  body[data-theme="arknights"] h2::before{content:"// ";color:var(--accent)}
+  body[data-theme="arknights"] .sheet-section-title{letter-spacing:.12em}
+  body[data-theme="arknights"] .sheet-section-title::before{content:"// ";color:#facc15}
+  /* 入力欄（16pxは維持、色だけダークに） */
+  body[data-theme="arknights"] .input{background:#0f141b;border-color:var(--line);color:var(--text);
+    border-radius:2px;caret-color:var(--accent)}
+  body[data-theme="arknights"] .input::placeholder{color:#4c5764}
+  body[data-theme="arknights"] .input:focus{border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent),0 0 12px rgba(34,211,238,.25)}
+  body[data-theme="arknights"] .error{border-color:rgba(248,113,113,.5);border-radius:2px}
+  /* ボタン類：角カット＋シアン */
+  body[data-theme="arknights"] .btn{background:var(--accent);border-color:transparent;
+    color:#052630;border-radius:0;letter-spacing:.08em;
+    clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+  body[data-theme="arknights"] .btn.ghost{background:transparent;color:var(--accent);
+    border:1px solid var(--accent)}
+  body[data-theme="arknights"] .btn.plain{background:#1a2029;color:var(--text);
+    border:1px solid var(--line)}
+  body[data-theme="arknights"] .btn.small{border-radius:0}
+  body[data-theme="arknights"] .btn.attention{animation:btn-pulse-ark 1.2s ease-in-out infinite}
+  @keyframes btn-pulse-ark{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}50%{box-shadow:0 0 0 7px rgba(34,211,238,0)}}
+  /* ルーム一覧 */
+  body[data-theme="arknights"] .list{border-top:none}
+  body[data-theme="arknights"] .list-item{background:#1a2029;border:1px solid var(--line);
+    border-radius:0;padding:14px 16px;margin-bottom:10px;
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .list-item:active{background:#202834}
+  body[data-theme="arknights"] .avatar{background:var(--accent-soft);color:var(--accent);
+    border:1px solid rgba(34,211,238,.5);border-radius:0;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .empty{background:rgba(26,32,41,.7);
+    border:1px dashed #3a4552;border-radius:0;padding:22px 16px;text-align:center;color:var(--muted)}
+  /* ルーム画面まわり */
+  body[data-theme="arknights"] .back{color:var(--accent)}
+  body[data-theme="arknights"] .room-bar h3{letter-spacing:.06em;font-weight:800}
+  body[data-theme="arknights"] .invite-btn{background:#1a2029;border-color:var(--line);
+    color:var(--accent);border-radius:2px;
+    clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .invite code{background:#0f141b;border-color:var(--line);border-radius:2px}
+  body[data-theme="arknights"] .chip,
+  body[data-theme="arknights"] .tab{background:#1a2029;border-color:var(--line);
+    color:var(--muted);border-radius:2px;
+    clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .chip.active,
+  body[data-theme="arknights"] .tab.active{background:var(--accent);border-color:transparent;
+    color:#052630}
+  body[data-theme="arknights"] .cal-toggle{background:#1a2029;border-color:var(--line);
+    border-radius:0;letter-spacing:.06em;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .fab{background:#facc15;color:#1a1a05;border-radius:0;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+    box-shadow:0 6px 20px rgba(0,0,0,.55)}
+  /* シート */
+  body[data-theme="arknights"] .sheet-overlay{background:rgba(4,6,9,.68)}
+  body[data-theme="arknights"] .sheet{position:relative;background:#161c24;border-radius:0;
+    border-top:1px solid rgba(34,211,238,.55)}
+  body[data-theme="arknights"] .sheet::before{content:"";position:absolute;top:0;left:0;
+    width:96px;height:5px;pointer-events:none;
+    background:repeating-linear-gradient(45deg,#facc15 0 6px,#161c24 6px 12px)}
+  body[data-theme="arknights"] .sheet-head h3{letter-spacing:.14em;font-weight:800}
+  body[data-theme="arknights"] .sheet-head h3::after{content:" // SYSTEM";
+    font-size:9px;font-weight:600;letter-spacing:.34em;color:var(--faint);vertical-align:2px}
+  body[data-theme="arknights"] .meta-preview{background:#0f141b;border-color:var(--line);border-radius:0}
+  body[data-theme="arknights"] .meta-preview img{border-radius:0}
+  body[data-theme="arknights"] .install-banner{background:#1a2029;border-color:var(--line);
+    border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .install-banner img{border-radius:0}
+  /* 日付の境目：小さなピルを角カットのタグに */
+  body[data-theme="arknights"] .date-head span{background:#1a2029;border-color:var(--line);
+    color:var(--accent);border-radius:2px;letter-spacing:.18em;
+    clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+  body[data-theme="arknights"] .date-head span::before{content:"// ";color:#facc15}
+  /* 投稿カード：ダークグレー＋角カット＋ハザードストライプ＋L字コーナー */
+  body[data-theme="arknights"] .post{position:relative;background:#1a2029;
+    border:1px solid var(--line);border-radius:0;margin-top:6px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+    clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .post::before{content:"";position:absolute;z-index:2;
+    top:0;left:0;width:84px;height:6px;pointer-events:none;
+    background:repeating-linear-gradient(45deg,#facc15 0 7px,#1a2029 7px 14px)}
+  body[data-theme="arknights"] .post::after{content:"";position:absolute;z-index:2;
+    left:6px;bottom:6px;width:16px;height:16px;pointer-events:none;
+    border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);opacity:.75}
+  body[data-theme="arknights"] .post-frame{border-color:#333e4b;border-radius:0;background:#0f141b}
+  body[data-theme="arknights"] .post-frame.playing.embed-audio,
+  body[data-theme="arknights"] .post-frame.playing.embed-album{background:#0f141b}
+  body[data-theme="arknights"] .frame-play{background:rgba(34,211,238,.95);color:#052630;
+    border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  body[data-theme="arknights"] .post-frame-ph{background:var(--accent-soft);color:var(--accent)}
+  body[data-theme="arknights"] .post-kind{color:var(--accent);letter-spacing:.24em}
+  body[data-theme="arknights"] .post-kind .service{color:var(--faint)}
+  body[data-theme="arknights"] .post-title{letter-spacing:.02em}
+  body[data-theme="arknights"] .post-title a{color:var(--text)}
+  body[data-theme="arknights"] .play-btn{background:var(--accent);color:#052630;
+    border-radius:0;letter-spacing:.14em;
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+    box-shadow:0 6px 18px rgba(34,211,238,.22)}
+  body[data-theme="arknights"] .photo-preview{border-radius:0}
+  body[data-theme="arknights"] .mark-btn{background:transparent;border:1.5px solid var(--accent);
+    color:var(--accent);border-radius:2px;letter-spacing:.06em;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .mark-btn.on{background:var(--accent);border-color:transparent;
+    color:#052630}
+  body[data-theme="arknights"] .emoji-btn{border-radius:2px}
+  body[data-theme="arknights"] .emoji-btn.on{background:var(--accent-soft);
+    border-color:var(--accent)}
+  body[data-theme="arknights"] .folder-btn{background:#141a21;border-color:var(--line);
+    color:var(--muted);border-radius:2px;
+    clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .folder-btn.in{background:var(--accent-soft);
+    border-color:var(--accent);color:var(--accent)}
+  body[data-theme="arknights"] .post-foot{border-top-color:#2b333d}
+  body[data-theme="arknights"] .post-foot .poster{color:#c7d2dd}
+  body[data-theme="arknights"] .post-foot .poster::before{content:"// ";
+    color:var(--accent);font-size:10px;letter-spacing:.1em}
+  /* カレンダー */
+  body[data-theme="arknights"] .cal-nav{background:#1a2029;border-color:var(--line);
+    color:var(--muted);border-radius:2px}
+  body[data-theme="arknights"] .cal-day{border-radius:2px}
+  body[data-theme="arknights"] .cal-day.has::after{border-radius:0;background:var(--accent)}
+  body[data-theme="arknights"] .cal-day.today{border-color:#facc15}
+  body[data-theme="arknights"] .cal-day.selected{background:var(--accent-soft);
+    border-color:var(--accent);color:var(--accent)}
+  /* 設定シート内の選択肢 */
+  body[data-theme="arknights"] .theme-option{background:#1a2029;border-color:var(--line);
+    border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .theme-option.on{border-color:var(--accent);
+    background:var(--accent-soft)}
+  body[data-theme="arknights"] .theme-check{background:#0f141b;border-color:var(--line);
+    border-radius:2px}
+  body[data-theme="arknights"] .theme-option.on .theme-check{background:var(--accent);
+    border-color:transparent;color:#052630}
+  body[data-theme="arknights"] .theme-preview{border-radius:0;border-color:var(--line)}
+  body[data-theme="arknights"] .my-service-chip{background:#1a2029;border-color:var(--line);
+    color:var(--muted);border-radius:2px;
+    clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .my-service-chip.on{background:var(--accent);
+    border-color:transparent;color:#052630}
+  body[data-theme="arknights"] .preview-btn{background:#141a21;border-color:var(--line);
+    color:var(--accent);border-radius:2px;
+    clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .preview-btn.playing{background:var(--accent);
+    border-color:transparent;color:#052630}
+  body[data-theme="arknights"] .post-room-choice{background:#1a2029;border-color:var(--line);
+    border-radius:2px}
+  /* プレイリスト画面・一覧行 */
+  body[data-theme="arknights"] .folder-row{border-bottom-color:var(--line)}
+  body[data-theme="arknights"] .folder-row .folder-main:active{background:#202834}
+  body[data-theme="arknights"] .folder-row .folder-state{color:var(--accent)}
+  body[data-theme="arknights"] .pl-track{background:#1a2029;border-color:var(--line);
+    border-radius:0;box-shadow:0 8px 22px rgba(0,0,0,.4);
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .pl-thumb,
+  body[data-theme="arknights"] .pl-thumb-ph{border-radius:0}
+  body[data-theme="arknights"] .pl-thumb-ph{background:var(--accent-soft);color:var(--accent)}
+  body[data-theme="arknights"] .pl-title{letter-spacing:.02em}
+  body[data-theme="arknights"] .pl-title a{color:var(--text)}
+  body[data-theme="arknights"] .pl-listen{background:var(--accent);color:#052630;
+    border-radius:2px;letter-spacing:.08em;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+  body[data-theme="arknights"] .pl-badge{border-color:rgba(250,204,21,.6);color:#facc15;
+    background:rgba(250,204,21,.08);border-radius:2px}
+  body[data-theme="arknights"] .yt-embed-wrap{border-radius:0;border:1px solid var(--line)}
+  body[data-theme="arknights"] #toast{background:var(--accent);color:#052630;
+    border-radius:2px;font-weight:700;
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+  body[data-theme="arknights"] footer{border-top-color:var(--line);letter-spacing:.2em}
+  @media (max-width:380px){
+    body[data-theme="arknights"] .post{border-radius:0}
+    body[data-theme="arknights"] .post::before{width:64px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -527,7 +746,7 @@
 /* 保存済みテーマを描画前に反映（デフォルトはかわいい青） */
 try {
   var savedTheme = localStorage.getItem("nowshare_theme");
-  if (savedTheme === "minimal" || savedTheme === "cute-blue") {
+  if (savedTheme === "minimal" || savedTheme === "cute-blue" || savedTheme === "arknights") {
     document.body.setAttribute("data-theme", savedTheme);
   }
 } catch (e) {}
@@ -804,6 +1023,11 @@ try {
         <span class="grow"><span class="t">かわいい青</span><br><span class="s">パステル水色・丸み・マステ風</span></span>
         <span class="theme-check">✓</span>
       </button>
+      <button class="theme-option" type="button" data-theme-value="arknights">
+        <span class="theme-preview arknights"></span>
+        <span class="grow"><span class="t">アークナイツ風</span><br><span class="s">ダーク・シアン・角カット</span></span>
+        <span class="theme-check">✓</span>
+      </button>
       <button class="theme-option" type="button" data-theme-value="minimal">
         <span class="theme-preview minimal"></span>
         <span class="grow"><span class="t">ミニマル</span><br><span class="s">白＋インディゴのシンプル</span></span>
@@ -948,7 +1172,8 @@ Array.prototype.forEach.call(document.querySelectorAll(".sheet-overlay"), functi
 /* ===== テーマ（見る側が選ぶ。選択はこの端末に保存） ===== */
 var LS_THEME = "nowshare_theme";
 function currentTheme() {
-  return document.body.getAttribute("data-theme") === "minimal" ? "minimal" : "cute-blue";
+  var t = document.body.getAttribute("data-theme");
+  return (t === "minimal" || t === "arknights") ? t : "cute-blue";
 }
 function renderThemeOptions() {
   var cur = currentTheme();
@@ -957,7 +1182,7 @@ function renderThemeOptions() {
   });
 }
 function applyTheme(t) {
-  if (t !== "minimal" && t !== "cute-blue") t = "cute-blue";
+  if (t !== "minimal" && t !== "cute-blue" && t !== "arknights") t = "cute-blue";
   document.body.setAttribute("data-theme", t);
   try { localStorage.setItem(LS_THEME, t); } catch (e) {}
   renderThemeOptions();
