@@ -13,6 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="Now共有">
 <link rel="apple-touch-icon" href="https://mompjfgobmrvrivrsrfq.supabase.co/storage/v1/object/public/photos/pwa/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://mompjfgobmrvrivrsrfq.supabase.co/storage/v1/object/public/photos/pwa/icon-192.png">
+<!-- かわいい青テーマ用の丸ゴシック（読み込めなくても端末のフォントにフォールバック） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --accent:#4f46e5;
@@ -297,13 +301,141 @@
     .sheet{padding-top:18px}
     .cal-day{padding:7px 0 9px;font-size:12.5px}
   }
+  /* ===== テーマ切替UI（両テーマ共通） ===== */
+  .header-actions{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+  .theme-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+  .theme-options{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .theme-option{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;cursor:pointer}
+  .theme-option.on{border-color:var(--accent);background:var(--accent-soft)}
+  .theme-option .grow{flex:1;min-width:0}
+  .theme-option .t{font-weight:700}
+  .theme-option .s{font-size:12px;color:var(--muted)}
+  .theme-check{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+    background:#fff;color:transparent;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .theme-option.on .theme-check{background:var(--accent);border-color:var(--accent);color:#fff}
+  .theme-preview{flex:none;width:64px;height:48px;border-radius:12px;position:relative;
+    overflow:hidden;border:1px solid var(--line)}
+  .theme-preview.cute{background:linear-gradient(180deg,#dff0ff,#eaf4ff)}
+  .theme-preview.cute::before{content:"";position:absolute;left:10px;right:10px;top:15px;bottom:6px;
+    background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(56,140,210,.18)}
+  .theme-preview.cute::after{content:"";position:absolute;left:50%;top:9px;width:26px;height:9px;
+    transform:translateX(-50%) rotate(-4deg);background:rgba(125,196,245,.65);border-radius:2px}
+  .theme-preview.minimal{background:#fff}
+  .theme-preview.minimal::before{content:"";position:absolute;left:10px;right:10px;top:12px;height:8px;
+    border-radius:4px;background:#4f46e5}
+  .theme-preview.minimal::after{content:"";position:absolute;left:10px;right:22px;top:26px;height:6px;
+    border-radius:3px;background:#e5e7eb}
+  /* ===== かわいい青テーマ（青のみ・パステル水色＋丸み＋マステ） =====
+     既存CSSは書き換えず、CSS変数の差し替え＋上書きで表現する。
+     レスポンシブ修正（入力欄16px・折り返し等）には触れない */
+  html:has(body[data-theme="cute-blue"]){background:#eaf4ff}
+  body[data-theme="cute-blue"]{
+    --accent:#1f86d6;
+    --accent-soft:#e1f1fd;
+    --text:#173a5e;
+    --muted:#55748f;
+    --faint:#8aa9c4;
+    --line:#d3e7f8;
+    --bg:#ffffff;
+    --bg-soft:#eaf4ff;
+    --radius:16px;
+    font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:linear-gradient(180deg,#d9edff 0%,#eaf4ff 340px,#f2f9ff 100%);
+    background-attachment:fixed;
+  }
+  body[data-theme="cute-blue"] .shell{background:transparent;border-color:rgba(168,212,245,.6)}
+  body[data-theme="cute-blue"] header{background:rgba(234,244,255,.92);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:rgba(168,212,245,.6)}
+  body[data-theme="cute-blue"] .logo{letter-spacing:.04em}
+  body[data-theme="cute-blue"] .name-chip,
+  body[data-theme="cute-blue"] .theme-btn{border-color:#b9dcf6;box-shadow:0 2px 8px rgba(56,140,210,.12)}
+  body[data-theme="cute-blue"] h2{color:#3d7cae;letter-spacing:.05em}
+  body[data-theme="cute-blue"] .input{background:#fcfeff;border-color:#c4e1f7}
+  body[data-theme="cute-blue"] .input:focus{border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(77,178,240,.25)}
+  body[data-theme="cute-blue"] .btn{border-radius:999px;border-color:transparent;
+    background:linear-gradient(135deg,#4db2f0,#1f86d6);
+    box-shadow:0 4px 12px rgba(31,134,214,.28)}
+  body[data-theme="cute-blue"] .btn.ghost{background:#fff;color:var(--accent);
+    border:1.5px solid #a8d4f5;box-shadow:none}
+  body[data-theme="cute-blue"] .btn.plain{background:#fff;border:1px solid #c4e1f7;box-shadow:none}
+  body[data-theme="cute-blue"] .btn.attention{animation:btn-pulse-blue 1.2s ease-in-out infinite}
+  @keyframes btn-pulse-blue{0%,100%{box-shadow:0 0 0 0 rgba(77,178,240,.5)}50%{box-shadow:0 0 0 7px rgba(77,178,240,0)}}
+  /* ルーム一覧はカード型に */
+  body[data-theme="cute-blue"] .list{border-top:none}
+  body[data-theme="cute-blue"] .list-item{background:#fff;border:1px solid #d9ecfc;
+    border-radius:20px;padding:14px 16px;margin-bottom:10px;
+    box-shadow:0 2px 6px rgba(56,140,210,.08),0 10px 24px rgba(56,140,210,.10)}
+  body[data-theme="cute-blue"] .list-item:active{background:var(--accent-soft)}
+  body[data-theme="cute-blue"] .avatar{background:linear-gradient(135deg,#bfe3fb,#8ecdf5);color:#14639f}
+  body[data-theme="cute-blue"] .empty{background:rgba(255,255,255,.75);
+    border:1px dashed #a8d4f5;border-radius:20px;padding:22px 16px;text-align:center;color:var(--muted)}
+  body[data-theme="cute-blue"] .invite-btn{border-color:#b9dcf6;
+    box-shadow:0 2px 8px rgba(56,140,210,.10)}
+  body[data-theme="cute-blue"] .chip,
+  body[data-theme="cute-blue"] .tab{background:rgba(255,255,255,.88);border-color:#c4e1f7}
+  body[data-theme="cute-blue"] .chip.active,
+  body[data-theme="cute-blue"] .tab.active{background:linear-gradient(135deg,#4db2f0,#1f86d6);
+    border-color:transparent;color:#fff}
+  body[data-theme="cute-blue"] .cal-toggle{border-radius:20px;border-color:#d9ecfc;
+    box-shadow:0 2px 6px rgba(56,140,210,.08)}
+  body[data-theme="cute-blue"] .fab{background:linear-gradient(135deg,#4db2f0,#1f86d6);
+    border:3px solid #fff;box-shadow:0 8px 22px rgba(31,134,214,.38)}
+  body[data-theme="cute-blue"] .sheet-overlay{background:rgba(23,58,94,.4)}
+  body[data-theme="cute-blue"] .sheet{border-radius:28px 28px 0 0;
+    background:linear-gradient(180deg,#f4faff,#ffffff 140px)}
+  body[data-theme="cute-blue"] .meta-preview{border-radius:18px;background:#fff;border-color:#d9ecfc}
+  body[data-theme="cute-blue"] .install-banner{border-radius:20px;border-color:#b9dcf6;
+    background:rgba(255,255,255,.85)}
+  /* 投稿カード：白・角丸大きめ・柔らかい青影＋マステ風テープ */
+  body[data-theme="cute-blue"] .date-head{color:#2e7fb8;margin-bottom:2px}
+  body[data-theme="cute-blue"] .post{position:relative;border-radius:24px;border-color:#d9ecfc;
+    margin-top:18px;
+    box-shadow:0 2px 6px rgba(56,140,210,.08),0 14px 30px rgba(56,140,210,.13)}
+  body[data-theme="cute-blue"] .post::before{content:"";position:absolute;z-index:2;
+    top:-12px;left:50%;width:96px;height:26px;
+    transform:translateX(-50%) rotate(-3deg);
+    background:repeating-linear-gradient(45deg,rgba(125,196,245,.55) 0 8px,rgba(175,221,251,.55) 8px 16px);
+    border-radius:2px;
+    clip-path:polygon(2% 0,98% 4%,100% 92%,96% 100%,3% 96%,0 8%);
+    box-shadow:0 1px 3px rgba(56,140,210,.15);pointer-events:none}
+  body[data-theme="cute-blue"] .post-frame{border-radius:18px;border-color:#e1f0fc}
+  body[data-theme="cute-blue"] .frame-play{background:rgba(31,134,214,.94);
+    box-shadow:0 6px 18px rgba(31,134,214,.4)}
+  body[data-theme="cute-blue"] .play-btn{border-radius:999px;
+    background:linear-gradient(135deg,#4db2f0,#1f86d6);
+    box-shadow:0 6px 16px rgba(31,134,214,.32)}
+  body[data-theme="cute-blue"] .mark-btn{border-color:#7dbfec;color:#1470b8}
+  body[data-theme="cute-blue"] .mark-btn.on{background:linear-gradient(135deg,#4db2f0,#1f86d6);
+    border-color:transparent;color:#fff}
+  body[data-theme="cute-blue"] .folder-btn{border-color:#c4e1f7}
+  body[data-theme="cute-blue"] .cal-day{border-radius:12px}
+  body[data-theme="cute-blue"] #toast{background:#173a5e}
+  body[data-theme="cute-blue"] footer{border-top-color:rgba(168,212,245,.6)}
+  @media (max-width:380px){
+    body[data-theme="cute-blue"] .post::before{width:80px;height:23px;top:-11px}
+  }
 </style>
 </head>
-<body>
+<body data-theme="cute-blue">
+<script>
+/* 保存済みテーマを描画前に反映（デフォルトはかわいい青） */
+try {
+  var savedTheme = localStorage.getItem("nowshare_theme");
+  if (savedTheme === "minimal" || savedTheme === "cute-blue") {
+    document.body.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
 <div class="shell">
   <header>
     <div class="logo">Now<span>共有</span></div>
-    <button class="name-chip" id="nameChip" title="名前を変更">名前：<b>未設定</b></button>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" type="button" title="テーマを変更" aria-label="テーマを変更">🎨</button>
+      <button class="name-chip" id="nameChip" title="名前を変更">名前：<b>未設定</b></button>
+    </div>
   </header>
 
   <main>
@@ -537,6 +669,26 @@
   </div>
 </div>
 
+<!-- ===== テーマ選択シート ===== -->
+<div class="sheet-overlay hidden" id="themeSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>🎨 テーマ</h3><button class="sheet-close" data-close-sheet="themeSheet">×</button></div>
+    <p class="note">見た目は自分の端末だけに保存されます。友達の画面には影響しません。</p>
+    <div class="theme-options" id="themeOptions">
+      <button class="theme-option" type="button" data-theme-value="cute-blue">
+        <span class="theme-preview cute"></span>
+        <span class="grow"><span class="t">かわいい青</span><br><span class="s">パステル水色・丸み・マステ風</span></span>
+        <span class="theme-check">✓</span>
+      </button>
+      <button class="theme-option" type="button" data-theme-value="minimal">
+        <span class="theme-preview minimal"></span>
+        <span class="grow"><span class="t">ミニマル</span><br><span class="s">白＋インディゴのシンプル</span></span>
+        <span class="theme-check">✓</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -655,6 +807,36 @@ document.addEventListener("click", function (e) {
 Array.prototype.forEach.call(document.querySelectorAll(".sheet-overlay"), function (ov) {
   ov.addEventListener("click", function (e) { if (e.target === ov) ov.classList.add("hidden"); });
 });
+
+/* ===== テーマ（見る側が選ぶ。選択はこの端末に保存） ===== */
+var LS_THEME = "nowshare_theme";
+function currentTheme() {
+  return document.body.getAttribute("data-theme") === "minimal" ? "minimal" : "cute-blue";
+}
+function renderThemeOptions() {
+  var cur = currentTheme();
+  Array.prototype.forEach.call(document.querySelectorAll("#themeOptions .theme-option"), function (el) {
+    el.classList.toggle("on", el.getAttribute("data-theme-value") === cur);
+  });
+}
+function applyTheme(t) {
+  if (t !== "minimal" && t !== "cute-blue") t = "cute-blue";
+  document.body.setAttribute("data-theme", t);
+  try { localStorage.setItem(LS_THEME, t); } catch (e) {}
+  renderThemeOptions();
+}
+$("themeBtn").addEventListener("click", function () {
+  renderThemeOptions();
+  openSheet("themeSheet");
+});
+$("themeOptions").addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-theme-value]");
+  if (!opt) return;
+  applyTheme(opt.getAttribute("data-theme-value"));
+  closeSheet("themeSheet");
+  toast("テーマを変えました");
+});
+renderThemeOptions();
 
 /* ===== 名前 ===== */
 function renderName() {
