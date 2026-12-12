@@ -1129,6 +1129,174 @@
     background:linear-gradient(#12a5c4,#12a5c4) 6px 18px/30px 7px no-repeat,
       linear-gradient(180deg,#f0f0f0,#e2e2e2);
     border-color:#c9c9c9}
+  /* ===== スタイリッシュ最終調整：薄灰色のボード＋紙カード =====
+     画鋲は削除。背景を薄めの灰色にして、紙カードの硬い影を見せる。
+     背景に乗る文字・ヘッダー・シートも明るい面に合わせて反転する */
+  html:has(body[data-theme="arknights"]){background:#b7b7b7}
+  body[data-theme="arknights"]{
+    --text:#222222;--muted:#4f4f4f;--faint:#5f5f5f;
+    --line:rgba(0,0,0,.22);--bg:#bcbcbc;--bg-soft:#a9a9a9;
+    --danger:#a61b14;--danger-bg:rgba(166,27,20,.12);
+    --raise:linear-gradient(180deg,#d7d7d7 0%,#c9c9c9 100%);
+    --raise-shadow:inset 0 1px 0 rgba(255,255,255,.55),4px 4px 0 rgba(0,0,0,.38);
+    --sink-bg:#a6a6a6;
+    --sink-shadow:inset 0 2px 6px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.35);
+    color-scheme:light;background:#b7b7b7;color:var(--text)}
+  body[data-theme="arknights"] ::selection{background:rgba(18,165,196,.28)}
+  body[data-theme="arknights"] header{background:rgba(183,183,183,.94);
+    border-bottom:1px solid rgba(0,0,0,.22);
+    box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  body[data-theme="arknights"] .logo{color:#1d1d1d}
+  body[data-theme="arknights"] .logo span{color:#1d1d1d}
+  body[data-theme="arknights"] .logo::after{color:#5a5a5a}
+  body[data-theme="arknights"] a{color:#333333}
+  body[data-theme="arknights"] h2{color:#444444}
+  body[data-theme="arknights"] .sheet-section-title{color:#222222}
+  body[data-theme="arknights"] .name-chip,
+  body[data-theme="arknights"] .theme-btn{background:#d2d2d2;border-color:#555555;
+    color:#333333;box-shadow:3px 3px 0 rgba(0,0,0,.34)}
+  body[data-theme="arknights"] .name-chip b{color:#1d1d1d}
+  /* 入力欄は明るい凹面。16pxは維持 */
+  body[data-theme="arknights"] .input{background:#e4e4e4;border-color:#777777;
+    color:#222222;caret-color:#222222;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.18)}
+  body[data-theme="arknights"] .input::placeholder{color:#777777}
+  body[data-theme="arknights"] .input:focus{border-color:#333333;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.18),0 0 0 1px #333333}
+  body[data-theme="arknights"] .error{border-color:rgba(166,27,20,.45)}
+  /* ボタン類：主ボタンは濃い灰色、副ボタンは明るい灰色＋硬い影 */
+  body[data-theme="arknights"] .btn:not(.ghost):not(.plain){
+    background:#2b2b2b;border:1px solid #2b2b2b;color:#f2f2f2;
+    box-shadow:4px 4px 0 rgba(0,0,0,.42)}
+  body[data-theme="arknights"] .btn:not(.ghost):not(.plain):active{
+    transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.42)}
+  body[data-theme="arknights"] .btn.ghost,
+  body[data-theme="arknights"] .btn.plain,
+  body[data-theme="arknights"] .invite-btn,
+  body[data-theme="arknights"] .cal-toggle,
+  body[data-theme="arknights"] .cal-nav{
+    background:#d8d8d8;border:1px solid #555555;color:#222222;
+    box-shadow:3px 3px 0 rgba(0,0,0,.34)}
+  body[data-theme="arknights"] .btn.ghost:active,
+  body[data-theme="arknights"] .btn.plain:active,
+  body[data-theme="arknights"] .invite-btn:active,
+  body[data-theme="arknights"] .cal-toggle:active{
+    transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.34)}
+  @keyframes btn-pulse-stylish{
+    0%,100%{box-shadow:4px 4px 0 rgba(0,0,0,.42),0 0 0 0 rgba(43,43,43,.45)}
+    50%{box-shadow:4px 4px 0 rgba(0,0,0,.42),0 0 0 7px rgba(43,43,43,0)}}
+  /* 一覧・空表示・バナーも紙面／凹面で影を見せる */
+  body[data-theme="arknights"] .list-item,
+  body[data-theme="arknights"] .install-banner{
+    background:linear-gradient(180deg,#f0f0f0 0%,#e6e6e6 100%);
+    border:1px solid #b5b5b5;color:#222222;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),6px 6px 0 rgba(0,0,0,.42)}
+  body[data-theme="arknights"] .list-item:active{background:#dddddd;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),3px 3px 0 rgba(0,0,0,.42)}
+  body[data-theme="arknights"] .avatar{background:#cfcfcf;border:1px solid #888888;
+    color:#444444;box-shadow:inset 0 2px 5px rgba(0,0,0,.18)}
+  body[data-theme="arknights"] .empty{background:#a9a9a9;border:1px solid #777777;
+    color:#444444;box-shadow:var(--sink-shadow)}
+  body[data-theme="arknights"] .install-banner .close{color:#555555}
+  /* ルーム画面まわり */
+  body[data-theme="arknights"] .back{color:#333333}
+  body[data-theme="arknights"] .room-bar h3{color:#1d1d1d}
+  body[data-theme="arknights"] .invite code{background:#e2e2e2;border-color:#888888;
+    color:#222222;box-shadow:inset 0 2px 5px rgba(0,0,0,.16)}
+  body[data-theme="arknights"] .invite button{color:#222222;
+    text-decoration:underline;text-underline-offset:2px}
+  /* チップ／タブ／選択肢：未選択は明るい灰色、選択中は濃い灰色＋シアンの小さい印 */
+  body[data-theme="arknights"] .chip,
+  body[data-theme="arknights"] .tab,
+  body[data-theme="arknights"] .my-service-chip,
+  body[data-theme="arknights"] .post-room-choice{
+    background:#d2d2d2;border:1px solid #666666;color:#333333;
+    box-shadow:3px 3px 0 rgba(0,0,0,.34)}
+  body[data-theme="arknights"] .chip.active,
+  body[data-theme="arknights"] .tab.active,
+  body[data-theme="arknights"] .my-service-chip.on{
+    background:#2b2b2b;border-color:#2b2b2b;color:#f2f2f2;
+    box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  body[data-theme="arknights"] .post-room-choice input{accent-color:#2b2b2b}
+  /* シートは背景より一段明るい灰色の面 */
+  body[data-theme="arknights"] .sheet-overlay{background:rgba(40,40,40,.48)}
+  body[data-theme="arknights"] .sheet{
+    background:linear-gradient(180deg,#d6d6d6 0%,#c8c8c8 100%);
+    border-top:1px solid #666666;color:#222222;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 -6px 0 rgba(0,0,0,.38)}
+  body[data-theme="arknights"] .sheet-head h3{color:#1d1d1d}
+  body[data-theme="arknights"] .sheet-close{color:#444444}
+  body[data-theme="arknights"] .meta-preview{background:#e2e2e2;border-color:#888888;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.16)}
+  body[data-theme="arknights"] .theme-option{background:#d8d8d8;border-color:#777777;
+    color:#222222;box-shadow:4px 4px 0 rgba(0,0,0,.36)}
+  body[data-theme="arknights"] .theme-option.on{background:#c2c2c2;border-color:#333333;
+    box-shadow:inset 3px 0 0 var(--accent),4px 4px 0 rgba(0,0,0,.38)}
+  body[data-theme="arknights"] .theme-check{background:#e6e6e6;border-color:#777777;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.16)}
+  body[data-theme="arknights"] .theme-option.on .theme-check{background:#2b2b2b;
+    border-color:#2b2b2b;color:#f2f2f2}
+  body[data-theme="arknights"] .theme-preview{border-color:#777777}
+  body[data-theme="arknights"] .folder-row{border-bottom-color:rgba(0,0,0,.18)}
+  body[data-theme="arknights"] .folder-row .folder-main:active{background:rgba(0,0,0,.06)}
+  body[data-theme="arknights"] .folder-row .folder-state{color:#333333}
+  /* 日付タグは濃い面で、薄灰色の背景から浮かせる */
+  body[data-theme="arknights"] .date-head span{background:#2b2b2b;
+    border-color:#111111;color:#f2f2f2;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+  /* 画鋲は削除。カード上部の余白は種類タグのはみ出し分だけ残す */
+  body[data-theme="arknights"] .post{margin:20px 8px 26px 0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),8px 8px 0 rgba(0,0,0,.48)}
+  body[data-theme="arknights"] .post::before,
+  body[data-theme="arknights"] .post::after{content:none;display:none}
+  body[data-theme="arknights"] .pl-track{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),7px 7px 0 rgba(0,0,0,.45)}
+  /* 試聴・聞いた/見た・プレイリスト追加・絵文字は枠と影を完全に揃える。
+     ON状態は面の色だけで区別する */
+  body[data-theme="arknights"] .post .mark-btn,
+  body[data-theme="arknights"] .post .preview-btn,
+  body[data-theme="arknights"] .post .folder-btn,
+  body[data-theme="arknights"] .post .emoji-btn,
+  body[data-theme="arknights"] .pl-track .preview-btn{
+    background:#f7f7f7;border:1.5px solid #4a4a4a;color:#222222;
+    box-shadow:3px 3px 0 rgba(0,0,0,.32)}
+  body[data-theme="arknights"] .post .mark-btn.on,
+  body[data-theme="arknights"] .post .preview-btn.playing,
+  body[data-theme="arknights"] .post .folder-btn.in,
+  body[data-theme="arknights"] .post .emoji-btn.on,
+  body[data-theme="arknights"] .pl-track .preview-btn.playing{
+    background:#2b2b2b;border:1.5px solid #4a4a4a;color:#f0f0f0;
+    box-shadow:3px 3px 0 rgba(0,0,0,.32)}
+  body[data-theme="arknights"] .post .mark-btn:active,
+  body[data-theme="arknights"] .post .preview-btn:active,
+  body[data-theme="arknights"] .post .folder-btn:active,
+  body[data-theme="arknights"] .post .emoji-btn:active,
+  body[data-theme="arknights"] .pl-track .preview-btn:active{
+    transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.32)}
+  /* カレンダー・バッジ・埋め込み・トースト・フッター */
+  body[data-theme="arknights"] .cal-day{color:#333333}
+  body[data-theme="arknights"] .cal-day.has{color:#111111}
+  body[data-theme="arknights"] .cal-day.has::after{background:#333333}
+  body[data-theme="arknights"] .cal-day.today{border-color:#333333}
+  body[data-theme="arknights"] .cal-day.selected{background:#2b2b2b;
+    border-color:#2b2b2b;color:#f2f2f2;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  body[data-theme="arknights"] .pl-badge{background:#d8d8d8;border-color:#777777;
+    color:#333333;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+  body[data-theme="arknights"] .pl-yt-open{color:#444444}
+  body[data-theme="arknights"] .yt-embed-wrap{border:1px solid #555555;
+    box-shadow:7px 7px 0 rgba(0,0,0,.45)}
+  body[data-theme="arknights"] #toast{background:#2b2b2b;color:#f2f2f2;
+    border:1px solid #111111;box-shadow:6px 6px 0 rgba(0,0,0,.48)}
+  body[data-theme="arknights"] footer{border-top-color:rgba(0,0,0,.22);color:#555555}
+  /* 設定プレビュー：薄灰色のボード＋紙カード＋シアンの帯。ピンは無し */
+  .theme-preview.arknights{background:#b7b7b7;border-color:#777777}
+  .theme-preview.arknights::before{left:8px;right:14px;top:10px;bottom:7px;
+    background:linear-gradient(#12a5c4,#12a5c4) 6px 16px/30px 7px no-repeat,
+      linear-gradient(180deg,#f0f0f0,#e2e2e2);
+    border:1px solid #b5b5b5;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+  .theme-preview.arknights::after{content:none;display:none}
+  @media (max-width:380px){
+    body[data-theme="arknights"] .post{margin:18px 7px 24px 0}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -1415,7 +1583,7 @@ try {
       </button>
       <button class="theme-option" type="button" data-theme-value="arknights">
         <span class="theme-preview arknights"></span>
-        <span class="grow"><span class="t">スタイリッシュ</span><br><span class="s">ダーク・灰色・立体感</span></span>
+        <span class="grow"><span class="t">スタイリッシュ</span><br><span class="s">薄灰色・紙カード・立体感</span></span>
         <span class="theme-check">✓</span>
       </button>
       <button class="theme-option" type="button" data-theme-value="minimal">
