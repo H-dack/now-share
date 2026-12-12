@@ -741,6 +741,79 @@
   @media (max-width:380px){
     body[data-theme="arknights"] .post{border-radius:14px}
   }
+  /* スタイリッシュ調整：丸みを落として角張らせ、投稿カードは画鋲で留める。
+     影と凹凸はそのまま残し、clip-pathでは影を切らない */
+  body[data-theme="arknights"]{--radius:2px}
+  body[data-theme="arknights"] .name-chip,
+  body[data-theme="arknights"] .theme-btn,
+  body[data-theme="arknights"] .input,
+  body[data-theme="arknights"] .btn,
+  body[data-theme="arknights"] .btn.small,
+  body[data-theme="arknights"] .error,
+  body[data-theme="arknights"] .list-item,
+  body[data-theme="arknights"] .avatar,
+  body[data-theme="arknights"] .empty,
+  body[data-theme="arknights"] .invite-btn,
+  body[data-theme="arknights"] .invite code,
+  body[data-theme="arknights"] .chip,
+  body[data-theme="arknights"] .tab,
+  body[data-theme="arknights"] .cal-toggle,
+  body[data-theme="arknights"] .meta-preview,
+  body[data-theme="arknights"] .meta-preview img,
+  body[data-theme="arknights"] .post,
+  body[data-theme="arknights"] .post-frame,
+  body[data-theme="arknights"] .frame-play,
+  body[data-theme="arknights"] .play-btn,
+  body[data-theme="arknights"] .photo-preview,
+  body[data-theme="arknights"] .cal-nav,
+  body[data-theme="arknights"] .cal-day,
+  body[data-theme="arknights"] .mark-btn,
+  body[data-theme="arknights"] .emoji-btn,
+  body[data-theme="arknights"] .folder-btn,
+  body[data-theme="arknights"] #toast,
+  body[data-theme="arknights"] .install-banner,
+  body[data-theme="arknights"] .install-banner img,
+  body[data-theme="arknights"] .theme-option,
+  body[data-theme="arknights"] .theme-check,
+  body[data-theme="arknights"] .theme-preview,
+  body[data-theme="arknights"] .date-head span,
+  body[data-theme="arknights"] .my-service-chip,
+  body[data-theme="arknights"] .preview-btn,
+  body[data-theme="arknights"] .pl-track,
+  body[data-theme="arknights"] .pl-thumb,
+  body[data-theme="arknights"] .pl-thumb-ph,
+  body[data-theme="arknights"] .pl-listen,
+  body[data-theme="arknights"] .pl-badge,
+  body[data-theme="arknights"] .yt-embed-wrap,
+  body[data-theme="arknights"] .post-room-choice{border-radius:2px}
+  body[data-theme="arknights"] .sheet{border-radius:2px 2px 0 0}
+  body[data-theme="arknights"] .fab{border-radius:3px}
+  /* 設定シートのプレビューも、角張ったカード＋ピンの見た目に合わせる */
+  .theme-preview.arknights::before{border-radius:2px}
+  .theme-preview.arknights::after{left:50%;right:auto;top:7px;width:11px;height:11px;
+    transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ecfeff 0 10%,#67e8f9 28%,#0891b2 68%,#164e63 100%);
+    box-shadow:inset -1px -2px 3px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.55)}
+  /* 投稿カード上部中央の画鋲。かわいい青のマステと同じ位置感で対比させる。
+     ルーム一覧やプレイリスト行には付けず、繰り返しのごちゃつきを避ける */
+  body[data-theme="arknights"] .post{position:relative;margin-top:18px}
+  body[data-theme="arknights"] .post::before{content:"";position:absolute;z-index:3;
+    top:-12px;left:50%;width:24px;height:24px;transform:translateX(-50%);
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 34% 29%,#f0fdff 0 7%,#a5f3fc 16%,#22d3ee 38%,#0891b2 68%,#164e63 100%);
+    border:1px solid rgba(207,250,254,.55);
+    box-shadow:inset -4px -5px 7px rgba(0,0,0,.38),inset 2px 2px 3px rgba(255,255,255,.5),
+      0 6px 9px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.65)}
+  body[data-theme="arknights"] .post::after{content:"";position:absolute;z-index:2;
+    top:8px;left:50%;width:20px;height:6px;pointer-events:none;
+    transform:translateX(-32%) rotate(-7deg);border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,.48) 0,rgba(0,0,0,0) 72%);
+    filter:blur(1.5px)}
+  @media (max-width:380px){
+    body[data-theme="arknights"] .post{margin-top:16px}
+    body[data-theme="arknights"] .post::before{top:-11px;width:22px;height:22px}
+    body[data-theme="arknights"] .post::after{top:7px;width:18px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
