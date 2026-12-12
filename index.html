@@ -211,6 +211,20 @@
   .emoji-btn .n{font-size:12px;margin-left:2px}
   .who{font-size:12px;color:var(--faint);margin-top:6px;word-break:break-word}
   .who:empty{display:none}
+  /* 自分用フォルダ */
+  .folder-btn{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 14px;font-size:13px;color:var(--muted)}
+  .folder-btn.in{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .folder-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+  .folder-row .folder-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+    background:none;border:none;text-align:left;padding:14px 4px;cursor:pointer}
+  .folder-row .folder-main:active{background:var(--bg-soft)}
+  .folder-row .folder-name{flex:1;min-width:0;font-weight:600;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .folder-row .folder-sub{font-size:12px;color:var(--faint);flex:none}
+  .folder-row .folder-state{font-size:13px;color:var(--accent);font-weight:600;flex:none}
+  .folder-del{flex:none;background:none;border:none;color:var(--danger);font-size:13px;padding:8px}
+  .folder-empty{padding:20px 4px;color:var(--faint);font-size:14px}
   #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
     background:#111827;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;
     opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
@@ -275,6 +289,7 @@
       <div class="room-bar">
         <button class="back" id="backBtn">← 一覧</button>
         <h3 id="roomTitle">ルーム</h3>
+        <button class="invite-btn" id="foldersBtn" type="button">🔖 フォルダ</button>
         <button class="invite-btn" id="inviteBtn" type="button">招待</button>
       </div>
       <div class="members-small" id="roomMembersSmall"></div>
@@ -302,6 +317,17 @@
         </div>
       </section>
       <button class="fab" id="fabBtn" title="投稿する">＋</button>
+    </div>
+
+    <!-- ===== 自分用フォルダ（中身） ===== -->
+    <div id="view-folder" class="hidden">
+      <div class="room-bar">
+        <button class="back" id="folderBackBtn" type="button">← ルーム</button>
+        <h3 id="folderTitle">フォルダ</h3>
+        <button class="invite-btn" id="folderDeleteBtn" type="button" style="color:var(--danger)">削除</button>
+      </div>
+      <div class="members-small">自分だけのフォルダです。日付をまたいで、新しい順に並んでいます。</div>
+      <div id="folderPostsArea"></div>
     </div>
   </main>
 
@@ -421,6 +447,40 @@
   </div>
 </div>
 
+<!-- ===== 自分用フォルダ一覧シート ===== -->
+<div class="sheet-overlay hidden" id="foldersSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>🔖 自分のフォルダ</h3><button class="sheet-close" data-close-sheet="foldersSheet">×</button></div>
+    <p class="note">気になった音楽・動画を入れておく、自分だけのフォルダです。日付をまたいで残ります。</p>
+    <div id="folderList"></div>
+    <hr>
+    <div class="field">
+      <label for="newFolderName">新しいフォルダを作る</label>
+      <div class="row">
+        <input class="input" id="newFolderName" type="text" maxlength="50" placeholder="例：後で聞く" autocomplete="off">
+        <button class="btn ghost" id="createFolderBtn" type="button">作る</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== フォルダに入れるシート ===== -->
+<div class="sheet-overlay hidden" id="folderPickSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>🔖 フォルダに入れる</h3><button class="sheet-close" data-close-sheet="folderPickSheet">×</button></div>
+    <p class="note" id="folderPickTarget"></p>
+    <div id="folderPickList"></div>
+    <hr>
+    <div class="field">
+      <label for="newFolderNamePick">新しいフォルダを作って入れる</label>
+      <div class="row">
+        <input class="input" id="newFolderNamePick" type="text" maxlength="50" placeholder="例：後で見る" autocomplete="off">
+        <button class="btn ghost" id="createFolderPickBtn" type="button">作って入れる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -452,6 +512,11 @@ var roomPosts = [], roomMarks = [], roomReactions = []; // 表示中ルームの
 var calYear = null, calMonth = null; // カレンダー表示中の年月（アプリ日付基準）
 var selectedDayKey = null; // カレンダーで選択中の日（アプリ日付キー）
 var onlyUnseen = false; // 「まだ聞いてない／見てない」だけ表示するか
+var myFolders = [], myFolderItems = []; // 自分用フォルダとその中身（このルーム・自分の名前のもの）
+var foldersReady = null; // null=未確認 true=使える false=テーブル未作成等で使えない
+var foldersSig = ""; // フォルダ状態の変化検知用
+var pickPostId = null; // 「フォルダに入れる」シートの対象投稿
+var openFolderId = null; // フォルダ中身画面で開いているフォルダ
 
 var KIND_LABEL = { music: "音楽", video: "動画", web: "サイト", phone: "スマホ状態", photo: "写真" };
 var KIND_ICON  = { music: "🎵", video: "📺", web: "🌐", phone: "📱", photo: "🖼" };
@@ -651,6 +716,9 @@ function openRoom(id) {
   calYear = ad.getFullYear(); calMonth = ad.getMonth();
   selectedDayKey = null;
   onlyUnseen = false;
+  myFolders = []; myFolderItems = []; foldersReady = null; foldersSig = "";
+  pickPostId = null; openFolderId = null;
+  $("view-folder").classList.add("hidden");
   $("calendarBody").classList.add("hidden");
   $("calToggleBtn").classList.remove("open");
   $("calToggleBtn").setAttribute("aria-expanded", "false");
@@ -671,8 +739,13 @@ function openRoom(id) {
 function closeRoom() {
   currentRoom = null;
   roomPosts = []; roomMarks = []; roomReactions = [];
+  myFolders = []; myFolderItems = []; foldersReady = null; foldersSig = "";
+  pickPostId = null; openFolderId = null;
   closeSheet("composerSheet");
+  closeSheet("foldersSheet");
+  closeSheet("folderPickSheet");
   clearInterval(refreshTimer);
+  $("view-folder").classList.add("hidden");
   $("view-room").classList.add("hidden");
   $("view-home").classList.remove("hidden");
   renderRoomList();
@@ -752,6 +825,8 @@ async function loadRoom(silent) {
     showError("");
     roomPosts = posts; roomMarks = marks; roomReactions = reactions;
     renderRoomView();
+    /* フォルダは投稿表示を止めないよう、裏で取得して変化があれば描き直す */
+    refreshFoldersInBackground();
   } catch (e) {
     if (!silent) {
       $("postsArea").innerHTML = '<div class="empty">投稿を読み込めませんでした。通信環境を確認して、開き直してください。</div>';
@@ -772,7 +847,7 @@ function buildMaps() {
   return { marks: markMap, reacts: reactMap };
 }
 
-function postsHtml(posts, maps) {
+function postsHtml(posts, maps, opts) {
   var html = "", lastKey = null;
   posts.forEach(function (p) {
     var key = dateKey(p.created_at);
@@ -780,7 +855,7 @@ function postsHtml(posts, maps) {
       html += '<div class="date-head">' + esc(dateLabel(p.created_at)) + "</div>";
       lastKey = key;
     }
-    html += postHtml(p, maps.marks[p.id] || [], maps.reacts[p.id] || {});
+    html += postHtml(p, maps.marks[p.id] || [], maps.reacts[p.id] || {}, opts);
   });
   return html;
 }
@@ -825,6 +900,7 @@ function renderRoomView() {
       : '<div class="empty">今日はまだ投稿がありません。右下の＋ボタンから最初の「今」を共有してください。</div>');
   renderCalendar();
   if (selectedDayKey) renderDay(selectedDayKey, maps);
+  if (openFolderId) renderFolderView();
 }
 
 function renderCalendar() {
@@ -922,7 +998,7 @@ function isUnseen(p, marks) {
   });
 }
 
-function postHtml(p, marks, reacts) {
+function postHtml(p, marks, reacts, opts) {
   var kindLabel = KIND_LABEL[p.kind] || p.kind;
   var service = p.service ? ' ・ <span class="service">' + esc(p.service) + "</span>" : "";
   /* 主アクション（聞く／見る／開く）と埋め込み可否 */
@@ -968,6 +1044,15 @@ function postHtml(p, marks, reacts) {
       em + (names.length ? '<span class="n">' + names.length + "</span>" : "") + "</button>";
     if (names.length) whoLines.push(em + " " + names.join("、"));
   });
+  /* 自分用フォルダ：音楽・動画（サイト・写真も可）を入れておける。スマホ状態は対象外 */
+  if (p.kind !== "phone") {
+    var inCount = myFolderItems.filter(function (it) { return it.post_id === p.id; }).length;
+    actions += '<button class="folder-btn' + (inCount ? " in" : "") + '" type="button" data-folder-pick="' + esc(p.id) + '">' +
+      "🔖 フォルダ" + (inCount ? " " + inCount : "") + "</button>";
+    if (opts && opts.folderId) {
+      actions += '<button class="folder-btn" type="button" data-folder-remove="' + esc(p.id) + '">フォルダから外す</button>';
+    }
+  }
   if (emojiHtml) actions += '<span class="emoji-group">' + emojiHtml + "</span>";
 
   return '<article class="post" data-post-id="' + esc(p.id) + '">' + frame +
@@ -1009,6 +1094,13 @@ async function onPostAreaClick(e) {
     return;
   }
   if (!requireName() || !sb) return;
+  var pickBtn = e.target.closest("[data-folder-pick]");
+  if (pickBtn) { openFolderPick(pickBtn.getAttribute("data-folder-pick")); return; }
+  var removeBtn = e.target.closest("[data-folder-remove]");
+  if (removeBtn && openFolderId) {
+    await toggleFolderItem(openFolderId, removeBtn.getAttribute("data-folder-remove"));
+    return;
+  }
   var markBtn = e.target.closest("[data-mark]");
   var emojiBtn = e.target.closest("[data-emoji]");
   try {
@@ -1035,6 +1127,240 @@ async function onPostAreaClick(e) {
 }
 $("postsArea").addEventListener("click", onPostAreaClick);
 $("dayArea").addEventListener("click", onPostAreaClick);
+$("folderPostsArea").addEventListener("click", onPostAreaClick);
+
+/* ===== 自分用フォルダ =====
+   テーブル（folders / folder_items）がまだ無い間もアプリは壊れない：
+   取得・操作の失敗は foldersReady=false として控えめに表示するだけにする */
+async function loadFolders() {
+  if (!sb || !currentRoom || !myName) return false;
+  try {
+    var fres = await sb.from("folders").select("*")
+      .eq("room_id", currentRoom.id).eq("member_name", myName)
+      .order("created_at", { ascending: true });
+    if (fres.error) throw fres.error;
+    var folders = fres.data || [];
+    var items = [];
+    if (folders.length) {
+      var ires = await sb.from("folder_items").select("*")
+        .in("folder_id", folders.map(function (f) { return f.id; }));
+      if (ires.error) throw ires.error;
+      items = ires.data || [];
+    }
+    myFolders = folders; myFolderItems = items; foldersReady = true;
+  } catch (e) {
+    console.warn("フォルダ機能は利用できません", e);
+    myFolders = []; myFolderItems = []; foldersReady = false;
+  }
+  foldersSig = JSON.stringify([foldersReady, myFolders, myFolderItems]);
+  return foldersReady;
+}
+async function refreshFoldersInBackground() {
+  var before = foldersSig;
+  await loadFolders();
+  if (foldersSig !== before && currentRoom) renderRoomView();
+}
+function folderItemCount(folderId) {
+  return myFolderItems.filter(function (it) { return it.folder_id === folderId; }).length;
+}
+function folderUnavailableHtml() {
+  return '<div class="folder-empty">フォルダ機能は準備中です。少し待ってから開き直してください。</div>';
+}
+
+/* フォルダを作る。同名が既にあればそれを返す */
+async function createFolder(name) {
+  var res = await sb.from("folders")
+    .insert({ room_id: currentRoom.id, member_name: myName, name: name })
+    .select().single();
+  if (!res.error) return res.data;
+  var ex = await sb.from("folders").select("*")
+    .eq("room_id", currentRoom.id).eq("member_name", myName).eq("name", name).limit(1);
+  if (!ex.error && ex.data.length) return ex.data[0];
+  throw res.error;
+}
+
+/* 投稿をフォルダに入れる／外す（トグル） */
+async function toggleFolderItem(folderId, postId) {
+  if (!sb || !currentRoom) return;
+  var folder = myFolders.find(function (f) { return f.id === folderId; });
+  try {
+    var ex = await sb.from("folder_items").select("id")
+      .eq("folder_id", folderId).eq("post_id", postId).limit(1);
+    if (ex.error) throw ex.error;
+    var r = ex.data.length
+      ? await sb.from("folder_items").delete().eq("id", ex.data[0].id)
+      : await sb.from("folder_items").insert({ folder_id: folderId, post_id: postId });
+    if (r.error) throw r.error;
+    toast(ex.data.length
+      ? "「" + (folder ? folder.name : "フォルダ") + "」から外しました"
+      : "「" + (folder ? folder.name : "フォルダ") + "」に入れました");
+  } catch (e) {
+    console.warn(e);
+    foldersReady = false;
+    toast("フォルダ機能は準備中です");
+  }
+  await loadFolders();
+  renderFolderPickList();
+  renderFolderList();
+  renderRoomView();
+}
+
+async function deleteFolder(folderId) {
+  var folder = myFolders.find(function (f) { return f.id === folderId; });
+  if (!folder) return;
+  if (!window.confirm("フォルダ「" + folder.name + "」を削除しますか？\n中に入れた投稿の記録も一緒に消えます（投稿自体は消えません）。")) return;
+  try {
+    var r1 = await sb.from("folder_items").delete().eq("folder_id", folderId);
+    if (r1.error) throw r1.error;
+    var r2 = await sb.from("folders").delete().eq("id", folderId);
+    if (r2.error) throw r2.error;
+    toast("フォルダ「" + folder.name + "」を削除しました");
+    if (openFolderId === folderId) closeFolderView();
+  } catch (e) {
+    console.warn(e);
+    foldersReady = false;
+    toast("フォルダ機能は準備中です");
+  }
+  await loadFolders();
+  renderFolderList();
+  renderRoomView();
+}
+
+/* ===== フォルダ一覧シート ===== */
+function renderFolderList() {
+  var box = $("folderList");
+  if (foldersReady === false) { box.innerHTML = folderUnavailableHtml(); return; }
+  if (!myFolders.length) {
+    box.innerHTML = '<div class="folder-empty">まだフォルダがありません。下で作るか、投稿カードの「🔖 フォルダ」から入れてください。</div>';
+    return;
+  }
+  box.innerHTML = myFolders.map(function (f) {
+    return '<div class="folder-row">' +
+      '<button class="folder-main" type="button" data-open-folder="' + esc(f.id) + '">' +
+      '<span>🔖</span><span class="folder-name">' + esc(f.name) + "</span>" +
+      '<span class="folder-sub">' + folderItemCount(f.id) + '件</span><span class="chevron">›</span></button>' +
+      '<button class="folder-del" type="button" data-delete-folder="' + esc(f.id) + '">削除</button></div>';
+  }).join("");
+}
+$("foldersBtn").addEventListener("click", async function () {
+  if (!requireName()) return;
+  renderFolderList();
+  openSheet("foldersSheet");
+  await loadFolders();
+  renderFolderList();
+});
+$("folderList").addEventListener("click", function (e) {
+  var del = e.target.closest("[data-delete-folder]");
+  if (del) { deleteFolder(del.getAttribute("data-delete-folder")); return; }
+  var open = e.target.closest("[data-open-folder]");
+  if (open) { closeSheet("foldersSheet"); openFolderView(open.getAttribute("data-open-folder")); }
+});
+$("createFolderBtn").addEventListener("click", async function () {
+  var name = $("newFolderName").value.trim();
+  if (!name) { toast("フォルダ名を入力してください"); return; }
+  if (!requireName() || !sb || !currentRoom) return;
+  try {
+    await createFolder(name);
+    $("newFolderName").value = "";
+    toast("フォルダ「" + name + "」を作りました");
+  } catch (e) {
+    console.warn(e);
+    foldersReady = false;
+    toast("フォルダ機能は準備中です");
+  }
+  await loadFolders();
+  renderFolderList();
+  renderRoomView();
+});
+
+/* ===== フォルダに入れるシート ===== */
+function renderFolderPickList() {
+  var box = $("folderPickList");
+  if (!pickPostId) return;
+  if (foldersReady === false) { box.innerHTML = folderUnavailableHtml(); return; }
+  if (!myFolders.length) {
+    box.innerHTML = '<div class="folder-empty">まだフォルダがありません。下で作って入れてください。</div>';
+    return;
+  }
+  box.innerHTML = myFolders.map(function (f) {
+    var inside = myFolderItems.some(function (it) {
+      return it.folder_id === f.id && it.post_id === pickPostId;
+    });
+    return '<div class="folder-row">' +
+      '<button class="folder-main" type="button" data-pick-folder="' + esc(f.id) + '">' +
+      '<span>🔖</span><span class="folder-name">' + esc(f.name) + "</span>" +
+      '<span class="folder-sub">' + folderItemCount(f.id) + "件</span>" +
+      '<span class="folder-state">' + (inside ? "✓ 入ってる（押すと外す）" : "入れる") + "</span></button></div>";
+  }).join("");
+}
+async function openFolderPick(postId) {
+  pickPostId = postId;
+  var post = roomPosts.find(function (p) { return p.id === postId; });
+  $("folderPickTarget").textContent = post ? "「" + post.title + "」を入れるフォルダを選んでください。" : "";
+  renderFolderPickList();
+  openSheet("folderPickSheet");
+  await loadFolders();
+  renderFolderPickList();
+}
+$("folderPickList").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pick-folder]");
+  if (b && pickPostId) toggleFolderItem(b.getAttribute("data-pick-folder"), pickPostId);
+});
+$("createFolderPickBtn").addEventListener("click", async function () {
+  var name = $("newFolderNamePick").value.trim();
+  if (!name) { toast("フォルダ名を入力してください"); return; }
+  if (!requireName() || !sb || !currentRoom || !pickPostId) return;
+  try {
+    var folder = await createFolder(name);
+    var ex = await sb.from("folder_items").select("id")
+      .eq("folder_id", folder.id).eq("post_id", pickPostId).limit(1);
+    if (ex.error) throw ex.error;
+    if (!ex.data.length) {
+      var ins = await sb.from("folder_items").insert({ folder_id: folder.id, post_id: pickPostId });
+      if (ins.error) throw ins.error;
+    }
+    $("newFolderNamePick").value = "";
+    toast("「" + name + "」を作って入れました");
+  } catch (e) {
+    console.warn(e);
+    foldersReady = false;
+    toast("フォルダ機能は準備中です");
+  }
+  await loadFolders();
+  renderFolderPickList();
+  renderFolderList();
+  renderRoomView();
+});
+
+/* ===== フォルダの中身画面 ===== */
+function openFolderView(folderId) {
+  openFolderId = folderId;
+  $("view-room").classList.add("hidden");
+  $("view-folder").classList.remove("hidden");
+  renderFolderView();
+  window.scrollTo({ top: 0 });
+}
+function closeFolderView() {
+  openFolderId = null;
+  $("view-folder").classList.add("hidden");
+  if (currentRoom) $("view-room").classList.remove("hidden");
+}
+function renderFolderView() {
+  if (!openFolderId) return;
+  var folder = myFolders.find(function (f) { return f.id === openFolderId; });
+  $("folderTitle").textContent = folder ? "🔖 " + folder.name : "フォルダ";
+  var ids = {};
+  myFolderItems.forEach(function (it) { if (it.folder_id === openFolderId) ids[it.post_id] = true; });
+  /* roomPosts は新しい順。日付をまたいでそのまま並ぶ */
+  var posts = roomPosts.filter(function (p) { return ids[p.id]; });
+  setAreaHtml($("folderPostsArea"), posts.length
+    ? postsHtml(posts, buildMaps(), { folderId: openFolderId })
+    : '<div class="empty">このフォルダはまだ空です。投稿カードの「🔖 フォルダ」から、気になった音楽・動画を入れてください。</div>');
+}
+$("folderBackBtn").addEventListener("click", closeFolderView);
+$("folderDeleteBtn").addEventListener("click", function () {
+  if (openFolderId) deleteFolder(openFolderId);
+});
 
 /* ===== 投稿フォーム ===== */
 function setKind(kind) {
