@@ -814,6 +814,134 @@
     body[data-theme="arknights"] .post::before{top:-11px;width:22px;height:22px}
     body[data-theme="arknights"] .post::after{top:7px;width:18px}
   }
+  /* スタイリッシュ再調整：シアンは小さい印だけに絞り、硬いオフセット影と
+     枠からはみ出すタグ／タイトルプレート／画鋲で手前のレイヤーを作る */
+  body[data-theme="arknights"]{
+    --accent-soft:rgba(255,255,255,.08);
+    --raise-shadow:inset 0 1px 0 rgba(255,255,255,.09),5px 5px 0 rgba(0,0,0,.52);
+  }
+  body[data-theme="arknights"] ::selection{background:rgba(255,255,255,.28)}
+  body[data-theme="arknights"] .logo span{color:var(--text)}
+  body[data-theme="arknights"] a{color:#c7d2dd}
+  body[data-theme="arknights"] .input{caret-color:#e8edf2}
+  body[data-theme="arknights"] .input:focus{border-color:#aeb8c4;
+    box-shadow:var(--sink-shadow),0 0 0 1px rgba(255,255,255,.28)}
+  /* 主ボタンは白〜明るいグレーの反転。シアンの大きな面は使わない */
+  body[data-theme="arknights"] .btn:not(.ghost):not(.plain),
+  body[data-theme="arknights"] .play-btn,
+  body[data-theme="arknights"] .pl-listen,
+  body[data-theme="arknights"] .mark-btn.on{
+    background:#e8edf2;border:1px solid #e8edf2;color:#11161d;
+    box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+  body[data-theme="arknights"] .btn:not(.ghost):not(.plain):active,
+  body[data-theme="arknights"] .play-btn:active,
+  body[data-theme="arknights"] .pl-listen:active,
+  body[data-theme="arknights"] .mark-btn.on:active{
+    transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+  body[data-theme="arknights"] .btn.ghost:active,
+  body[data-theme="arknights"] .btn.plain:active,
+  body[data-theme="arknights"] .invite-btn:active,
+  body[data-theme="arknights"] .cal-toggle:active,
+  body[data-theme="arknights"] .mark-btn:active,
+  body[data-theme="arknights"] .folder-btn:active,
+  body[data-theme="arknights"] .preview-btn:active{
+    transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+  body[data-theme="arknights"] .btn.attention{animation:btn-pulse-stylish 1.2s ease-in-out infinite}
+  @keyframes btn-pulse-stylish{
+    0%,100%{box-shadow:5px 5px 0 rgba(0,0,0,.55),0 0 0 0 rgba(255,255,255,.45)}
+    50%{box-shadow:5px 5px 0 rgba(0,0,0,.55),0 0 0 7px rgba(255,255,255,0)}}
+  /* 選択中は白地反転＋小さいシアンの四角い印だけ */
+  body[data-theme="arknights"] .chip.active,
+  body[data-theme="arknights"] .tab.active,
+  body[data-theme="arknights"] .my-service-chip.on{
+    background:#e8edf2;border-color:#e8edf2;color:#11161d;font-weight:700;
+    box-shadow:4px 4px 0 rgba(0,0,0,.52)}
+  body[data-theme="arknights"] .chip.active::before,
+  body[data-theme="arknights"] .tab.active::before,
+  body[data-theme="arknights"] .my-service-chip.on::before{
+    content:"";display:inline-block;width:6px;height:6px;margin-right:7px;
+    background:var(--accent);vertical-align:2px}
+  body[data-theme="arknights"] .emoji-btn.on,
+  body[data-theme="arknights"] .folder-btn.in,
+  body[data-theme="arknights"] .preview-btn.playing,
+  body[data-theme="arknights"] .cal-day.selected{
+    background:#e8edf2;border-color:#e8edf2;color:#11161d;
+    box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+  body[data-theme="arknights"] .cal-day.today{border-color:#aeb8c4}
+  body[data-theme="arknights"] .theme-option.on{border-color:#aeb8c4;background:var(--sink-bg);
+    box-shadow:inset 3px 0 0 var(--accent),5px 5px 0 rgba(0,0,0,.5)}
+  body[data-theme="arknights"] .theme-option.on .theme-check{
+    background:#e8edf2;border-color:#e8edf2;color:#11161d}
+  body[data-theme="arknights"] .folder-row .folder-state{color:var(--muted)}
+  body[data-theme="arknights"] .post-room-choice input{accent-color:#e8edf2}
+  /* FABと画鋲だけ黄色。どちらもベタ塗り＋硬い影 */
+  body[data-theme="arknights"] .fab{background:#f6c945;color:#211a05;
+    border:2px solid #11161d;box-shadow:5px 5px 0 rgba(0,0,0,.58)}
+  body[data-theme="arknights"] .fab:active{transform:translate(3px,3px);
+    box-shadow:2px 2px 0 rgba(0,0,0,.58)}
+  /* カード類はぼかし影をやめ、硬いオフセット影で手前に重ねる */
+  body[data-theme="arknights"] .list-item,
+  body[data-theme="arknights"] .install-banner,
+  body[data-theme="arknights"] .theme-option{box-shadow:var(--raise-shadow)}
+  body[data-theme="arknights"] .list-item{margin-right:6px}
+  body[data-theme="arknights"] .sheet{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -6px 0 rgba(0,0,0,.5)}
+  body[data-theme="arknights"] #toast{box-shadow:6px 6px 0 rgba(0,0,0,.58)}
+  body[data-theme="arknights"] .yt-embed-wrap{box-shadow:7px 7px 0 rgba(0,0,0,.55)}
+  /* 日付は中央ピルではなく、左へはみ出す反転タグ */
+  body[data-theme="arknights"] .date-head{justify-content:flex-start;
+    margin:30px 0 18px -8px}
+  body[data-theme="arknights"] .date-head span{background:#e8edf2;
+    border:2px solid #05070a;color:#11161d;font-weight:800;letter-spacing:.08em;
+    padding:4px 12px;box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+  /* 投稿カード：種類タグ・画鋲・タイトルプレートが枠をまたぐ */
+  body[data-theme="arknights"] .post{margin:26px 8px 32px 0;
+    background:#1d242f;border-color:rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),8px 8px 0 rgba(0,0,0,.58)}
+  body[data-theme="arknights"] .post-frame{position:relative;z-index:1}
+  body[data-theme="arknights"] .frame-play{z-index:4;background:#e8edf2;color:#11161d;
+    border:2px solid #11161d;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+  /* post-infoはstaticのままにして、種類タグをカード基準で角からはみ出させる */
+  body[data-theme="arknights"] .post-info{padding:0 4px}
+  body[data-theme="arknights"] .post-kind{position:absolute;z-index:5;top:-13px;left:-8px;
+    max-width:calc(100% - 58px);background:#e8edf2;border:2px solid #05070a;
+    color:#11161d;font-size:11px;font-weight:800;letter-spacing:.08em;
+    padding:3px 9px;box-shadow:4px 4px 0 rgba(0,0,0,.55);overflow-wrap:anywhere}
+  body[data-theme="arknights"] .post-kind .service{color:#4b5563;font-weight:700}
+  body[data-theme="arknights"] .post-title{position:relative;z-index:3;
+    margin:-28px 58px 0 -8px;background:#11161f;
+    border:1.5px solid #465262;color:#e6ebf1;padding:10px 12px;
+    box-shadow:6px 6px 0 rgba(0,0,0,.58)}
+  body[data-theme="arknights"] .post:has(.post-frame.playing) .post-title{margin-top:14px}
+  body[data-theme="arknights"] .post-sub{margin-top:12px;color:var(--muted)}
+  /* フラットイラスト風の押しピン：太い輪郭＋黄色ベタ塗り、光沢なし */
+  body[data-theme="arknights"] .post::before{top:-25px;right:-13px;left:auto;z-index:6;
+    width:48px;height:48px;transform:rotate(14deg);border:none;border-radius:0;
+    background-color:transparent;background-repeat:no-repeat;background-size:contain;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%2321262e' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%23c8d0d8' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='29' cy='38' rx='19' ry='16' transform='rotate(-38 29 38)' fill='%23f2c94c' stroke='%2321262e' stroke-width='5'/%3E%3Cpath d='M24 27c4 7 12 11 21 10' fill='none' stroke='%2321262e' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='43' cy='19' rx='17' ry='14' transform='rotate(-38 43 19)' fill='%23ffd84d' stroke='%2321262e' stroke-width='5'/%3E%3C/svg%3E");
+    box-shadow:none;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.45))}
+  body[data-theme="arknights"] .post::after{display:none}
+  /* プレイリスト行も硬い影で手前に */
+  body[data-theme="arknights"] .pl-track{margin-right:7px;background:#1d242f;
+    border-color:rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),7px 7px 0 rgba(0,0,0,.55)}
+  body[data-theme="arknights"] .pl-title{border-left:3px solid #e8edf2;padding-left:8px}
+  /* 設定プレビューも反転タグ＋フラットなピンに合わせる */
+  .theme-preview.arknights::before{left:8px;right:14px;top:14px;bottom:7px;
+    background:linear-gradient(#e8edf2,#e8edf2) 6px 17px/28px 6px no-repeat,#232b36;
+    border:1px solid rgba(255,255,255,.14);box-shadow:4px 4px 0 rgba(0,0,0,.65)}
+  .theme-preview.arknights::after{left:auto;right:1px;top:1px;width:25px;height:25px;
+    transform:rotate(14deg);border-radius:0;background-color:transparent;
+    background-repeat:no-repeat;background-size:contain;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%2321262e' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%23c8d0d8' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='29' cy='38' rx='19' ry='16' transform='rotate(-38 29 38)' fill='%23f2c94c' stroke='%2321262e' stroke-width='5'/%3E%3Cpath d='M24 27c4 7 12 11 21 10' fill='none' stroke='%2321262e' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='43' cy='19' rx='17' ry='14' transform='rotate(-38 43 19)' fill='%23ffd84d' stroke='%2321262e' stroke-width='5'/%3E%3C/svg%3E");
+    box-shadow:none;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.5))}
+  @media (max-width:380px){
+    body[data-theme="arknights"] .post{margin:24px 7px 28px 0}
+    body[data-theme="arknights"] .post::before{top:-22px;right:-11px;width:43px;height:43px}
+    body[data-theme="arknights"] .post-title{margin:-24px 50px 0 -7px;padding:9px 10px}
+    body[data-theme="arknights"] .post:has(.post-frame.playing) .post-title{margin-top:12px}
+    body[data-theme="arknights"] .date-head{margin-left:-7px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
