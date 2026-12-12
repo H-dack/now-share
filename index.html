@@ -439,6 +439,33 @@
   body[data-theme="cute-blue"] .date-head span{background:rgba(255,255,255,.8);
     border-color:#c4e1f7;color:#6fa8cf}
   body[data-theme="cute-blue"] .post-foot{border-top-color:#e3f0fb}
+  /* ===== 自分のサブスク＋30秒試聴 ===== */
+  .sheet-section-title{font-weight:700;margin:20px 0 2px}
+  .my-service-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .my-service-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;
+    padding:9px 15px;font-size:14px;color:var(--muted);cursor:pointer}
+  .my-service-chip.on{border-color:var(--accent);background:var(--accent-soft);
+    color:var(--accent);font-weight:700}
+  .music-sub-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .preview-btn{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 14px;font-size:13px;color:var(--muted);cursor:pointer}
+  .preview-btn.playing{background:var(--accent-soft);border-color:var(--accent);
+    color:var(--accent);font-weight:700}
+  .preview-btn:disabled{opacity:.55}
+  .orig-link{font-size:12.5px;color:var(--faint);text-decoration:underline;
+    text-underline-offset:2px;overflow-wrap:anywhere}
+  .preview-note{font-size:12px;color:var(--faint);margin-top:6px}
+  .preview-note:empty{display:none}
+  body[data-theme="cute-blue"] .my-service-chip{border-color:#c4e1f7}
+  body[data-theme="cute-blue"] .my-service-chip.on{border-color:transparent;color:#fff;
+    background:linear-gradient(135deg,#4db2f0,#1f86d6)}
+  body[data-theme="cute-blue"] .preview-btn{border-color:#c4e1f7;color:#1470b8}
+  body[data-theme="cute-blue"] .preview-btn.playing{border-color:transparent;color:#fff;
+    background:linear-gradient(135deg,#4db2f0,#1f86d6)}
+  @media (max-width:380px){
+    .my-service-chip{padding:8px 12px;font-size:13px}
+    .preview-btn{padding:7px 11px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -708,6 +735,16 @@ try {
         <span class="theme-check">✓</span>
       </button>
     </div>
+    <div class="sheet-section-title">🎧 自分の音楽サブスク</div>
+    <p class="note">設定すると、他のサービスで投稿された曲も自分のサブスクで開けるようになります。この端末だけに保存されます。</p>
+    <div class="my-service-options" id="myServiceOptions">
+      <button class="my-service-chip" type="button" data-my-service="">設定なし</button>
+      <button class="my-service-chip" type="button" data-my-service="Spotify">Spotify</button>
+      <button class="my-service-chip" type="button" data-my-service="Apple Music">Apple Music</button>
+      <button class="my-service-chip" type="button" data-my-service="Amazon Music">Amazon Music</button>
+      <button class="my-service-chip" type="button" data-my-service="YouTube">YouTube</button>
+      <button class="my-service-chip" type="button" data-my-service="LINE MUSIC">LINE MUSIC</button>
+    </div>
   </div>
 </div>
 
@@ -849,6 +886,7 @@ function applyTheme(t) {
 }
 $("themeBtn").addEventListener("click", function () {
   renderThemeOptions();
+  renderMyServiceOptions();
   openSheet("themeSheet");
 });
 $("themeOptions").addEventListener("click", function (e) {
@@ -859,6 +897,33 @@ $("themeOptions").addEventListener("click", function (e) {
   toast("テーマを変えました");
 });
 renderThemeOptions();
+
+/* ===== 自分の音楽サブスク（見る側の設定。この端末に保存） ===== */
+var LS_MY_SERVICE = "nowshare_my_service";
+var MY_SERVICES = ["Spotify", "Apple Music", "Amazon Music", "YouTube", "LINE MUSIC"];
+var myService = "";
+try {
+  var savedService = localStorage.getItem(LS_MY_SERVICE) || "";
+  if (MY_SERVICES.indexOf(savedService) >= 0) myService = savedService;
+} catch (e) {}
+function renderMyServiceOptions() {
+  Array.prototype.forEach.call(document.querySelectorAll("#myServiceOptions .my-service-chip"), function (el) {
+    el.classList.toggle("on", el.getAttribute("data-my-service") === myService);
+  });
+}
+$("myServiceOptions").addEventListener("click", function (e) {
+  var chip = e.target.closest("[data-my-service]");
+  if (!chip) return;
+  myService = chip.getAttribute("data-my-service") || "";
+  try {
+    if (myService) localStorage.setItem(LS_MY_SERVICE, myService);
+    else localStorage.removeItem(LS_MY_SERVICE);
+  } catch (err) {}
+  renderMyServiceOptions();
+  toast(myService ? "自分のサブスクを「" + myService + "」にしました" : "自分のサブスクの設定を解除しました");
+  if (currentRoom) renderRoomView();
+});
+renderMyServiceOptions();
 
 /* ===== 名前 ===== */
 function renderName() {
@@ -1125,7 +1190,10 @@ function postsHtml(posts, maps, opts) {
 function setAreaHtml(area, html) {
   var playing = {};
   Array.prototype.forEach.call(area.querySelectorAll(".post"), function (el) {
-    if (el.querySelector(".post-frame iframe")) playing[el.getAttribute("data-post-id")] = el;
+    var pid = el.getAttribute("data-post-id");
+    if (el.querySelector(".post-frame iframe")) playing[pid] = el;
+    else if (previewAudio && previewAudio.postId === pid &&
+             !previewAudio.audio.paused && !previewAudio.audio.ended) playing[pid] = el;
   });
   area.innerHTML = html;
   Object.keys(playing).forEach(function (id) {
@@ -1258,6 +1326,171 @@ function isUnseen(p, marks) {
   });
 }
 
+/* ===== サブスクが違っても聞ける：変換リンクと30秒試聴 =====
+   Apple Musicへの変換と試聴は iTunes Search API（キー不要）を使う。
+   他サービスは曲名＋アーティストの検索URLを開く */
+var itunesCache = {};   // postId -> Promise<track|null>（取得結果のキャッシュ）
+var previewAudio = null; // 再生中の試聴 {postId, audio}。同時に1つだけ
+
+function normText(s) {
+  return String(s == null ? "" : s).normalize("NFKC").toLowerCase()
+    .replace(/[\s\-_/／・･:：!！?？'"“”‘’「」『』()（）\[\]【】.,、。|｜~〜]/g, "");
+}
+function stripParen(s) {
+  return String(s == null ? "" : s).replace(/[（(\[【][^）)\]】]*[）)\]】]/g, " ");
+}
+/* 投稿タイトルと検索結果の曲名の近さ：3=完全一致 2=部分一致 0=別曲とみなす */
+function titleScore(postTitle, trackName) {
+  var a = normText(postTitle), b = normText(trackName);
+  if (!a || !b) return 0;
+  if (a === b) return 3;
+  var a2 = normText(stripParen(postTitle)), b2 = normText(stripParen(trackName));
+  if (a2 && b2 && a2 === b2) return 3;
+  if (a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return 2;
+  if (a2.length >= 2 && b2.length >= 2 && (a2.indexOf(b2) >= 0 || b2.indexOf(a2) >= 0)) return 2;
+  return 0;
+}
+function artistScore(artist, trackArtist) {
+  var a = normText(artist), b = normText(trackArtist);
+  if (!a || !b) return 0;
+  if (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return 2;
+  var toks = String(artist).split(/[\s、,&・\/]+/);
+  for (var i = 0; i < toks.length; i++) {
+    var t = normText(toks[i]);
+    if (t.length >= 2 && b.indexOf(t) >= 0) return 1;
+  }
+  return 0;
+}
+/* iTunes検索結果から投稿の曲とみなせるものを選ぶ。明らかに違う曲は選ばない */
+function pickItunesTrack(results, title, artist) {
+  var best = null, bestScore = -1;
+  (results || []).forEach(function (r, idx) {
+    if (!r || !r.trackName) return;
+    var ts = titleScore(title, r.trackName);
+    if (!ts) return;
+    var as = artist ? artistScore(artist, r.artistName) : 0;
+    /* アーティストが分かっているのに合わず、タイトルも部分一致止まりなら別曲の可能性が高い */
+    if (artist && !as && ts < 3) return;
+    var score = ts * 10 + as * 3 - idx * 0.01;
+    if (score > bestScore) { bestScore = score; best = r; }
+  });
+  return best;
+}
+/* 音楽投稿の subtitle はアーティスト名（長すぎるものは説明文とみなして使わない） */
+function musicArtist(p) {
+  var s = (p.subtitle || "").trim();
+  return s && s.length <= 40 ? s : "";
+}
+function musicQuery(p) {
+  var a = musicArtist(p);
+  return (p.title + (a ? " " + a : "")).trim();
+}
+function searchUrlFor(service, query) {
+  var q = encodeURIComponent(query);
+  switch (service) {
+    case "Spotify": return "https://open.spotify.com/search/" + q;
+    case "Apple Music": return "https://music.apple.com/jp/search?term=" + q;
+    case "Amazon Music": return "https://music.amazon.co.jp/search/" + q;
+    case "YouTube": return "https://www.youtube.com/results?search_query=" + q;
+    case "LINE MUSIC": return "https://music.line.me/webapp/search/tracks?query=" + q;
+    default: return null;
+  }
+}
+function fetchItunesTrack(p) {
+  if (itunesCache[p.id]) return itunesCache[p.id];
+  var url = "https://itunes.apple.com/search?term=" + encodeURIComponent(musicQuery(p)) +
+    "&entity=song&country=JP&limit=5";
+  itunesCache[p.id] = fetch(url)
+    .then(function (r) { if (!r.ok) throw new Error("iTunes " + r.status); return r.json(); })
+    .then(function (j) { return pickItunesTrack(j.results, p.title, musicArtist(p)); })
+    .catch(function (e) {
+      console.warn("iTunes検索に失敗しました", e);
+      delete itunesCache[p.id]; // 失敗はキャッシュせず、次回タップで再試行できるように
+      return null;
+    });
+  return itunesCache[p.id];
+}
+
+/* 自分のサブスクで曲を開く。Apple Musicは曲ページへ直接、それ以外は検索結果へ */
+async function openInMyService(postId) {
+  var p = roomPosts.find(function (x) { return x.id === postId; });
+  if (!p || !myService) return;
+  stopPreview();
+  if (myService !== "Apple Music") {
+    var url = searchUrlFor(myService, musicQuery(p));
+    if (url) window.open(url, "_blank", "noopener");
+    return;
+  }
+  /* 非同期取得の後に開くとポップアップブロックされやすいので、先に空タブを開く */
+  var win = window.open("about:blank", "_blank");
+  var track = await fetchItunesTrack(p);
+  var dest = (track && track.trackViewUrl) ? track.trackViewUrl
+    : searchUrlFor("Apple Music", musicQuery(p));
+  if (win) {
+    try { win.opener = null; } catch (e) {}
+    win.location.href = dest;
+  } else {
+    window.open(dest, "_blank", "noopener");
+  }
+}
+
+/* 30秒試聴：再生/停止。試聴同士は同時に鳴らさない */
+function syncPreviewButtons() {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preview]"), function (btn) {
+    var playing = !!(previewAudio &&
+      previewAudio.postId === btn.getAttribute("data-preview") &&
+      !previewAudio.audio.paused && !previewAudio.audio.ended);
+    btn.classList.toggle("playing", playing);
+    if (!btn.disabled) btn.textContent = playing ? "⏸ 試聴を止める" : "🎧 試聴";
+  });
+}
+function stopPreview() {
+  if (previewAudio) {
+    try { previewAudio.audio.pause(); } catch (e) {}
+    previewAudio = null;
+  }
+  syncPreviewButtons();
+}
+async function togglePreview(postId, btn, article) {
+  if (previewAudio && previewAudio.postId === postId && !previewAudio.audio.paused) {
+    stopPreview();
+    return;
+  }
+  var p = roomPosts.find(function (x) { return x.id === postId; });
+  if (!p) return;
+  stopPreview();
+  var note = article ? article.querySelector(".preview-note") : null;
+  if (btn) { btn.disabled = true; btn.textContent = "🎧 探しています…"; }
+  var track = await fetchItunesTrack(p);
+  if (btn) btn.disabled = false;
+  if (!note || !document.contains(note)) {
+    var fresh = document.querySelector('.post[data-post-id="' + postId + '"] .preview-note');
+    if (fresh) note = fresh;
+  }
+  if (!track || !track.previewUrl) {
+    if (note) note.textContent = "試聴が見つかりませんでした";
+    syncPreviewButtons();
+    return;
+  }
+  if (note) note.textContent = "";
+  var audio = new Audio(track.previewUrl);
+  previewAudio = { postId: postId, audio: audio };
+  audio.addEventListener("ended", function () {
+    if (previewAudio && previewAudio.audio === audio) previewAudio = null;
+    syncPreviewButtons();
+  });
+  audio.addEventListener("pause", syncPreviewButtons);
+  audio.addEventListener("play", syncPreviewButtons);
+  try {
+    await audio.play();
+  } catch (e) {
+    console.warn("試聴を再生できませんでした", e);
+    if (note) note.textContent = "試聴を再生できませんでした";
+    if (previewAudio && previewAudio.audio === audio) previewAudio = null;
+  }
+  syncPreviewButtons();
+}
+
 function postHtml(p, marks, reacts, opts) {
   var kindLabel = KIND_LABEL[p.kind] || p.kind;
   var service = p.service ? ' ・ <span class="service">' + esc(p.service) + "</span>" : "";
@@ -1269,16 +1502,22 @@ function postHtml(p, marks, reacts, opts) {
     ? ' data-play="' + esc(p.id) + '" data-url="' + esc(p.url) + '"' +
       (embed ? ' data-embed-src="' + esc(embed.src) + '" data-embed-kind="' + embed.kind + '"' : "")
     : "";
+  /* 自分のサブスクが投稿と違う音楽は、主ボタンを自分のサブスク優先にする
+     （埋め込み再生も試聴で代替。同じサービス／未設定なら従来どおり） */
+  var convertTo = (p.kind === "music" && myService && p.service !== myService) ? myService : null;
+  if (convertTo) playLabel = "▶ " + convertTo + "で聞く";
+  var hasMain = hasPlay || !!convertTo;
+  var mainAttrs = convertTo ? ' data-my-service-open="' + esc(p.id) + '"' : playAttrs;
   /* 中枠：画像があれば全面に表示、無ければプレースホルダ（画像の読み込み失敗時も下に残る） */
   var phInner = p.service
     ? '<span class="ph-letter">' + esc(p.service.slice(0, 1)) + '</span><span class="ph-label">' + esc(p.service) + "</span>"
     : '<span class="ph-icon">' + (KIND_ICON[p.kind] || "•") + '</span><span class="ph-label">' + esc(kindLabel) + "</span>";
-  var frame = '<div class="post-frame' + (hasPlay ? " tappable" : "") + '"' + playAttrs +
+  var frame = '<div class="post-frame' + (hasMain ? " tappable" : "") + '"' + mainAttrs +
     '><div class="post-frame-ph">' + phInner + "</div>" +
     (p.image_url
       ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
       : "") +
-    (hasPlay ? '<div class="frame-play">▶</div>' : "") +
+    (hasMain ? '<div class="frame-play">▶</div>' : "") +
     "</div>";
   var titleHtml = p.url
     ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>"
@@ -1315,6 +1554,21 @@ function postHtml(p, marks, reacts, opts) {
   }
   if (emojiHtml) actions += '<span class="emoji-group">' + emojiHtml + "</span>";
 
+  /* 音楽カードの補助行：30秒試聴＋（変換時は）元のリンク */
+  var musicSub = "";
+  if (p.kind === "music") {
+    var pvPlaying = !!(previewAudio && previewAudio.postId === p.id &&
+      !previewAudio.audio.paused && !previewAudio.audio.ended);
+    musicSub = '<div class="music-sub-actions">' +
+      '<button class="preview-btn' + (pvPlaying ? " playing" : "") + '" type="button" data-preview="' +
+        esc(p.id) + '">' + (pvPlaying ? "⏸ 試聴を止める" : "🎧 試聴") + "</button>" +
+      (convertTo && p.url
+        ? '<a class="orig-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">元のリンク' +
+          (p.service ? "（" + esc(p.service) + "）" : "") + "</a>"
+        : "") +
+      '</div><div class="preview-note"></div>';
+  }
+
   /* 並び: 画像 → タイトル → サブタイトル/サービス → 主ボタン → 反応 →
      最後に小さく控えめなフッター（投稿者名 ・ 時刻） */
   return '<article class="post" data-post-id="' + esc(p.id) + '">' + frame +
@@ -1322,7 +1576,8 @@ function postHtml(p, marks, reacts, opts) {
     '<div class="post-title">' + titleHtml + "</div>" +
     (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
     '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
-    (hasPlay ? '<button class="play-btn" type="button"' + playAttrs + ">" + playLabel + "</button>" : "") +
+    (hasMain ? '<button class="play-btn" type="button"' + mainAttrs + ">" + playLabel + "</button>" : "") +
+    musicSub +
     '<div class="post-actions">' + actions + "</div>" +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
     '<div class="post-foot">' + esc(p.member_name) + " ・ " + fmtTime(p.created_at) + "</div>" +
@@ -1331,6 +1586,15 @@ function postHtml(p, marks, reacts, opts) {
 
 /* 反応のトグル（イベント委譲：今日の投稿とカレンダーで選んだ日の両方） */
 async function onPostAreaClick(e) {
+  /* 30秒試聴（名前未設定でも使える） */
+  var previewBtn = e.target.closest("[data-preview]");
+  if (previewBtn) {
+    togglePreview(previewBtn.getAttribute("data-preview"), previewBtn, previewBtn.closest(".post"));
+    return;
+  }
+  /* 自分のサブスクで聞く */
+  var myBtn = e.target.closest("[data-my-service-open]");
+  if (myBtn) { openInMyService(myBtn.getAttribute("data-my-service-open")); return; }
   /* 主アクション（聞く／見る／開く）：埋め込み可ならカード内で再生、不可なら新しいタブ */
   var playEl = e.target.closest("[data-play]");
   if (playEl) {
@@ -1338,6 +1602,7 @@ async function onPostAreaClick(e) {
     var article = playEl.closest(".post");
     var frame = article ? article.querySelector(".post-frame") : null;
     if (embedSrc && frame) {
+      stopPreview(); /* 試聴と埋め込みを同時に鳴らさない */
       if (!frame.querySelector("iframe")) {
         var ifr = document.createElement("iframe");
         ifr.src = embedSrc;
