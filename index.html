@@ -466,6 +466,40 @@
     .my-service-chip{padding:8px 12px;font-size:13px}
     .preview-btn{padding:7px 11px}
   }
+  /* ===== 共有プレイリスト＋YouTube一括再生 ===== */
+  #view-playlist{padding-bottom:88px}
+  .pl-yt-btn{margin-top:6px}
+  .pl-yt-btn:disabled{opacity:.55}
+  .pl-yt-note{font-size:12.5px;color:var(--faint);margin-top:8px;text-align:center}
+  .pl-yt-note:empty{display:none}
+  .pl-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .pl-track{display:flex;gap:12px;align-items:flex-start;background:#fff;
+    border:1px solid var(--line);border-radius:16px;padding:12px}
+  .pl-thumb{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;
+    background:var(--accent-soft)}
+  .pl-thumb-ph{flex:none;width:56px;height:56px;border-radius:10px;
+    background:var(--accent-soft);color:var(--accent);display:flex;
+    align-items:center;justify-content:center;font-size:24px}
+  .pl-main{flex:1;min-width:0}
+  .pl-title{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+  .pl-title a{color:var(--text)}
+  .pl-meta{font-size:12px;color:var(--faint);margin-top:2px;overflow-wrap:anywhere}
+  .pl-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .pl-listen{border:none;background:var(--accent);color:#fff;border-radius:999px;
+    padding:8px 16px;font-size:13.5px;font-weight:700;cursor:pointer;
+    text-decoration:none;display:inline-block}
+  .pl-del{flex:none;background:none;border:none;color:var(--danger);
+    font-size:13px;padding:8px 4px;cursor:pointer}
+  body[data-theme="cute-blue"] .pl-track{border-color:#d9ecfc;border-radius:20px;
+    box-shadow:0 2px 6px rgba(56,140,210,.08),0 10px 24px rgba(56,140,210,.10)}
+  body[data-theme="cute-blue"] .pl-listen{
+    background:linear-gradient(135deg,#4db2f0,#1f86d6);
+    box-shadow:0 4px 12px rgba(31,134,214,.28)}
+  @media (max-width:380px){
+    .pl-track{padding:10px;gap:10px}
+    .pl-thumb,.pl-thumb-ph{width:48px;height:48px}
+    .pl-listen{padding:7px 13px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -526,6 +560,7 @@ try {
       <div class="room-bar">
         <button class="back" id="backBtn">← 一覧</button>
         <h3 id="roomTitle">ルーム</h3>
+        <button class="invite-btn" id="playlistsBtn" type="button">🎵 プレイリスト</button>
         <button class="invite-btn" id="foldersBtn" type="button">🔖 フォルダ</button>
         <button class="invite-btn" id="inviteBtn" type="button">招待</button>
       </div>
@@ -565,6 +600,18 @@ try {
       </div>
       <div class="members-small">自分だけのフォルダです。日付をまたいで、新しい順に並んでいます。</div>
       <div id="folderPostsArea"></div>
+    </div>
+    <!-- ===== 共有プレイリスト（中身） ===== -->
+    <div id="view-playlist" class="hidden">
+      <div class="room-bar">
+        <button class="back" id="playlistBackBtn" type="button">← ルーム</button>
+        <h3 id="playlistTitle">プレイリスト</h3>
+        <button class="invite-btn" id="playlistDeleteBtn" type="button" style="color:var(--danger)">削除</button>
+      </div>
+      <div class="members-small" id="playlistMeta"></div>
+      <button class="play-btn pl-yt-btn" id="ytPlayBtn" type="button">▶ YouTubeでまとめて聞く</button>
+      <div class="pl-yt-note" id="ytPlayNote"></div>
+      <div id="playlistItemsArea"></div>
     </div>
   </main>
 
@@ -718,6 +765,40 @@ try {
   </div>
 </div>
 
+<!-- ===== 共有プレイリスト一覧シート ===== -->
+<div class="sheet-overlay hidden" id="playlistsSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>🎵 みんなのプレイリスト</h3><button class="sheet-close" data-close-sheet="playlistsSheet">×</button></div>
+    <p class="note">ルームのみんなで作る共有プレイリストです。サブスクが違っても、自分のアプリで聞いたり、YouTubeでまとめて聞いたりできます。</p>
+    <div id="playlistList"></div>
+    <hr>
+    <div class="field">
+      <label for="newPlaylistName">新しいプレイリストを作る</label>
+      <div class="row">
+        <input class="input" id="newPlaylistName" type="text" maxlength="50" placeholder="例：ドライブ用" autocomplete="off">
+        <button class="btn ghost" id="createPlaylistBtn" type="button">作る</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== プレイリストに追加シート ===== -->
+<div class="sheet-overlay hidden" id="playlistPickSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>🎵 プレイリストに追加</h3><button class="sheet-close" data-close-sheet="playlistPickSheet">×</button></div>
+    <p class="note" id="playlistPickTarget"></p>
+    <div id="playlistPickList"></div>
+    <hr>
+    <div class="field">
+      <label for="newPlaylistNamePick">新しいプレイリストを作って追加</label>
+      <div class="row">
+        <input class="input" id="newPlaylistNamePick" type="text" maxlength="50" placeholder="例：今年のベスト" autocomplete="off">
+        <button class="btn ghost" id="createPlaylistPickBtn" type="button">作って追加</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 設定シート（テーマ＋自分のサブスク） ===== -->
 <div class="sheet-overlay hidden" id="themeSheet">
   <div class="sheet">
@@ -785,6 +866,14 @@ var foldersReady = null; // null=未確認 true=使える false=テーブル未�
 var foldersSig = ""; // フォルダ状態の変化検知用
 var pickPostId = null; // 「フォルダに入れる」シートの対象投稿
 var openFolderId = null; // フォルダ中身画面で開いているフォルダ
+var roomPlaylists = [], roomPlaylistItems = []; // 共有プレイリストとその曲（このルームのもの）
+var playlistsReady = null; // null=未確認 true=使える false=テーブル未作成等で使えない
+var playlistsSig = ""; // プレイリスト状態の変化検知用
+var pickPlaylistPostId = null; // 「プレイリストに追加」シートの対象投稿
+var openPlaylistId = null; // プレイリスト画面で開いているプレイリスト
+var ytIdCache = {}; // playlist_item.id -> Promise<{id,error}>（YouTube動画ID解決のキャッシュ）
+var ytResolving = false; // YouTube一括再生の解決中か
+var ytResolveText = ""; // 解決中のボタン表示（進捗）
 
 var KIND_LABEL = { music: "音楽", video: "動画", web: "サイト", phone: "スマホ状態", photo: "写真" };
 var KIND_ICON  = { music: "🎵", video: "📺", web: "🌐", phone: "📱", photo: "🖼" };
@@ -1044,7 +1133,10 @@ function openRoom(id) {
   onlyUnseen = false;
   myFolders = []; myFolderItems = []; foldersReady = null; foldersSig = "";
   pickPostId = null; openFolderId = null;
+  roomPlaylists = []; roomPlaylistItems = []; playlistsReady = null; playlistsSig = "";
+  pickPlaylistPostId = null; openPlaylistId = null;
   $("view-folder").classList.add("hidden");
+  $("view-playlist").classList.add("hidden");
   $("calendarBody").classList.add("hidden");
   $("calToggleBtn").classList.remove("open");
   $("calToggleBtn").setAttribute("aria-expanded", "false");
@@ -1067,11 +1159,16 @@ function closeRoom() {
   roomPosts = []; roomMarks = []; roomReactions = [];
   myFolders = []; myFolderItems = []; foldersReady = null; foldersSig = "";
   pickPostId = null; openFolderId = null;
+  roomPlaylists = []; roomPlaylistItems = []; playlistsReady = null; playlistsSig = "";
+  pickPlaylistPostId = null; openPlaylistId = null;
   closeSheet("composerSheet");
   closeSheet("foldersSheet");
   closeSheet("folderPickSheet");
+  closeSheet("playlistsSheet");
+  closeSheet("playlistPickSheet");
   clearInterval(refreshTimer);
   $("view-folder").classList.add("hidden");
+  $("view-playlist").classList.add("hidden");
   $("view-room").classList.add("hidden");
   $("view-home").classList.remove("hidden");
   renderRoomList();
@@ -1153,6 +1250,7 @@ async function loadRoom(silent) {
     renderRoomView();
     /* フォルダは投稿表示を止めないよう、裏で取得して変化があれば描き直す */
     refreshFoldersInBackground();
+    refreshPlaylistsInBackground();
   } catch (e) {
     if (!silent) {
       $("postsArea").innerHTML = '<div class="empty">投稿を読み込めませんでした。通信環境を確認して、開き直してください。</div>';
@@ -1230,6 +1328,7 @@ function renderRoomView() {
   renderCalendar();
   if (selectedDayKey) renderDay(selectedDayKey, maps);
   if (openFolderId) renderFolderView();
+  if (openPlaylistId) renderPlaylistView();
 }
 
 function renderCalendar() {
@@ -1412,9 +1511,20 @@ function fetchItunesTrack(p) {
   return itunesCache[p.id];
 }
 
+/* 投稿ID／プレイリスト曲ID（"pl-"付き）から音楽情報を引く */
+function findMusicSource(id) {
+  var p = roomPosts.find(function (x) { return x.id === id; });
+  if (p) return p;
+  if (id && id.indexOf("pl-") === 0) {
+    var item = roomPlaylistItems.find(function (x) { return "pl-" + x.id === id; });
+    if (item) return playlistItemAsPost(item);
+  }
+  return null;
+}
+
 /* 自分のサブスクで曲を開く。Apple Musicは曲ページへ直接、それ以外は検索結果へ */
 async function openInMyService(postId) {
-  var p = roomPosts.find(function (x) { return x.id === postId; });
+  var p = findMusicSource(postId);
   if (!p || !myService) return;
   stopPreview();
   if (myService !== "Apple Music") {
@@ -1457,7 +1567,7 @@ async function togglePreview(postId, btn, article) {
     stopPreview();
     return;
   }
-  var p = roomPosts.find(function (x) { return x.id === postId; });
+  var p = findMusicSource(postId);
   if (!p) return;
   stopPreview();
   var note = article ? article.querySelector(".preview-note") : null;
@@ -1465,7 +1575,8 @@ async function togglePreview(postId, btn, article) {
   var track = await fetchItunesTrack(p);
   if (btn) btn.disabled = false;
   if (!note || !document.contains(note)) {
-    var fresh = document.querySelector('.post[data-post-id="' + postId + '"] .preview-note');
+    var fresh = document.querySelector('.post[data-post-id="' + postId + '"] .preview-note') ||
+      document.querySelector('[data-track-id="' + postId + '"] .preview-note');
     if (fresh) note = fresh;
   }
   if (!track || !track.previewUrl) {
@@ -1553,6 +1664,12 @@ function postHtml(p, marks, reacts, opts) {
       actions += '<button class="folder-btn" type="button" data-folder-remove="' + esc(p.id) + '">フォルダから外す</button>';
     }
   }
+  /* 共有プレイリスト：音楽カードから追加できる */
+  if (p.kind === "music") {
+    var plCount = roomPlaylistItems.filter(function (it) { return it.post_id === p.id; }).length;
+    actions += '<button class="folder-btn' + (plCount ? " in" : "") + '" type="button" data-playlist-pick="' + esc(p.id) + '">' +
+      (plCount ? "✓ プレイリストに入ってる" + (plCount > 1 ? "（" + plCount + "）" : "") : "🎵 プレイリストに追加") + "</button>";
+  }
   if (emojiHtml) actions += '<span class="emoji-group">' + emojiHtml + "</span>";
 
   /* 音楽カードの補助行：30秒試聴＋（変換時は）元のリンク */
@@ -1590,7 +1707,7 @@ async function onPostAreaClick(e) {
   /* 30秒試聴（名前未設定でも使える） */
   var previewBtn = e.target.closest("[data-preview]");
   if (previewBtn) {
-    togglePreview(previewBtn.getAttribute("data-preview"), previewBtn, previewBtn.closest(".post"));
+    togglePreview(previewBtn.getAttribute("data-preview"), previewBtn, previewBtn.closest(".post, .pl-track"));
     return;
   }
   /* 自分のサブスクで聞く */
@@ -1624,6 +1741,10 @@ async function onPostAreaClick(e) {
   if (!requireName() || !sb) return;
   var pickBtn = e.target.closest("[data-folder-pick]");
   if (pickBtn) { openFolderPick(pickBtn.getAttribute("data-folder-pick")); return; }
+  var plPickBtn = e.target.closest("[data-playlist-pick]");
+  if (plPickBtn) { openPlaylistPick(plPickBtn.getAttribute("data-playlist-pick")); return; }
+  var plRemoveBtn = e.target.closest("[data-playlist-item-remove]");
+  if (plRemoveBtn) { removePlaylistItem(plRemoveBtn.getAttribute("data-playlist-item-remove")); return; }
   var removeBtn = e.target.closest("[data-folder-remove]");
   if (removeBtn && openFolderId) {
     await toggleFolderItem(openFolderId, removeBtn.getAttribute("data-folder-remove"));
@@ -1656,6 +1777,7 @@ async function onPostAreaClick(e) {
 $("postsArea").addEventListener("click", onPostAreaClick);
 $("dayArea").addEventListener("click", onPostAreaClick);
 $("folderPostsArea").addEventListener("click", onPostAreaClick);
+$("playlistItemsArea").addEventListener("click", onPostAreaClick);
 
 /* ===== 自分用フォルダ =====
    テーブル（folders / folder_items）がまだ無い間もアプリは壊れない：
@@ -1889,6 +2011,422 @@ $("folderBackBtn").addEventListener("click", closeFolderView);
 $("folderDeleteBtn").addEventListener("click", function () {
   if (openFolderId) deleteFolder(openFolderId);
 });
+
+/* ===== 共有プレイリスト＋YouTube一括再生 =====
+   テーブル（playlists / playlist_items）と Edge Function（yt-search）が
+   まだ無い間もアプリは壊れない：失敗は playlistsReady=false として
+   「準備中」表示に留め、他機能は止めない */
+async function loadPlaylists() {
+  if (!sb || !currentRoom) return false;
+  try {
+    var pres = await sb.from("playlists").select("*")
+      .eq("room_id", currentRoom.id)
+      .order("created_at", { ascending: true });
+    if (pres.error) throw pres.error;
+    var playlists = pres.data || [];
+    var items = [];
+    if (playlists.length) {
+      var ires = await sb.from("playlist_items").select("*")
+        .in("playlist_id", playlists.map(function (pl) { return pl.id; }))
+        .order("created_at", { ascending: true });
+      if (ires.error) throw ires.error;
+      items = ires.data || [];
+    }
+    roomPlaylists = playlists; roomPlaylistItems = items; playlistsReady = true;
+  } catch (e) {
+    console.warn("プレイリスト機能は利用できません", e);
+    roomPlaylists = []; roomPlaylistItems = []; playlistsReady = false;
+  }
+  playlistsSig = JSON.stringify([playlistsReady, roomPlaylists, roomPlaylistItems]);
+  return playlistsReady;
+}
+async function refreshPlaylistsInBackground() {
+  var before = playlistsSig;
+  await loadPlaylists();
+  if (playlistsSig !== before && currentRoom) renderRoomView();
+}
+function playlistItemCount(playlistId) {
+  return roomPlaylistItems.filter(function (it) { return it.playlist_id === playlistId; }).length;
+}
+function playlistUnavailableHtml() {
+  return '<div class="folder-empty">プレイリスト機能は準備中です。少し待ってから開き直してください。</div>';
+}
+/* プレイリスト曲を、投稿と同じ形（変換・試聴ロジック共用）に整える */
+function playlistItemAsPost(item) {
+  return {
+    id: "pl-" + item.id, kind: "music", title: item.title || "",
+    subtitle: item.artist || "", url: item.url || "",
+    service: item.service || "", image_url: item.image_url || ""
+  };
+}
+
+async function createPlaylist(name) {
+  var res = await sb.from("playlists")
+    .insert({ room_id: currentRoom.id, name: name, created_by: myName })
+    .select().single();
+  if (res.error) throw res.error;
+  return res.data;
+}
+
+/* 投稿をプレイリストに追加（スナップショット保存。同じ投稿は重複追加しない） */
+async function addPostToPlaylist(playlistId, postId) {
+  var post = roomPosts.find(function (p) { return p.id === postId; });
+  var playlist = roomPlaylists.find(function (pl) { return pl.id === playlistId; });
+  if (!post || !sb || !currentRoom) return;
+  try {
+    var ex = await sb.from("playlist_items").select("id")
+      .eq("playlist_id", playlistId).eq("post_id", postId).limit(1);
+    if (ex.error) throw ex.error;
+    if (ex.data.length) {
+      toast("すでに「" + (playlist ? playlist.name : "プレイリスト") + "」に入っています");
+    } else {
+      var ins = await sb.from("playlist_items").insert({
+        playlist_id: playlistId, post_id: post.id, title: post.title,
+        artist: musicArtist(post) || null, url: post.url || null,
+        service: post.service || null, image_url: post.image_url || null,
+        added_by: myName
+      });
+      if (ins.error) throw ins.error;
+      toast("「" + (playlist ? playlist.name : "プレイリスト") + "」に追加しました");
+    }
+  } catch (e) {
+    console.warn(e);
+    playlistsReady = false;
+    toast("プレイリスト機能は準備中です");
+  }
+  await loadPlaylists();
+  renderPlaylistPickList();
+  renderPlaylistList();
+  renderRoomView();
+}
+
+async function removePlaylistItem(itemId) {
+  var item = roomPlaylistItems.find(function (it) { return it.id === itemId; });
+  if (!item || !sb) return;
+  if (!window.confirm("「" + item.title + "」をプレイリストから削除しますか？")) return;
+  try {
+    var r = await sb.from("playlist_items").delete().eq("id", itemId);
+    if (r.error) throw r.error;
+    toast("プレイリストから削除しました");
+  } catch (e) {
+    console.warn(e);
+    playlistsReady = false;
+    toast("プレイリスト機能は準備中です");
+  }
+  await loadPlaylists();
+  renderPlaylistList();
+  renderRoomView();
+}
+
+async function deletePlaylist(playlistId) {
+  var playlist = roomPlaylists.find(function (pl) { return pl.id === playlistId; });
+  if (!playlist || !sb) return;
+  if (!window.confirm("プレイリスト「" + playlist.name + "」を削除しますか？\n中の曲の記録も一緒に消えます（投稿自体は消えません）。")) return;
+  try {
+    var r1 = await sb.from("playlist_items").delete().eq("playlist_id", playlistId);
+    if (r1.error) throw r1.error;
+    var r2 = await sb.from("playlists").delete().eq("id", playlistId);
+    if (r2.error) throw r2.error;
+    toast("プレイリスト「" + playlist.name + "」を削除しました");
+    if (openPlaylistId === playlistId) closePlaylistView();
+  } catch (e) {
+    console.warn(e);
+    playlistsReady = false;
+    toast("プレイリスト機能は準備中です");
+  }
+  await loadPlaylists();
+  renderPlaylistList();
+  renderRoomView();
+}
+
+/* ===== プレイリスト一覧シート ===== */
+function renderPlaylistList() {
+  var box = $("playlistList");
+  if (playlistsReady === false) { box.innerHTML = playlistUnavailableHtml(); return; }
+  if (!roomPlaylists.length) {
+    box.innerHTML = '<div class="folder-empty">まだプレイリストがありません。下で作るか、音楽カードの「🎵 プレイリストに追加」から作ってください。</div>';
+    return;
+  }
+  box.innerHTML = roomPlaylists.map(function (pl) {
+    return '<div class="folder-row">' +
+      '<button class="folder-main" type="button" data-open-playlist="' + esc(pl.id) + '">' +
+      '<span>🎵</span><span class="folder-name">' + esc(pl.name) + "</span>" +
+      '<span class="folder-sub">' + playlistItemCount(pl.id) + "曲" +
+      (pl.created_by ? " ・ " + esc(pl.created_by) : "") + '</span><span class="chevron">›</span></button></div>';
+  }).join("");
+}
+$("playlistsBtn").addEventListener("click", async function () {
+  if (!requireName()) return;
+  renderPlaylistList();
+  openSheet("playlistsSheet");
+  await loadPlaylists();
+  renderPlaylistList();
+});
+$("playlistList").addEventListener("click", function (e) {
+  var open = e.target.closest("[data-open-playlist]");
+  if (open) { closeSheet("playlistsSheet"); openPlaylistView(open.getAttribute("data-open-playlist")); }
+});
+$("createPlaylistBtn").addEventListener("click", async function () {
+  var name = $("newPlaylistName").value.trim();
+  if (!name) { toast("プレイリスト名を入力してください"); return; }
+  if (!requireName() || !sb || !currentRoom) return;
+  try {
+    await createPlaylist(name);
+    $("newPlaylistName").value = "";
+    toast("プレイリスト「" + name + "」を作りました");
+  } catch (e) {
+    console.warn(e);
+    playlistsReady = false;
+    toast("プレイリスト機能は準備中です");
+  }
+  await loadPlaylists();
+  renderPlaylistList();
+  renderRoomView();
+});
+
+/* ===== プレイリストに追加シート ===== */
+function renderPlaylistPickList() {
+  var box = $("playlistPickList");
+  if (!pickPlaylistPostId) return;
+  if (playlistsReady === false) { box.innerHTML = playlistUnavailableHtml(); return; }
+  if (!roomPlaylists.length) {
+    box.innerHTML = '<div class="folder-empty">まだプレイリストがありません。下で作って追加してください。</div>';
+    return;
+  }
+  box.innerHTML = roomPlaylists.map(function (pl) {
+    var inside = roomPlaylistItems.some(function (it) {
+      return it.playlist_id === pl.id && it.post_id === pickPlaylistPostId;
+    });
+    return '<div class="folder-row">' +
+      '<button class="folder-main" type="button" data-pick-playlist="' + esc(pl.id) + '">' +
+      '<span>🎵</span><span class="folder-name">' + esc(pl.name) + "</span>" +
+      '<span class="folder-sub">' + playlistItemCount(pl.id) + "曲</span>" +
+      '<span class="folder-state">' + (inside ? "✓ 入ってる" : "追加する") + "</span></button></div>";
+  }).join("");
+}
+async function openPlaylistPick(postId) {
+  pickPlaylistPostId = postId;
+  var post = roomPosts.find(function (p) { return p.id === postId; });
+  $("playlistPickTarget").textContent = post ? "「" + post.title + "」を追加するプレイリストを選んでください。" : "";
+  renderPlaylistPickList();
+  openSheet("playlistPickSheet");
+  await loadPlaylists();
+  renderPlaylistPickList();
+}
+$("playlistPickList").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pick-playlist]");
+  if (b && pickPlaylistPostId) addPostToPlaylist(b.getAttribute("data-pick-playlist"), pickPlaylistPostId);
+});
+$("createPlaylistPickBtn").addEventListener("click", async function () {
+  var name = $("newPlaylistNamePick").value.trim();
+  if (!name) { toast("プレイリスト名を入力してください"); return; }
+  if (!requireName() || !sb || !currentRoom || !pickPlaylistPostId) return;
+  try {
+    var playlist = await createPlaylist(name);
+    $("newPlaylistNamePick").value = "";
+    await loadPlaylists();
+    await addPostToPlaylist(playlist.id, pickPlaylistPostId);
+  } catch (e) {
+    console.warn(e);
+    playlistsReady = false;
+    toast("プレイリスト機能は準備中です");
+    await loadPlaylists();
+    renderPlaylistPickList();
+    renderPlaylistList();
+    renderRoomView();
+  }
+});
+
+/* ===== プレイリスト画面 ===== */
+function openPlaylistView(playlistId) {
+  openPlaylistId = playlistId;
+  $("view-room").classList.add("hidden");
+  $("view-folder").classList.add("hidden");
+  $("view-playlist").classList.remove("hidden");
+  $("ytPlayNote").textContent = "";
+  renderPlaylistView();
+  window.scrollTo({ top: 0 });
+}
+function closePlaylistView() {
+  openPlaylistId = null;
+  $("view-playlist").classList.add("hidden");
+  if (currentRoom) $("view-room").classList.remove("hidden");
+}
+function playlistTrackHtml(item) {
+  var p = playlistItemAsPost(item);
+  var convertTo = (myService && p.service !== myService) ? myService : null;
+  var pvPlaying = !!(previewAudio && previewAudio.postId === p.id &&
+    !previewAudio.audio.paused && !previewAudio.audio.ended);
+  var meta = [item.artist, item.service,
+    item.added_by ? "追加：" + item.added_by : ""].filter(function (x) { return x; }).join(" ・ ");
+  var actions = "";
+  if (convertTo) {
+    actions += '<button class="pl-listen" type="button" data-my-service-open="' + esc(p.id) +
+      '">▶ ' + esc(convertTo) + "で聞く</button>";
+  } else if (p.url) {
+    actions += '<a class="pl-listen" href="' + esc(p.url) +
+      '" target="_blank" rel="noopener">▶ 聞く</a>';
+  }
+  actions += '<button class="preview-btn' + (pvPlaying ? " playing" : "") +
+    '" type="button" data-preview="' + esc(p.id) + '">' +
+    (pvPlaying ? "⏸ 試聴を止める" : "🎧 試聴") + "</button>";
+  if (convertTo && p.url) {
+    actions += '<a class="orig-link" href="' + esc(p.url) +
+      '" target="_blank" rel="noopener">元のリンク' +
+      (p.service ? "（" + esc(p.service) + "）" : "") + "</a>";
+  }
+  return '<div class="pl-track" data-track-id="' + esc(p.id) + '">' +
+    (item.image_url
+      ? '<img class="pl-thumb" src="' + esc(item.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+      : '<div class="pl-thumb-ph">🎵</div>') +
+    '<div class="pl-main">' +
+    '<div class="pl-title">' + (p.url
+      ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(item.title) + "</a>"
+      : esc(item.title)) + "</div>" +
+    (meta ? '<div class="pl-meta">' + esc(meta) + "</div>" : "") +
+    '<div class="pl-actions">' + actions + "</div>" +
+    '<div class="preview-note"></div>' +
+    "</div>" +
+    '<button class="pl-del" type="button" data-playlist-item-remove="' + esc(item.id) + '">削除</button>' +
+    "</div>";
+}
+function renderPlaylistView() {
+  if (!openPlaylistId) return;
+  var playlist = roomPlaylists.find(function (pl) { return pl.id === openPlaylistId; });
+  var items = roomPlaylistItems.filter(function (it) { return it.playlist_id === openPlaylistId; });
+  $("playlistTitle").textContent = playlist ? "🎵 " + playlist.name : "プレイリスト";
+  $("playlistMeta").textContent = playlistsReady === false
+    ? "プレイリスト機能は準備中です。"
+    : items.length + "曲" + (playlist && playlist.created_by ? " ・ 作成：" + playlist.created_by : "") +
+      "。みんなで追加できます。";
+  var btn = $("ytPlayBtn");
+  btn.disabled = ytResolving || !items.length || playlistsReady === false;
+  btn.textContent = ytResolving && ytResolveText ? ytResolveText : "▶ YouTubeでまとめて聞く";
+  $("playlistItemsArea").innerHTML = playlistsReady === false
+    ? '<div class="empty">プレイリスト機能は準備中です。少し待ってから開き直してください。</div>'
+    : items.length
+      ? '<div class="pl-list">' + items.map(playlistTrackHtml).join("") + "</div>"
+      : '<div class="empty">まだ曲がありません。音楽カードの「🎵 プレイリストに追加」から入れてください。</div>';
+}
+$("playlistBackBtn").addEventListener("click", closePlaylistView);
+$("playlistDeleteBtn").addEventListener("click", function () {
+  if (openPlaylistId) deletePlaylist(openPlaylistId);
+});
+
+/* ===== YouTube一括再生 =====
+   各曲を yt-search（Edge Function）で動画IDに解決し、
+   watch_videos URL で一時プレイリストとして連続再生する */
+function youtubeIdFromUrl(url) {
+  if (!url) return null;
+  var u;
+  try { u = new URL(url); } catch (e) { return null; }
+  var host = u.hostname.toLowerCase();
+  var seg = u.pathname.split("/").filter(function (x) { return x; });
+  var vid = null;
+  if (host === "youtu.be" || host.endsWith(".youtu.be")) vid = seg[0];
+  else if (host === "youtube.com" || host.endsWith(".youtube.com")) {
+    if (seg[0] === "watch") vid = u.searchParams.get("v");
+    else if (seg[0] === "shorts" || seg[0] === "embed" || seg[0] === "live") vid = seg[1];
+  }
+  return vid && /^[A-Za-z0-9_-]{6,}$/.test(vid) ? vid : null;
+}
+function watchVideosUrl(ids) {
+  var seen = {}, uniq = [];
+  (ids || []).forEach(function (id) {
+    if (id && !seen[id]) { seen[id] = true; uniq.push(id); }
+  });
+  return "https://www.youtube.com/watch_videos?video_ids=" + uniq.slice(0, 50).join(",");
+}
+/* yt-search の候補から曲に合う動画を選ぶ。明らかに違うものは選ばない */
+function pickYoutubeResult(results, title, artist) {
+  var penalty = ["cover", "歌ってみた", "カラオケ", "instrumental",
+    "spedup", "nightcore", "remix", "弾いてみた", "叩いてみた"];
+  var normTitle = normText(title);
+  var best = null, bestScore = -1;
+  (results || []).forEach(function (r, idx) {
+    if (!r || !r.videoId || !/^[A-Za-z0-9_-]{6,}$/.test(r.videoId) || !r.title) return;
+    var ts = titleScore(title, r.title);
+    if (!ts) return;
+    var normRes = normText(r.title);
+    for (var i = 0; i < penalty.length; i++) {
+      var pen = normText(penalty[i]);
+      if (normRes.indexOf(pen) >= 0 && normTitle.indexOf(pen) < 0) return;
+    }
+    var as = artist ? artistScore(artist, r.title) : 0;
+    var score = ts * 10 + as * 3 - idx * 0.01;
+    if (/official|公式/.test(normRes)) score += 0.5;
+    if (score > bestScore) { bestScore = score; best = r; }
+  });
+  return best ? best.videoId : null;
+}
+function resolveYoutubeId(item) {
+  if (ytIdCache[item.id]) return ytIdCache[item.id];
+  var direct = youtubeIdFromUrl(item.url);
+  if (direct) {
+    ytIdCache[item.id] = Promise.resolve({ id: direct, error: false });
+    return ytIdCache[item.id];
+  }
+  var q = (item.title + (item.artist ? " " + item.artist : "")).trim();
+  ytIdCache[item.id] = fetch(
+    SUPABASE_URL + "/functions/v1/yt-search?q=" + encodeURIComponent(q),
+    { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }
+  ).then(function (r) {
+    if (!r.ok) throw new Error("yt-search " + r.status);
+    return r.json();
+  }).then(function (j) {
+    return { id: pickYoutubeResult(j.results, item.title, item.artist || ""), error: false };
+  }).catch(function (e) {
+    console.warn("YouTube検索に失敗しました", e);
+    delete ytIdCache[item.id]; // 失敗はキャッシュせず、次回再試行できるように
+    return { id: null, error: true };
+  });
+  return ytIdCache[item.id];
+}
+async function playPlaylistOnYoutube() {
+  if (ytResolving || !openPlaylistId) return;
+  var items = roomPlaylistItems.filter(function (it) { return it.playlist_id === openPlaylistId; });
+  if (!items.length) return;
+  stopPreview();
+  /* 非同期解決の後に開くとポップアップブロックされやすいので、先に空タブを開く */
+  var win = window.open("about:blank", "_blank");
+  ytResolving = true;
+  var done = 0, hadError = false;
+  ytResolveText = "YouTubeで探しています…（0/" + items.length + "）";
+  renderPlaylistView();
+  var results = await Promise.all(items.map(function (item) {
+    return resolveYoutubeId(item).then(function (r) {
+      done++;
+      if (r.error) hadError = true;
+      ytResolveText = "YouTubeで探しています…（" + done + "/" + items.length + "）";
+      if (openPlaylistId) renderPlaylistView();
+      return r.id;
+    });
+  }));
+  ytResolving = false;
+  ytResolveText = "";
+  var ids = results.filter(function (id) { return id; });
+  var skipped = items.length - ids.length;
+  if (openPlaylistId) renderPlaylistView();
+  if (!ids.length) {
+    if (win) { try { win.close(); } catch (e) {} }
+    $("ytPlayNote").textContent = hadError
+      ? "YouTube一括再生は準備中です。少し待ってからもう一度試してください。"
+      : "YouTubeで見つかる曲がありませんでした。";
+    return;
+  }
+  $("ytPlayNote").textContent = skipped
+    ? skipped + "曲はYouTubeで見つからずスキップしました。"
+    : "";
+  var dest = watchVideosUrl(ids);
+  if (win) {
+    try { win.opener = null; } catch (e) {}
+    win.location.href = dest;
+  } else {
+    window.open(dest, "_blank", "noopener");
+  }
+  if (skipped) toast(skipped + "曲は見つからずスキップしました");
+}
+$("ytPlayBtn").addEventListener("click", playPlaylistOnYoutube);
 
 /* ===== 投稿フォーム ===== */
 function setKind(kind) {
