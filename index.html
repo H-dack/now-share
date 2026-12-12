@@ -45,7 +45,7 @@
     padding:4px 12px;font-size:13px;color:var(--muted);max-width:45vw;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .name-chip b{color:var(--text);font-weight:600}
-  main{padding:20px}
+  main{padding:16px}
   section{margin-bottom:32px}
   h2{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em;
     text-transform:uppercase;margin:0 0 12px}
@@ -83,15 +83,32 @@
   .list-item .sub{font-size:12px;color:var(--faint)}
   .chevron{color:var(--faint);flex:none}
   .empty{padding:24px 4px;color:var(--faint);font-size:14px;border-bottom:1px solid var(--line)}
-  /* ルーム画面 */
-  .back{background:none;border:none;color:var(--accent);padding:0;font-size:14px;margin-bottom:8px}
-  .room-head{margin-bottom:8px}
-  .room-head h3{font-size:20px}
+  /* ルーム画面（投稿が主役：上部クロームは圧縮） */
+  .room-bar{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+  .back{background:none;border:none;color:var(--accent);padding:4px 0;font-size:14px;flex:none}
+  .room-bar h3{font-size:18px;margin:0;flex:1;min-width:0;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .invite-btn{flex:none;border:1px solid var(--line);background:#fff;color:var(--accent);
+    border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+  .members-small{font-size:12px;color:var(--faint);margin:0 0 10px 2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .invite{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:6px 0 0}
   .invite code{background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;
     padding:2px 8px;font-size:14px;letter-spacing:.15em;color:var(--text)}
   .invite button{background:none;border:none;color:var(--accent);font-size:13px;padding:2px}
-  .members{font-size:12px;color:var(--faint);margin-top:4px}
+  .members{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.8}
+  /* まだ聞いてない／見てない 切り替えチップ */
+  .filter-bar{display:flex;gap:8px;margin:4px 0 14px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:7px 14px;font-size:13px;color:var(--muted)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .chip .n{opacity:.75;font-size:12px;margin-left:2px}
+  /* カレンダーはトグルで開く */
+  .cal-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 16px;font-size:14px;font-weight:600;color:var(--text)}
+  .cal-toggle .cal-toggle-icon{color:var(--faint);transition:transform .2s}
+  .cal-toggle.open .cal-toggle-icon{transform:rotate(90deg)}
   /* 投稿ボタン（FAB）とシート */
   .fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(20px + env(safe-area-inset-bottom));
     z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:var(--accent);color:#fff;
@@ -125,12 +142,24 @@
   .status-line{font-size:12px;color:var(--muted);min-height:18px;margin-top:6px}
   /* 投稿ログ（1枚のカードとして独立させる） */
   .date-head{font-size:13px;font-weight:700;color:var(--muted);margin:24px 0 12px}
-  .post{background:#fff;border:1px solid var(--line);border-radius:20px;
-    box-shadow:0 1px 3px rgba(17,24,39,.06),0 6px 18px rgba(17,24,39,.06);
-    padding:14px 14px 16px;margin-bottom:16px}
+  .post{background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 1px 3px rgba(17,24,39,.06),0 10px 28px rgba(17,24,39,.09);
+    padding:16px 16px 18px;margin-bottom:22px}
   /* 中枠：サムネイル／ジャケット／写真を入れる額縁 */
-  .post-frame{position:relative;border:1px solid var(--line);border-radius:12px;
+  .post-frame{position:relative;border:1px solid var(--line);border-radius:14px;
     overflow:hidden;background:var(--bg-soft);aspect-ratio:1/1}
+  .post-frame.tappable{cursor:pointer}
+  .post-frame.tappable:active{opacity:.92}
+  /* 中枠の再生バッジ */
+  .frame-play{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;
+    background:rgba(79,70,229,.94);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:20px;padding-left:3px;box-shadow:0 6px 18px rgba(17,24,39,.35);pointer-events:none}
+  /* 埋め込み再生（タップで初めて読み込む） */
+  .post-frame.playing{aspect-ratio:auto;background:#000}
+  .post-frame.playing.embed-video{aspect-ratio:16/9}
+  .post-frame.playing.embed-audio{height:152px;background:#fff}
+  .post-frame.playing.embed-album{height:352px;background:#fff}
+  .post-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   .post-frame img{position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;display:block}
   .post-frame-ph{position:absolute;inset:0;display:flex;flex-direction:column;
@@ -140,7 +169,12 @@
   .post-frame-ph .ph-letter{font-size:56px;font-weight:700;line-height:1}
   .post-frame-ph .ph-label{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
   /* 中枠の下、情報とリアクションのエリア */
-  .post-info{padding:12px 4px 0}
+  .post-info{padding:14px 4px 0}
+  /* 主アクション：聞く／見る／開く */
+  .play-btn{display:block;width:100%;border:none;background:var(--accent);color:#fff;
+    border-radius:14px;padding:15px 16px;font-size:16px;font-weight:700;margin-top:14px;
+    box-shadow:0 6px 16px rgba(79,70,229,.28)}
+  .play-btn:active{transform:scale(.99);opacity:.94}
   .photo-preview{display:none;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:10px}
   .photo-preview.show{display:block}
   /* カレンダー */
@@ -160,17 +194,19 @@
   .cal-day:disabled{cursor:default;opacity:.45}
   .post-kind{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.05em}
   .post-kind .service{color:var(--faint);font-weight:600}
-  .post-title{font-weight:600;line-height:1.45;word-break:break-word}
+  .post-title{font-size:19px;font-weight:700;line-height:1.4;word-break:break-word;margin-top:2px}
   .post-title a{color:var(--text)}
   .post-title a:active{color:var(--accent)}
   .post-sub{font-size:13px;color:var(--muted);word-break:break-word}
   .post-meta{font-size:12px;color:var(--faint);margin-top:2px}
-  .post-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
-  .mark-btn{border:1px solid var(--line);background:#fff;border-radius:999px;
-    padding:5px 12px;font-size:13px;color:var(--muted)}
-  .mark-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  /* 聞いた／見た は絵文字より目立たせる */
+  .mark-btn{border:1.5px solid var(--accent);background:#fff;border-radius:999px;
+    padding:10px 20px;font-size:15px;font-weight:700;color:var(--accent)}
+  .mark-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .emoji-group{margin-left:auto;display:flex;gap:2px;align-items:center}
   .emoji-btn{border:1px solid transparent;background:none;border-radius:999px;
-    padding:4px 8px;font-size:14px;color:var(--muted)}
+    padding:5px 7px;font-size:15px;color:var(--muted)}
   .emoji-btn.on{background:var(--accent-soft);border-color:var(--accent)}
   .emoji-btn .n{font-size:12px;margin-left:2px}
   .who{font-size:12px;color:var(--faint);margin-top:6px;word-break:break-word}
@@ -236,25 +272,34 @@
 
     <!-- ===== ルーム ===== -->
     <div id="view-room" class="hidden">
-      <button class="back" id="backBtn">← ルーム一覧へ</button>
-      <div class="room-head">
+      <div class="room-bar">
+        <button class="back" id="backBtn">← 一覧</button>
         <h3 id="roomTitle">ルーム</h3>
-        <div class="invite">招待コード <code id="roomCode">------</code><button id="copyCodeBtn">コピー</button></div>
-        <div class="members" id="roomMembers"></div>
+        <button class="invite-btn" id="inviteBtn" type="button">招待</button>
+      </div>
+      <div class="members-small" id="roomMembersSmall"></div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
+        <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
       </div>
 
       <div id="postsArea"></div>
 
-      <section style="margin-top:36px">
-        <h2>過去のログ（カレンダー）</h2>
-        <p class="note">1日の区切りは朝5:00です。印のある日を押すと、その日の投稿が見れます。</p>
-        <div class="cal-head">
-          <button class="cal-nav" id="calPrevBtn" type="button">‹</button>
-          <span class="cal-title" id="calTitle"></span>
-          <button class="cal-nav" id="calNextBtn" type="button">›</button>
+      <section style="margin-top:28px">
+        <button class="cal-toggle" id="calToggleBtn" type="button" aria-expanded="false">
+          <span>📅 過去のログ</span><span class="cal-toggle-icon">›</span>
+        </button>
+        <div id="calendarBody" class="hidden" style="margin-top:16px">
+          <p class="note">1日の区切りは朝5:00です。印のある日を押すと、その日の投稿が見れます。</p>
+          <div class="cal-head">
+            <button class="cal-nav" id="calPrevBtn" type="button">‹</button>
+            <span class="cal-title" id="calTitle"></span>
+            <button class="cal-nav" id="calNextBtn" type="button">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div id="dayArea" style="margin-top:16px"></div>
         </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div id="dayArea" style="margin-top:16px"></div>
       </section>
       <button class="fab" id="fabBtn" title="投稿する">＋</button>
     </div>
@@ -366,6 +411,16 @@
   </div>
 </div>
 
+<!-- ===== 招待シート ===== -->
+<div class="sheet-overlay hidden" id="inviteSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>友達を招待</h3><button class="sheet-close" data-close-sheet="inviteSheet">×</button></div>
+    <p class="note">この招待コードを友達に渡してください。コードを入力すると、このルームに参加できます。</p>
+    <div class="invite" style="font-size:15px">招待コード <code id="roomCode">------</code><button id="copyCodeBtn">コピー</button></div>
+    <div class="members" id="roomMembers"></div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -396,6 +451,7 @@ var selectedPhotoFile = null; // 写真投稿で選択中のファイル
 var roomPosts = [], roomMarks = [], roomReactions = []; // 表示中ルームのキャッシュ
 var calYear = null, calMonth = null; // カレンダー表示中の年月（アプリ日付基準）
 var selectedDayKey = null; // カレンダーで選択中の日（アプリ日付キー）
+var onlyUnseen = false; // 「まだ聞いてない／見てない」だけ表示するか
 
 var KIND_LABEL = { music: "音楽", video: "動画", web: "サイト", phone: "スマホ状態", photo: "写真" };
 var KIND_ICON  = { music: "🎵", video: "📺", web: "🌐", phone: "📱", photo: "🖼" };
@@ -594,12 +650,17 @@ function openRoom(id) {
   var ad = appDate(new Date());
   calYear = ad.getFullYear(); calMonth = ad.getMonth();
   selectedDayKey = null;
+  onlyUnseen = false;
+  $("calendarBody").classList.add("hidden");
+  $("calToggleBtn").classList.remove("open");
+  $("calToggleBtn").setAttribute("aria-expanded", "false");
   $("dayArea").innerHTML = "";
   $("view-home").classList.add("hidden");
   $("view-room").classList.remove("hidden");
   $("roomTitle").textContent = r.name;
   $("roomCode").textContent = r.invite_code;
   $("roomMembers").textContent = "";
+  $("roomMembersSmall").textContent = "";
   $("postsArea").innerHTML = '<div class="empty">読み込み中…</div>';
   window.scrollTo({ top: 0 });
   loadRoom();
@@ -640,6 +701,19 @@ function openComposer() {
   }
 }
 $("fabBtn").addEventListener("click", openComposer);
+$("inviteBtn").addEventListener("click", function () { openSheet("inviteSheet"); });
+$("calToggleBtn").addEventListener("click", function () {
+  var body = $("calendarBody");
+  var open = body.classList.toggle("hidden") === false;
+  $("calToggleBtn").classList.toggle("open", open);
+  $("calToggleBtn").setAttribute("aria-expanded", open ? "true" : "false");
+});
+$("filterBar").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-filter]");
+  if (!b) return;
+  onlyUnseen = b.getAttribute("data-filter") === "unseen";
+  renderRoomView();
+});
 $("backBtn").addEventListener("click", closeRoom);
 $("copyCodeBtn").addEventListener("click", function () {
   var code = currentRoom ? currentRoom.invite_code : "";
@@ -660,6 +734,7 @@ async function loadRoom(silent) {
     var memRes = await sb.from("members").select("name").eq("room_id", currentRoom.id).order("created_at", { ascending: true });
     if (memRes.error) throw memRes.error;
     $("roomMembers").textContent = "メンバー：" + memRes.data.map(function (m) { return m.name; }).join("、");
+    $("roomMembersSmall").textContent = memRes.data.length ? "メンバー " + memRes.data.length + "人" : "";
 
     var postRes = await sb.from("posts").select("*").eq("room_id", currentRoom.id).order("created_at", { ascending: false });
     if (postRes.error) throw postRes.error;
@@ -711,13 +786,43 @@ function postsHtml(posts, maps) {
 }
 
 /* ルーム初期表示は「今日（朝5:00区切り）」の投稿だけ。過去分はカレンダーから */
+/* 再描画しても、再生中の埋め込みカードだけはDOMごと残して再生を止めない */
+function setAreaHtml(area, html) {
+  var playing = {};
+  Array.prototype.forEach.call(area.querySelectorAll(".post"), function (el) {
+    if (el.querySelector(".post-frame iframe")) playing[el.getAttribute("data-post-id")] = el;
+  });
+  area.innerHTML = html;
+  Object.keys(playing).forEach(function (id) {
+    var fresh = area.querySelector('.post[data-post-id="' + id + '"]');
+    if (!fresh) return;
+    /* 反応まわりだけ新しい表示に差し替えてから、再生中のカードを戻す */
+    var oldActions = playing[id].querySelector(".post-actions");
+    var newActions = fresh.querySelector(".post-actions");
+    if (oldActions && newActions) oldActions.innerHTML = newActions.innerHTML;
+    var oldWho = playing[id].querySelector(".who");
+    var newWho = fresh.querySelector(".who");
+    if (oldWho && newWho) oldWho.textContent = newWho.textContent;
+    fresh.replaceWith(playing[id]);
+  });
+}
+
 function renderRoomView() {
   var maps = buildMaps();
   var tKey = todayKey();
   var todayPosts = roomPosts.filter(function (p) { return dateKey(p.created_at) === tKey; });
-  $("postsArea").innerHTML = todayPosts.length
-    ? postsHtml(todayPosts, maps)
-    : '<div class="empty">今日はまだ投稿がありません。右下の＋ボタンから最初の「今」を共有してください。</div>';
+  var unseenPosts = todayPosts.filter(function (p) { return isUnseen(p, maps.marks[p.id] || []); });
+  Array.prototype.forEach.call(document.querySelectorAll("#filterBar .chip"), function (el) {
+    el.classList.toggle("active", (el.getAttribute("data-filter") === "unseen") === onlyUnseen);
+  });
+  $("filterAllCount").textContent = todayPosts.length ? todayPosts.length : "";
+  $("filterUnseenCount").textContent = unseenPosts.length ? unseenPosts.length : "";
+  var shown = onlyUnseen ? unseenPosts : todayPosts;
+  setAreaHtml($("postsArea"), shown.length
+    ? postsHtml(shown, maps)
+    : onlyUnseen
+      ? '<div class="empty">まだ聞いてない・見てない投稿はありません。全部チェック済みです 🎉</div>'
+      : '<div class="empty">今日はまだ投稿がありません。右下の＋ボタンから最初の「今」を共有してください。</div>');
   renderCalendar();
   if (selectedDayKey) renderDay(selectedDayKey, maps);
 }
@@ -749,9 +854,9 @@ function renderCalendar() {
 function renderDay(key, maps) {
   maps = maps || buildMaps();
   var posts = roomPosts.filter(function (p) { return dateKey(p.created_at) === key; });
-  $("dayArea").innerHTML = posts.length
+  setAreaHtml($("dayArea"), posts.length
     ? postsHtml(posts, maps)
-    : '<div class="date-head">' + esc(keyLabel(key)) + '</div><div class="empty">この日の投稿はありません。</div>';
+    : '<div class="date-head">' + esc(keyLabel(key)) + '</div><div class="empty">この日の投稿はありません。</div>');
 }
 
 $("calGrid").addEventListener("click", function (e) {
@@ -769,17 +874,75 @@ $("calNextBtn").addEventListener("click", function () {
   calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
 });
 
+/* リンクから埋め込み再生URLを作る。対応外は null（新しいタブで開く） */
+function embedFor(url) {
+  if (!url) return null;
+  var u;
+  try { u = new URL(url); } catch (e) { return null; }
+  var host = u.hostname.toLowerCase();
+  var seg = u.pathname.split("/").filter(function (x) { return x; });
+  /* YouTube */
+  if (host === "youtu.be" || host.endsWith(".youtu.be")) {
+    if (seg[0] && /^[A-Za-z0-9_-]{6,}$/.test(seg[0]))
+      return { src: "https://www.youtube-nocookie.com/embed/" + seg[0] + "?autoplay=1&rel=0", kind: "video" };
+    return null;
+  }
+  if (host === "youtube.com" || host.endsWith(".youtube.com")) {
+    var vid = null;
+    if (seg[0] === "watch") vid = u.searchParams.get("v");
+    else if (seg[0] === "shorts" || seg[0] === "embed" || seg[0] === "live") vid = seg[1];
+    if (vid && /^[A-Za-z0-9_-]{6,}$/.test(vid))
+      return { src: "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0", kind: "video" };
+    return null;
+  }
+  /* Spotify */
+  if (host === "open.spotify.com") {
+    var i = seg[0] && seg[0].indexOf("intl-") === 0 ? 1 : 0;
+    var type = seg[i], id = seg[i + 1];
+    if (["track", "album", "playlist", "episode", "show"].indexOf(type) >= 0 && id && /^[A-Za-z0-9]+$/.test(id))
+      return { src: "https://open.spotify.com/embed/" + type + "/" + id,
+               kind: (type === "album" || type === "playlist" || type === "show") ? "album" : "audio" };
+    return null;
+  }
+  /* Apple Music */
+  if (host === "music.apple.com") {
+    return { src: "https://embed.music.apple.com" + u.pathname + u.search,
+             kind: u.searchParams.get("i") ? "audio" : "album" };
+  }
+  return null;
+}
+
+/* 自分がまだ聞いてない／見てない投稿か（スマホ状態は常に対象外） */
+function isUnseen(p, marks) {
+  var markType = p.kind === "music" ? "listened"
+    : (p.kind === "video" || p.kind === "web" || p.kind === "photo") ? "watched" : null;
+  if (!markType) return false;
+  return !marks.some(function (m) {
+    return m.mark_type === markType && m.member_name === myName;
+  });
+}
+
 function postHtml(p, marks, reacts) {
   var kindLabel = KIND_LABEL[p.kind] || p.kind;
   var service = p.service ? ' ・ <span class="service">' + esc(p.service) + "</span>" : "";
+  /* 主アクション（聞く／見る／開く）と埋め込み可否 */
+  var embed = (p.kind === "music" || p.kind === "video" || p.kind === "web") ? embedFor(p.url) : null;
+  var playLabel = p.kind === "music" ? "▶ 聞く" : p.kind === "video" ? "▶ 見る" : p.kind === "web" ? "開く" : null;
+  var hasPlay = !!(playLabel && p.url);
+  var playAttrs = hasPlay
+    ? ' data-play="' + esc(p.id) + '" data-url="' + esc(p.url) + '"' +
+      (embed ? ' data-embed-src="' + esc(embed.src) + '" data-embed-kind="' + embed.kind + '"' : "")
+    : "";
   /* 中枠：画像があれば全面に表示、無ければプレースホルダ（画像の読み込み失敗時も下に残る） */
   var phInner = p.service
     ? '<span class="ph-letter">' + esc(p.service.slice(0, 1)) + '</span><span class="ph-label">' + esc(p.service) + "</span>"
     : '<span class="ph-icon">' + (KIND_ICON[p.kind] || "•") + '</span><span class="ph-label">' + esc(kindLabel) + "</span>";
-  var frame = '<div class="post-frame"><div class="post-frame-ph">' + phInner + "</div>" +
+  var frame = '<div class="post-frame' + (hasPlay ? " tappable" : "") + '"' + playAttrs +
+    '><div class="post-frame-ph">' + phInner + "</div>" +
     (p.image_url
       ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
       : "") +
+    (hasPlay ? '<div class="frame-play">▶</div>' : "") +
     "</div>";
   var titleHtml = p.url
     ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>"
@@ -797,20 +960,23 @@ function postHtml(p, marks, reacts) {
       (on ? "✓ " : "") + label + (names.length ? " " + names.length : "") + "</button>";
     if (names.length) whoLines.push(label + "：" + names.join("、"));
   }
+  var emojiHtml = "";
   EMOJIS.forEach(function (em) {
     var names = reacts[em] || [];
     var on = names.indexOf(myName) >= 0;
-    actions += '<button class="emoji-btn' + (on ? " on" : "") + '" data-emoji="' + esc(em) + '" data-post="' + esc(p.id) + '">' +
+    emojiHtml += '<button class="emoji-btn' + (on ? " on" : "") + '" data-emoji="' + esc(em) + '" data-post="' + esc(p.id) + '">' +
       em + (names.length ? '<span class="n">' + names.length + "</span>" : "") + "</button>";
     if (names.length) whoLines.push(em + " " + names.join("、"));
   });
+  if (emojiHtml) actions += '<span class="emoji-group">' + emojiHtml + "</span>";
 
-  return '<article class="post">' + frame +
+  return '<article class="post" data-post-id="' + esc(p.id) + '">' + frame +
     '<div class="post-info">' +
     '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
     '<div class="post-title">' + titleHtml + "</div>" +
     (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
     '<div class="post-meta">' + esc(p.member_name) + " ・ " + fmtTime(p.created_at) + "</div>" +
+    (hasPlay ? '<button class="play-btn" type="button"' + playAttrs + ">" + playLabel + "</button>" : "") +
     '<div class="post-actions">' + actions + "</div>" +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
     "</div></article>";
@@ -818,6 +984,30 @@ function postHtml(p, marks, reacts) {
 
 /* 反応のトグル（イベント委譲：今日の投稿とカレンダーで選んだ日の両方） */
 async function onPostAreaClick(e) {
+  /* 主アクション（聞く／見る／開く）：埋め込み可ならカード内で再生、不可なら新しいタブ */
+  var playEl = e.target.closest("[data-play]");
+  if (playEl) {
+    var embedSrc = playEl.getAttribute("data-embed-src");
+    var article = playEl.closest(".post");
+    var frame = article ? article.querySelector(".post-frame") : null;
+    if (embedSrc && frame) {
+      if (!frame.querySelector("iframe")) {
+        var ifr = document.createElement("iframe");
+        ifr.src = embedSrc;
+        ifr.title = "埋め込みプレイヤー";
+        ifr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+        ifr.setAttribute("allowfullscreen", "");
+        ifr.setAttribute("loading", "lazy");
+        frame.className = "post-frame playing embed-" + (playEl.getAttribute("data-embed-kind") || "video");
+        frame.removeAttribute("data-play");
+        frame.innerHTML = "";
+        frame.appendChild(ifr);
+      }
+    } else if (playEl.getAttribute("data-url")) {
+      window.open(playEl.getAttribute("data-url"), "_blank", "noopener");
+    }
+    return;
+  }
   if (!requireName() || !sb) return;
   var markBtn = e.target.closest("[data-mark]");
   var emojiBtn = e.target.closest("[data-emoji]");
