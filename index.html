@@ -942,6 +942,75 @@
     body[data-theme="arknights"] .post:has(.post-frame.playing) .post-title{margin-top:12px}
     body[data-theme="arknights"] .date-head{margin-left:-7px}
   }
+
+  /* スタイリッシュ再々調整：青みを抜いて灰色の階調で構成し、
+     画鋲は灰色系フラット＋中央上に刺す。シアンは小さい印のみ */
+  html:has(body[data-theme="arknights"]){background:#101010}
+  body[data-theme="arknights"]{
+    --text:#e0e0e0;--muted:#a6a6a6;--faint:#7c7c7c;
+    --line:rgba(255,255,255,.10);
+    --bg:#161616;--bg-soft:#101010;
+    --raise:linear-gradient(180deg,#333333 0%,#2a2a2a 100%);
+    --sink-bg:#181818;
+    background:#101010}
+  body[data-theme="arknights"] header{background:rgba(16,16,16,.9)}
+  body[data-theme="arknights"] a{color:#c9c9c9}
+  body[data-theme="arknights"] .input{caret-color:#d9d9d9}
+  body[data-theme="arknights"] .input:focus{border-color:#9a9a9a}
+  body[data-theme="arknights"] .input::placeholder{color:#5f5f5f}
+  body[data-theme="arknights"] .sheet{background:linear-gradient(180deg,#262626,#1e1e1e)}
+  body[data-theme="arknights"] .list-item:active{background:#222222}
+  /* 明るい面は真っ白ではなく明るい灰色に */
+  body[data-theme="arknights"] .btn:not(.ghost):not(.plain),
+  body[data-theme="arknights"] .play-btn,
+  body[data-theme="arknights"] .pl-listen,
+  body[data-theme="arknights"] .mark-btn.on,
+  body[data-theme="arknights"] .chip.active,
+  body[data-theme="arknights"] .tab.active,
+  body[data-theme="arknights"] .my-service-chip.on,
+  body[data-theme="arknights"] .emoji-btn.on,
+  body[data-theme="arknights"] .folder-btn.in,
+  body[data-theme="arknights"] .preview-btn.playing,
+  body[data-theme="arknights"] .cal-day.selected,
+  body[data-theme="arknights"] .theme-option.on .theme-check{
+    background:#cdcdcd;border-color:#cdcdcd;color:#171717}
+  body[data-theme="arknights"] .date-head span{background:#cdcdcd;color:#171717}
+  body[data-theme="arknights"] .post-kind{background:#cdcdcd;color:#171717}
+  body[data-theme="arknights"] .post-kind .service{color:#555555}
+  body[data-theme="arknights"] .frame-play{background:#cdcdcd;color:#171717}
+  body[data-theme="arknights"] .cal-day.today{border-color:#9a9a9a}
+  body[data-theme="arknights"] .theme-option.on{border-color:#9a9a9a}
+  body[data-theme="arknights"] .post-room-choice input{accent-color:#cdcdcd}
+  /* カード・パネル類も無彩色の灰色階調に */
+  body[data-theme="arknights"] .post,
+  body[data-theme="arknights"] .pl-track{background:#282828;
+    border-color:rgba(255,255,255,.14)}
+  body[data-theme="arknights"] .post-frame{background:#141414}
+  body[data-theme="arknights"] .post-frame.playing.embed-audio,
+  body[data-theme="arknights"] .post-frame.playing.embed-album{background:#141414}
+  body[data-theme="arknights"] .post-title{background:#1b1b1b;border-color:#5a5a5a;
+    color:#e2e2e2}
+  body[data-theme="arknights"] .post-title a{color:#e2e2e2}
+  body[data-theme="arknights"] .pl-title{color:#e2e2e2;border-left-color:#cdcdcd}
+  body[data-theme="arknights"] .pl-title a{color:#e2e2e2}
+  body[data-theme="arknights"] .post-foot .poster{color:#a8a8a8}
+  body[data-theme="arknights"] #toast{background:linear-gradient(180deg,#383838,#2c2c2c)}
+  /* FABの黄色は少し落として残す */
+  body[data-theme="arknights"] .fab{background:#d9b23c;color:#1d1807}
+  /* 画鋲：灰色系フラット、カード上部の中央に刺す */
+  body[data-theme="arknights"] .post::before{top:-26px;left:50%;right:auto;
+    transform:translateX(-50%) rotate(14deg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%231b1b1b' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%23d6d6d6' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='29' cy='38' rx='19' ry='16' transform='rotate(-38 29 38)' fill='%23969696' stroke='%231b1b1b' stroke-width='5'/%3E%3Cpath d='M24 27c4 7 12 11 21 10' fill='none' stroke='%231b1b1b' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='43' cy='19' rx='17' ry='14' transform='rotate(-38 43 19)' fill='%23c6c6c6' stroke='%231b1b1b' stroke-width='5'/%3E%3Ccircle cx='50' cy='12' r='3.2' fill='%2322d3ee' stroke='%231b1b1b' stroke-width='2'/%3E%3C/svg%3E")}
+  .theme-preview.arknights{background:#101010;border-color:#333333}
+  .theme-preview.arknights::before{
+    background:linear-gradient(#cdcdcd,#cdcdcd) 6px 17px/28px 6px no-repeat,#2c2c2c;
+    border-color:rgba(255,255,255,.14)}
+  .theme-preview.arknights::after{left:50%;right:auto;top:0;
+    transform:translateX(-50%) rotate(14deg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%231b1b1b' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M21 42 L9 57' fill='none' stroke='%23d6d6d6' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='29' cy='38' rx='19' ry='16' transform='rotate(-38 29 38)' fill='%23969696' stroke='%231b1b1b' stroke-width='5'/%3E%3Cpath d='M24 27c4 7 12 11 21 10' fill='none' stroke='%231b1b1b' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='43' cy='19' rx='17' ry='14' transform='rotate(-38 43 19)' fill='%23c6c6c6' stroke='%231b1b1b' stroke-width='5'/%3E%3Ccircle cx='50' cy='12' r='3.2' fill='%2322d3ee' stroke='%231b1b1b' stroke-width='2'/%3E%3C/svg%3E")}
+  @media (max-width:380px){
+    body[data-theme="arknights"] .post::before{top:-23px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -1228,7 +1297,7 @@ try {
       </button>
       <button class="theme-option" type="button" data-theme-value="arknights">
         <span class="theme-preview arknights"></span>
-        <span class="grow"><span class="t">スタイリッシュ</span><br><span class="s">ダーク・立体感・シアン</span></span>
+        <span class="grow"><span class="t">スタイリッシュ</span><br><span class="s">ダーク・灰色・立体感</span></span>
         <span class="theme-check">✓</span>
       </button>
       <button class="theme-option" type="button" data-theme-value="minimal">
