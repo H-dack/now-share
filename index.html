@@ -1304,6 +1304,152 @@
     box-shadow:3px 3px 0 rgba(0,0,0,.35)}
   /* 小調整: かわいい青の投稿ボタンは立体感と枠線を無くしてフラットに */
   body[data-theme="cute-blue"] .fab{background:#2f9be8;border:none;box-shadow:none}
+
+  /* ===== 白銀赤黒テーマ（白基調＋銀の枠＋黒文字、赤は雷状の短い線の連続） =====
+     赤は面で塗らず、ジグザグの短い線分を連ねた装飾としてだけ使う */
+  .theme-preview.silver-red{background:linear-gradient(180deg,#ffffff,#eceff2);border-color:#9aa3ad}
+  .theme-preview.silver-red::before{content:"";position:absolute;left:10px;right:10px;top:14px;bottom:7px;
+    background:#fff;border:1px solid #aeb6bf;box-shadow:3px 3px 0 rgba(20,24,30,.28)}
+  .theme-preview.silver-red::after{content:"";position:absolute;left:10px;right:10px;top:8px;height:8px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10' viewBox='0 0 30 10'%3E%3Cpolyline points='0,8 7,1 13,7 20,1 30,8' fill='none' stroke='%23d90429' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center/30px 10px}
+  html:has(body[data-theme="silver-red"]){background:#f4f6f8}
+  body[data-theme="silver-red"]{
+    --accent:#14181e;
+    --accent-soft:#eef1f4;
+    --text:#101318;
+    --muted:#4c5560;
+    --faint:#828c97;
+    --line:#c3cad2;
+    --bg:#ffffff;
+    --bg-soft:#f4f6f8;
+    --danger:#b3001b;
+    --danger-bg:#fff1f2;
+    --radius:4px;
+    --silver:linear-gradient(180deg,#f7f9fb 0%,#cfd6dd 45%,#9aa5b1 55%,#e3e8ed 100%);
+    --silver-line:#8d97a3;
+    --bolt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10' viewBox='0 0 30 10'%3E%3Cpolyline points='0,8 7,1 13,7 20,1 30,8' fill='none' stroke='%23d90429' stroke-width='2'/%3E%3C/svg%3E");
+    background:
+      var(--bolt) repeat-x left top/30px 10px,
+      repeating-linear-gradient(115deg,rgba(141,151,163,.10) 0 1px,transparent 1px 26px),
+      linear-gradient(180deg,#ffffff 0%,#eef1f4 100%);
+    background-attachment:fixed;
+  }
+  body[data-theme="silver-red"] ::selection{background:rgba(217,4,41,.18)}
+  body[data-theme="silver-red"] .shell{background:rgba(255,255,255,.82);
+    border-left:1px solid var(--silver-line);border-right:1px solid var(--silver-line)}
+  body[data-theme="silver-red"] header{background:rgba(255,255,255,.94);
+    border-bottom:1px solid var(--silver-line)}
+  body[data-theme="silver-red"] .logo{letter-spacing:.05em;font-weight:800}
+  body[data-theme="silver-red"] .logo span{color:#d90429}
+  body[data-theme="silver-red"] .name-chip,
+  body[data-theme="silver-red"] .theme-btn{background:var(--silver);border:1px solid var(--silver-line);
+    border-radius:3px;color:#14181e;box-shadow:2px 2px 0 rgba(20,24,30,.22)}
+  body[data-theme="silver-red"] h2{color:#14181e;letter-spacing:.16em;
+    padding-bottom:8px;background:var(--bolt) repeat-x left bottom/30px 8px}
+  body[data-theme="silver-red"] .sheet-section-title{color:#14181e}
+  body[data-theme="silver-red"] .input{background:#fff;border:1px solid var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .input:focus{border-color:#14181e;
+    box-shadow:2px 2px 0 rgba(217,4,41,.35)}
+  body[data-theme="silver-red"] .btn{background:#14181e;border:1px solid #000;color:#fff;
+    border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),3px 3px 0 rgba(20,24,30,.3)}
+  body[data-theme="silver-red"] .btn:active{transform:translate(2px,2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),1px 1px 0 rgba(20,24,30,.3)}
+  body[data-theme="silver-red"] .btn.ghost,
+  body[data-theme="silver-red"] .btn.plain{background:var(--silver);color:#14181e;
+    border:1px solid var(--silver-line)}
+  body[data-theme="silver-red"] .btn.small{border-radius:3px}
+  body[data-theme="silver-red"] .list{border-top:none}
+  body[data-theme="silver-red"] .list-item{background:#fff;border:1px solid var(--silver-line);
+    border-radius:3px;margin-bottom:10px;padding:14px 12px;
+    box-shadow:4px 4px 0 rgba(20,24,30,.22)}
+  body[data-theme="silver-red"] .list-item:active{background:#eef1f4}
+  body[data-theme="silver-red"] .avatar{background:var(--silver);border:1px solid var(--silver-line);
+    border-radius:3px;color:#14181e;box-shadow:2px 2px 0 rgba(217,4,41,.4)}
+  body[data-theme="silver-red"] .empty{background:rgba(255,255,255,.8);
+    border:1px dashed var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .back{color:#14181e;font-weight:700}
+  body[data-theme="silver-red"] .room-bar h3{font-weight:800}
+  body[data-theme="silver-red"] .invite-btn{background:var(--silver);border:1px solid var(--silver-line);
+    border-radius:3px;color:#14181e;box-shadow:2px 2px 0 rgba(20,24,30,.22)}
+  body[data-theme="silver-red"] .invite code{background:#fff;border-color:var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .chip,
+  body[data-theme="silver-red"] .tab{background:#fff;border:1px solid var(--silver-line);
+    border-radius:3px;color:var(--muted)}
+  body[data-theme="silver-red"] .chip.active,
+  body[data-theme="silver-red"] .tab.active{background:#14181e;border-color:#000;color:#fff;
+    box-shadow:2px 2px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] .cal-toggle{background:#fff;border:1px solid var(--silver-line);
+    border-radius:3px;box-shadow:3px 3px 0 rgba(20,24,30,.2)}
+  body[data-theme="silver-red"] .fab{background:#14181e;border:1px solid #000;color:#fff;
+    border-radius:4px;box-shadow:4px 4px 0 rgba(217,4,41,.5)}
+  body[data-theme="silver-red"] .sheet-overlay{background:rgba(16,19,24,.5)}
+  body[data-theme="silver-red"] .sheet{background:linear-gradient(180deg,#ffffff,#eef1f4);
+    border-top:2px solid var(--silver-line);border-radius:6px 6px 0 0}
+  body[data-theme="silver-red"] .meta-preview{background:#fff;border-color:var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .install-banner{background:#fff;border-color:var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .date-head span{background:#14181e;color:#fff;
+    border:1px solid #000;border-radius:2px;box-shadow:3px 3px 0 rgba(217,4,41,.4)}
+  body[data-theme="silver-red"] .post{position:relative;background:#fff;
+    border:1px solid var(--silver-line);border-radius:4px;
+    box-shadow:inset 0 1px 0 #fff,6px 6px 0 rgba(20,24,30,.28)}
+  /* カード上縁に赤い雷線（短い線分の連続） */
+  body[data-theme="silver-red"] .post::before{content:"";position:absolute;z-index:2;
+    left:12px;right:12px;top:5px;height:9px;pointer-events:none;
+    background:var(--bolt) repeat-x left center/30px 9px}
+  body[data-theme="silver-red"] .post-frame{border:1px solid var(--silver-line);border-radius:3px;
+    margin-top:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+  body[data-theme="silver-red"] .frame-play{background:rgba(16,19,24,.92);color:#fff;
+    border:1px solid #000;border-radius:3px;box-shadow:3px 3px 0 rgba(217,4,41,.5)}
+  body[data-theme="silver-red"] .post-frame-ph{background:linear-gradient(160deg,#f7f9fb,#d7dde3);color:#14181e}
+  body[data-theme="silver-red"] .post-title{color:#101318;padding-bottom:9px;
+    background:var(--bolt) repeat-x left bottom/30px 8px}
+  body[data-theme="silver-red"] .post-title a{color:#101318}
+  body[data-theme="silver-red"] .play-btn{background:#14181e;border:1px solid #000;color:#fff;
+    border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),4px 4px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] .play-btn:active{transform:translate(2px,2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),1px 1px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] .mark-btn,
+  body[data-theme="silver-red"] .preview-btn,
+  body[data-theme="silver-red"] .folder-btn,
+  body[data-theme="silver-red"] .emoji-btn{background:#fff;border:1.5px solid #6f7a86;
+    border-radius:3px;color:#14181e;box-shadow:2px 2px 0 rgba(20,24,30,.25)}
+  body[data-theme="silver-red"] .mark-btn.on,
+  body[data-theme="silver-red"] .preview-btn.playing,
+  body[data-theme="silver-red"] .folder-btn.in,
+  body[data-theme="silver-red"] .emoji-btn.on{background:#14181e;border-color:#000;color:#fff;
+    box-shadow:2px 2px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] .post-foot{border-top-color:#d7dde3}
+  body[data-theme="silver-red"] .post-foot .poster{color:#14181e}
+  body[data-theme="silver-red"] .cal-nav{background:var(--silver);border:1px solid var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .cal-day{border-radius:2px}
+  body[data-theme="silver-red"] .cal-day.has::after{background:#d90429}
+  body[data-theme="silver-red"] .cal-day.today{border-color:#14181e}
+  body[data-theme="silver-red"] .cal-day.selected{background:#14181e;border-color:#000;color:#fff}
+  body[data-theme="silver-red"] .theme-option{background:#fff;border-color:var(--silver-line);border-radius:4px}
+  body[data-theme="silver-red"] .theme-option.on{border-color:#14181e;background:#eef1f4;
+    box-shadow:3px 3px 0 rgba(217,4,41,.4)}
+  body[data-theme="silver-red"] .theme-check{border-color:var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .theme-option.on .theme-check{background:#14181e;border-color:#000}
+  body[data-theme="silver-red"] .my-service-chip{background:#fff;border:1px solid var(--silver-line);
+    border-radius:3px;color:var(--muted)}
+  body[data-theme="silver-red"] .my-service-chip.on{background:#14181e;border-color:#000;color:#fff;
+    box-shadow:2px 2px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] .post-room-choice{background:#fff;border:1px solid var(--silver-line);border-radius:3px}
+  body[data-theme="silver-red"] .post-room-choice input{accent-color:#14181e}
+  body[data-theme="silver-red"] .pl-track{background:#fff;border:1px solid var(--silver-line);
+    border-radius:4px;box-shadow:5px 5px 0 rgba(20,24,30,.25)}
+  body[data-theme="silver-red"] .pl-thumb{border-radius:3px;box-shadow:inset 0 0 0 1px rgba(20,24,30,.15)}
+  body[data-theme="silver-red"] .pl-listen{background:#14181e;border:1px solid #000;color:#fff;
+    border-radius:3px;box-shadow:3px 3px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] .pl-badge{background:#fff;border-color:var(--silver-line);color:#14181e;border-radius:2px}
+  body[data-theme="silver-red"] .yt-embed-wrap{border:1px solid var(--silver-line);border-radius:3px;
+    box-shadow:5px 5px 0 rgba(20,24,30,.25)}
+  body[data-theme="silver-red"] #toast{background:#14181e;color:#fff;border:1px solid #000;
+    border-radius:3px;box-shadow:4px 4px 0 rgba(217,4,41,.45)}
+  body[data-theme="silver-red"] footer{border-top-color:var(--silver-line)}
+  /* Instagram等の縦長埋め込み用（全テーマ共通） */
+  .post-frame.playing.embed-social{aspect-ratio:auto;height:min(560px,78dvh);background:#fff}
+  .social-sub-actions{margin-top:8px}
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -1311,7 +1457,7 @@
 /* 保存済みテーマを描画前に反映（デフォルトはかわいい青） */
 try {
   var savedTheme = localStorage.getItem("nowshare_theme");
-  if (savedTheme === "minimal" || savedTheme === "cute-blue" || savedTheme === "arknights") {
+  if (savedTheme === "minimal" || savedTheme === "cute-blue" || savedTheme === "arknights" || savedTheme === "silver-red") {
     document.body.setAttribute("data-theme", savedTheme);
   }
 } catch (e) {}
@@ -1452,6 +1598,8 @@ try {
               <option>ABEMA</option>
               <option>TVer</option>
               <option>YouTube</option>
+              <option>X</option>
+              <option>Instagram</option>
             </select>
           </div>
           <div class="field">
@@ -1591,6 +1739,11 @@ try {
       <button class="theme-option" type="button" data-theme-value="arknights">
         <span class="theme-preview arknights"></span>
         <span class="grow"><span class="t">スタイリッシュ</span><br><span class="s">薄灰色・紙カード・立体感</span></span>
+        <span class="theme-check">✓</span>
+      </button>
+      <button class="theme-option" type="button" data-theme-value="silver-red">
+        <span class="theme-preview silver-red"></span>
+        <span class="grow"><span class="t">白銀赤黒</span><br><span class="s">白基調・銀の枠・赤い雷線</span></span>
         <span class="theme-check">✓</span>
       </button>
       <button class="theme-option" type="button" data-theme-value="minimal">
@@ -1738,7 +1891,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".sheet-overlay"), functi
 var LS_THEME = "nowshare_theme";
 function currentTheme() {
   var t = document.body.getAttribute("data-theme");
-  return (t === "minimal" || t === "arknights") ? t : "cute-blue";
+  return (t === "minimal" || t === "arknights" || t === "silver-red") ? t : "cute-blue";
 }
 function renderThemeOptions() {
   var cur = currentTheme();
@@ -1747,7 +1900,7 @@ function renderThemeOptions() {
   });
 }
 function applyTheme(t) {
-  if (t !== "minimal" && t !== "cute-blue" && t !== "arknights") t = "cute-blue";
+  if (t !== "minimal" && t !== "cute-blue" && t !== "arknights" && t !== "silver-red") t = "cute-blue";
   document.body.setAttribute("data-theme", t);
   try { localStorage.setItem(LS_THEME, t); } catch (e) {}
   renderThemeOptions();
@@ -1948,6 +2101,9 @@ var pendingShareUrl = "";
 function guessKindFromUrl(url) {
   if (/spotify\.com|music\.apple\.com/.test(url) || isAmazonMusicUrl(url)) return "music";
   if (/youtube\.com|youtu\.be/.test(url)) return "video";
+  /* Xの投稿とInstagramのリールは動画として扱う（Instagramの通常投稿はサイト） */
+  if (isXUrl(url) || isInstagramReelUrl(url)) return "video";
+  if (isInstagramUrl(url)) return "web"; /* リール以外のInstagram投稿はサイト扱い */
   if (detectService(url)) return "video";
   return "web";
 }
@@ -2195,6 +2351,15 @@ function embedFor(url) {
     if (["track", "album", "playlist", "episode", "show"].indexOf(type) >= 0 && id && /^[A-Za-z0-9]+$/.test(id))
       return { src: "https://open.spotify.com/embed/" + type + "/" + id,
                kind: (type === "album" || type === "playlist" || type === "show") ? "album" : "audio" };
+    return null;
+  }
+  /* Instagram（リール／投稿／TV。埋め込みが表示できない場合は
+     カード下の「元の投稿を開く」リンクで代替できる） */
+  if (host === "instagram.com" || host.endsWith(".instagram.com")) {
+    if ((seg[0] === "reel" || seg[0] === "reels" || seg[0] === "p" || seg[0] === "tv") &&
+        seg[1] && /^[A-Za-z0-9_-]+$/.test(seg[1]))
+      return { src: "https://www.instagram.com/" + (seg[0] === "reels" ? "reel" : seg[0]) +
+               "/" + seg[1] + "/embed/", kind: "social" };
     return null;
   }
   /* Apple Music */
@@ -2467,6 +2632,14 @@ function postHtml(p, marks, reacts, opts) {
       '</div><div class="preview-note"></div>';
   }
 
+  /* X / Instagram は埋め込みが表示できない場合に備え、元投稿へのリンクを残す */
+  var socialSub = "";
+  if (p.url && (isXUrl(p.url) || isInstagramUrl(p.url))) {
+    socialSub = '<div class="social-sub-actions"><a class="orig-link" href="' + esc(p.url) +
+      '" target="_blank" rel="noopener">元の投稿を開く' +
+      (p.service ? "（" + esc(p.service) + "）" : "") + "</a></div>";
+  }
+
   /* 並び: 画像 → タイトル → サブタイトル/サービス → 主ボタン → 反応 →
      最後に小さく控えめなフッター（投稿者名 ・ 時刻） */
   return '<article class="post" data-post-id="' + esc(p.id) + '" data-kind="' + esc(p.kind) + '">' + frame +
@@ -2475,7 +2648,7 @@ function postHtml(p, marks, reacts, opts) {
     (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
     '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
     (hasMain ? '<button class="play-btn" type="button"' + mainAttrs + ">" + playLabel + "</button>" : "") +
-    musicSub +
+    musicSub + socialSub +
     '<div class="post-actions">' + actions + "</div>" +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
     '<div class="post-foot"><span class="poster">' + esc(p.member_name) + "</span> ・ " + fmtTime(p.created_at) + "</div>" +
@@ -3034,7 +3207,7 @@ function setKind(kind) {
   $("photoBlock").classList.toggle("hidden", !isPhoto);
   $("serviceBlock").classList.toggle("hidden", currentKind !== "video");
   $("urlLabel").textContent = currentKind === "music" ? "リンク（Spotify / Apple Music / Amazon Music / YouTube など）"
-    : currentKind === "video" ? "リンク（YouTube / サブスクの作品ページなど、任意）"
+    : currentKind === "video" ? "リンク（YouTube / X / Instagram / サブスクの作品ページなど、任意）"
     : "見ているサイトのURL";
 }
 $("kindTabs").addEventListener("click", function (e) {
@@ -3101,6 +3274,82 @@ function isAmazonMusicUrl(url) {
   }
 }
 
+/* X（旧Twitter）の投稿URLかどうか（x.com / twitter.com とそのサブドメイン） */
+function isXUrl(url) {
+  try {
+    var host = new URL(url).hostname.toLowerCase();
+    return host === "x.com" || host.endsWith(".x.com") ||
+           host === "twitter.com" || host.endsWith(".twitter.com");
+  } catch (e) {
+    return /^https?:\/\/([a-z0-9-]+\.)?(x|twitter)\.com([/?#]|$)/i.test(url || "");
+  }
+}
+/* InstagramのURLかどうか */
+function isInstagramUrl(url) {
+  try {
+    var host = new URL(url).hostname.toLowerCase();
+    return host === "instagram.com" || host.endsWith(".instagram.com");
+  } catch (e) {
+    return /^https?:\/\/([a-z0-9-]+\.)?instagram\.com([/?#]|$)/i.test(url || "");
+  }
+}
+/* Instagramのリール（/reel/ /reels/）かどうか */
+function isInstagramReelUrl(url) {
+  if (!isInstagramUrl(url)) return false;
+  try {
+    var seg = new URL(url).pathname.split("/").filter(function (x) { return x; });
+    return seg[0] === "reel" || seg[0] === "reels";
+  } catch (e) {
+    return /instagram\.com\/(reel|reels)\//i.test(url || "");
+  }
+}
+/* HTMLエンティティをデコードする（&amp; &quot; &#39; &#x27; 等）。
+   OGPタイトルにはエンティティがそのまま含まれることがある */
+function decodeHtmlEntities(text) {
+  return String(text == null ? "" : text)
+    .replace(/&#x([0-9a-fA-F]+);/g, function (m, hex) {
+      var n = parseInt(hex, 16);
+      return n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : m;
+    })
+    .replace(/&#(\d+);/g, function (m, dec) {
+      var n = parseInt(dec, 10);
+      return n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : m;
+    })
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
+}
+/* InstagramのOGPタイトル整形。
+   例：「○○ - Instagram: "キャプション #タグ"」→「キャプション」
+   投稿者名は subtitle 用に取り出す */
+function cleanInstagramTitle(raw) {
+  var t = decodeHtmlEntities(raw).replace(/\s+/g, " ").trim();
+  var author = "";
+  var m = t.match(/^(.*?)\s*(?:-|on)\s*Instagram\s*:\s*["“]([\s\S]*)["”]\s*$/i) ||
+          t.match(/^(.*?)\s*(?:-|on)\s*Instagram\s*:\s*([\s\S]*)$/i);
+  var caption = t;
+  if (m) {
+    author = m[1].replace(/\s+/g, " ").trim();
+    caption = m[2];
+  }
+  caption = decodeHtmlEntities(caption)
+    .replace(/#[^\s#]+/g, " ")          /* ハッシュタグを落とす */
+    .replace(/\s+/g, " ")
+    .replace(/^[\s・:：|｜\-–—]+|[\s・:：|｜\-–—]+$/g, "")
+    .trim();
+  if (caption.length > 80) caption = caption.slice(0, 80).trim() + "…";
+  if (!caption) caption = author ? author + "のInstagram投稿" : "Instagramの投稿";
+  return { title: caption, author: author };
+}
+/* XのOGPタイトル整形（エンティティのデコードと空白整理のみ。本文はそのまま） */
+function cleanXTitle(raw) {
+  var t = decodeHtmlEntities(raw).replace(/\s+/g, " ").trim();
+  return t || "Xの投稿";
+}
+
 function detectService(url) {
   var u = (url || "").toLowerCase();
   if (isAmazonMusicUrl(url)) return "Amazon Music";
@@ -3112,6 +3361,8 @@ function detectService(url) {
   if (u.indexOf("abema.tv") >= 0) return "ABEMA";
   if (u.indexOf("tver.jp") >= 0) return "TVer";
   if (u.indexOf("youtube.com") >= 0 || u.indexOf("youtu.be") >= 0) return "YouTube";
+  if (isXUrl(url)) return "X";
+  if (isInstagramUrl(url)) return "Instagram";
   return "";
 }
 
@@ -3216,11 +3467,18 @@ async function fetchMeta() {
          サービス判定はこの後の detectService（ドメイン判定）が優先される */
       var ogp = await fetchOgp(url);
       if (ogp && ogp.title) {
-        meta = {
-          title: cleanOgpTitle(ogp.title, ogp.site_name),
-          subtitle: "",
-          image: ogp.image || ""
-        };
+        if (isInstagramUrl(url)) {
+          var ig = cleanInstagramTitle(ogp.title);
+          meta = { title: ig.title, subtitle: ig.author, image: ogp.image || "" };
+        } else if (isXUrl(url)) {
+          meta = { title: cleanXTitle(ogp.title), subtitle: "", image: ogp.image || "" };
+        } else {
+          meta = {
+            title: cleanOgpTitle(ogp.title, ogp.site_name),
+            subtitle: "",
+            image: ogp.image || ""
+          };
+        }
       }
     }
     if (meta && meta.title) {
