@@ -1468,7 +1468,7 @@
 /* 保存済みテーマを描画前に反映（デフォルトはかわいい青） */
 try {
   var savedTheme = localStorage.getItem("nowshare_theme");
-  if (savedTheme === "minimal" || savedTheme === "cute-blue" || savedTheme === "arknights" || savedTheme === "silver-red") {
+  if (savedTheme === "minimal" || savedTheme === "cute-blue" || savedTheme === "arknights") {
     document.body.setAttribute("data-theme", savedTheme);
   }
 } catch (e) {}
@@ -1752,11 +1752,6 @@ try {
         <span class="grow"><span class="t">スタイリッシュ</span><br><span class="s">薄灰色・紙カード・立体感</span></span>
         <span class="theme-check">✓</span>
       </button>
-      <button class="theme-option" type="button" data-theme-value="silver-red">
-        <span class="theme-preview silver-red"></span>
-        <span class="grow"><span class="t">白銀赤黒</span><br><span class="s">白基調・灰色の面・赤い斜線</span></span>
-        <span class="theme-check">✓</span>
-      </button>
       <button class="theme-option" type="button" data-theme-value="minimal">
         <span class="theme-preview minimal"></span>
         <span class="grow"><span class="t">ミニマル</span><br><span class="s">白＋インディゴのシンプル</span></span>
@@ -1902,7 +1897,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".sheet-overlay"), functi
 var LS_THEME = "nowshare_theme";
 function currentTheme() {
   var t = document.body.getAttribute("data-theme");
-  return (t === "minimal" || t === "arknights" || t === "silver-red") ? t : "cute-blue";
+  return (t === "minimal" || t === "arknights") ? t : "cute-blue";
 }
 function renderThemeOptions() {
   var cur = currentTheme();
@@ -1911,7 +1906,7 @@ function renderThemeOptions() {
   });
 }
 function applyTheme(t) {
-  if (t !== "minimal" && t !== "cute-blue" && t !== "arknights" && t !== "silver-red") t = "cute-blue";
+  if (t !== "minimal" && t !== "cute-blue" && t !== "arknights") t = "cute-blue";
   document.body.setAttribute("data-theme", t);
   try { localStorage.setItem(LS_THEME, t); } catch (e) {}
   renderThemeOptions();
