@@ -1476,6 +1476,172 @@
   body[data-theme="arknights"] .help-group{border-radius:2px;
     box-shadow:3px 3px 0 rgba(0,0,0,.28)}
   body[data-theme="arknights"] .help-list li::before{border-radius:0;background:#12a5c4}
+  /* ===== かわいい青：キラキラ強化（2026-12-14、友達の意見） =====
+     背景の星・ドット、マステのドット柄、ボタンのツヤ、色付き影。
+     かわいい青だけに効く上書き。他テーマ・レイアウト・タップ領域は不変 */
+  body[data-theme="cute-blue"]{
+    background-image:
+      radial-gradient(rgba(255,255,255,.95) 1.5px,transparent 1.7px),
+      radial-gradient(rgba(244,167,201,.55) 1.5px,transparent 1.7px),
+      radial-gradient(420px 300px at 88% -40px,rgba(249,183,216,.45),transparent 70%),
+      radial-gradient(460px 340px at -80px 78%,rgba(168,216,255,.55),transparent 70%),
+      linear-gradient(180deg,#d6ecff 0%,#eaf4ff 340px,#fdf2f8 100%);
+    background-size:90px 90px,130px 130px,auto,auto,auto;
+    background-position:0 0,45px 60px,0 0,0 0,0 0;
+  }
+  /* 背景に散らす星（1文字＋text-shadowで複製、固定表示で軽量） */
+  body[data-theme="cute-blue"]::before{content:"✦";position:fixed;left:16px;top:74px;
+    z-index:0;font-size:13px;line-height:1;color:rgba(255,255,255,.95);
+    pointer-events:none;animation:cute-twinkle-soft 3.6s ease-in-out infinite;
+    text-shadow:
+      64px 46px 0 rgba(246,184,212,.9),150px -34px 0 rgba(142,205,245,.9),
+      238px 30px 0 rgba(255,255,255,.95),330px -18px 0 rgba(247,215,116,.85),
+      420px 52px 0 rgba(246,184,212,.85),492px -30px 0 rgba(255,255,255,.9),
+      36px 168px 0 rgba(142,205,245,.85),128px 128px 0 rgba(255,255,255,.9),
+      214px 188px 0 rgba(247,215,116,.8),306px 140px 0 rgba(246,184,212,.9),
+      398px 196px 0 rgba(255,255,255,.95),478px 150px 0 rgba(142,205,245,.85),
+      74px 292px 0 rgba(255,255,255,.9),168px 252px 0 rgba(246,184,212,.85),
+      262px 312px 0 rgba(142,205,245,.9),352px 266px 0 rgba(255,255,255,.9),
+      446px 322px 0 rgba(247,215,116,.8),24px 428px 0 rgba(246,184,212,.85),
+      118px 388px 0 rgba(255,255,255,.95),208px 448px 0 rgba(142,205,245,.85),
+      300px 402px 0 rgba(255,255,255,.9),392px 458px 0 rgba(246,184,212,.9),
+      482px 412px 0 rgba(255,255,255,.9),58px 556px 0 rgba(142,205,245,.85),
+      152px 516px 0 rgba(247,215,116,.8),244px 576px 0 rgba(255,255,255,.9),
+      338px 530px 0 rgba(246,184,212,.85),430px 586px 0 rgba(142,205,245,.9),
+      96px 668px 0 rgba(255,255,255,.9),196px 632px 0 rgba(246,184,212,.85),
+      288px 688px 0 rgba(255,255,255,.95),382px 646px 0 rgba(247,215,116,.8),
+      560px 90px 0 rgba(255,255,255,.85),660px 30px 0 rgba(246,184,212,.8),
+      760px 110px 0 rgba(142,205,245,.85),870px 44px 0 rgba(255,255,255,.85),
+      980px 120px 0 rgba(247,215,116,.75),1080px 56px 0 rgba(246,184,212,.8),
+      600px 300px 0 rgba(142,205,245,.8),720px 380px 0 rgba(255,255,255,.85),
+      840px 320px 0 rgba(246,184,212,.8),960px 410px 0 rgba(255,255,255,.85),
+      620px 560px 0 rgba(247,215,116,.75),780px 620px 0 rgba(142,205,245,.8),
+      920px 580px 0 rgba(255,255,255,.85),1040px 660px 0 rgba(246,184,212,.8)}
+  body[data-theme="cute-blue"] .shell{position:relative;z-index:1}
+  @keyframes cute-twinkle-soft{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes cute-twinkle{0%,100%{opacity:.5;transform:scale(.82) rotate(0deg)}
+    50%{opacity:1;transform:scale(1.12) rotate(14deg)}}
+  /* ロゴ・見出し・ルーム名に小さなキラキラ */
+  body[data-theme="cute-blue"] .logo::after{content:" ✦";color:#f2a7c3;font-size:14px;
+    display:inline-block;animation:cute-twinkle 3.2s ease-in-out infinite}
+  body[data-theme="cute-blue"] h2::before{content:"✦ ";color:#f2a7c3}
+  body[data-theme="cute-blue"] .room-bar h3::after{content:" ✦";color:#f2a7c3;font-size:14px}
+  body[data-theme="cute-blue"] .sheet-head h3::before{content:"✦ ";color:#f2a7c3}
+  body[data-theme="cute-blue"] header{background:rgba(240,248,255,.9);
+    border-bottom-color:rgba(184,220,248,.7);
+    box-shadow:0 4px 18px rgba(120,180,235,.14)}
+  /* 主ボタン：グラデーション＋上のハイライトでツヤ感 */
+  body[data-theme="cute-blue"] .btn,
+  body[data-theme="cute-blue"] .play-btn,
+  body[data-theme="cute-blue"] .chip.active,
+  body[data-theme="cute-blue"] .tab.active,
+  body[data-theme="cute-blue"] .mark-btn.on,
+  body[data-theme="cute-blue"] .pl-listen,
+  body[data-theme="cute-blue"] .my-service-chip.on,
+  body[data-theme="cute-blue"] .preview-btn.playing{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),
+      linear-gradient(135deg,#5db9f2,#1f86d6 62%,#35a3e6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),
+      0 6px 16px rgba(31,134,214,.32),0 10px 24px rgba(244,160,200,.18)}
+  body[data-theme="cute-blue"] .btn.ghost,
+  body[data-theme="cute-blue"] .btn.plain{background:rgba(255,255,255,.92);
+    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(120,180,235,.16)}
+  body[data-theme="cute-blue"] .chip,
+  body[data-theme="cute-blue"] .tab{box-shadow:inset 0 1px 0 #fff,
+    0 3px 10px rgba(120,180,235,.14)}
+  /* FAB：枠線・影なしのフラットは維持しつつ、ツヤと小さな星でキラッと */
+  body[data-theme="cute-blue"] .fab{border:none;box-shadow:none;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 50%),
+      linear-gradient(135deg,#5db9f2,#1f86d6 65%,#35a3e6)}
+  body[data-theme="cute-blue"] .fab::after{content:"✦";position:absolute;top:5px;right:8px;
+    font-size:13px;line-height:1;color:#ffe3f0;pointer-events:none;
+    animation:cute-twinkle 3.2s ease-in-out infinite}
+  /* ルーム一覧カード：白→ほんのりピンクのグラデーション＋青とピンクの柔らかい影 */
+  body[data-theme="cute-blue"] .list-item{
+    background:linear-gradient(135deg,#ffffff 55%,#fdf3f8);
+    border-color:#cfe7fa;
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(56,140,210,.10),
+      0 14px 30px rgba(244,160,200,.16)}
+  body[data-theme="cute-blue"] .avatar{
+    background:linear-gradient(135deg,#a8dcfb,#7cc4f5 55%,#f6b8d4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(120,180,235,.3)}
+  body[data-theme="cute-blue"] .chevron{color:#f2a7c3}
+  body[data-theme="cute-blue"] .empty,
+  body[data-theme="cute-blue"] .install-banner,
+  body[data-theme="cute-blue"] .cal-toggle{
+    background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(253,240,247,.92));
+    box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(120,180,235,.14)}
+  /* 投稿カード：色付き影＋ドット柄マステ＋右上の星 */
+  body[data-theme="cute-blue"] .post{
+    background:linear-gradient(160deg,#ffffff 60%,#fdf6fa);
+    border-color:#cfe7fa;
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(56,140,210,.10),
+      0 18px 38px rgba(120,180,235,.20),0 24px 44px rgba(244,160,200,.16)}
+  body[data-theme="cute-blue"] .post::before{
+    background-image:
+      radial-gradient(rgba(255,255,255,.9) 1.6px,transparent 1.8px),
+      linear-gradient(100deg,rgba(125,196,245,.78),rgba(168,216,255,.72) 55%,rgba(249,183,216,.75));
+    background-size:12px 12px,100% 100%;
+    box-shadow:0 2px 6px rgba(120,180,235,.28)}
+  body[data-theme="cute-blue"] .post::after{content:"✦";position:absolute;z-index:2;
+    top:3px;right:10px;font-size:15px;line-height:1;color:#f2a7c3;pointer-events:none;
+    text-shadow:0 1px 4px rgba(244,160,200,.55);
+    animation:cute-twinkle 3.8s ease-in-out infinite}
+  body[data-theme="cute-blue"] .post-frame{border-color:#d8ecfc;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.65),0 4px 14px rgba(120,180,235,.14)}
+  body[data-theme="cute-blue"] .frame-play{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 50%),
+      linear-gradient(135deg,#5db9f2,#1f86d6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px rgba(31,134,214,.42)}
+  /* 日付ピル：グラデーション＋両側の星 */
+  body[data-theme="cute-blue"] .date-head span{
+    background:linear-gradient(90deg,rgba(255,255,255,.95),#fdf0f7);
+    border-color:#f3c9de;color:#5b93bd;
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(244,160,200,.20)}
+  body[data-theme="cute-blue"] .date-head span::before{content:"✦ ";color:#f2a7c3;font-size:10px}
+  body[data-theme="cute-blue"] .date-head span::after{content:" ✦";color:#7cc4f5;font-size:10px}
+  /* シート・プレビュー・プレイリスト・ヘルプもほんのり */
+  body[data-theme="cute-blue"] .sheet{
+    background:linear-gradient(180deg,#f2f9ff,#ffffff 150px,#fdf6fa);
+    box-shadow:0 -10px 36px rgba(120,180,235,.28)}
+  body[data-theme="cute-blue"] .meta-preview,
+  body[data-theme="cute-blue"] .pl-track{
+    background:linear-gradient(135deg,#ffffff 55%,#fdf3f8);border-color:#cfe7fa;
+    box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(244,160,200,.15)}
+  body[data-theme="cute-blue"] .pl-badge{
+    background:linear-gradient(90deg,#eaf4ff,#fdf0f7);border-color:#f3c9de}
+  body[data-theme="cute-blue"] .help-group{
+    background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(253,240,247,.95));
+    border-color:#cfe7fa;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(120,180,235,.13)}
+  body[data-theme="cute-blue"] .help-list li::before{content:"✦";background:none;
+    width:auto;height:auto;left:1px;top:3px;font-size:10px;color:#f2a7c3;border-radius:0}
+  body[data-theme="cute-blue"] .input:focus{border-color:#7cc4f5;
+    box-shadow:0 0 0 3px rgba(125,196,245,.3),0 0 0 6px rgba(249,183,216,.22)}
+  body[data-theme="cute-blue"] .mark-btn{background:rgba(255,255,255,.92);
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(120,180,235,.16)}
+  body[data-theme="cute-blue"] .emoji-btn.on{background:linear-gradient(135deg,#e1f1fd,#fdf0f7);
+    border-color:#f3c9de}
+  /* 設定シートのかわいい青プレビューも実物に合わせる */
+  .theme-preview.cute{
+    background-image:
+      radial-gradient(rgba(255,255,255,.95) 1.4px,transparent 1.6px),
+      radial-gradient(rgba(244,167,201,.6) 1.4px,transparent 1.6px),
+      linear-gradient(160deg,#dff0ff,#fdf0f7);
+    background-size:26px 26px,38px 38px,auto;background-position:0 0,13px 17px,0 0}
+  .theme-preview.cute::after{
+    background-image:
+      radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.6px),
+      linear-gradient(100deg,rgba(125,196,245,.8),rgba(249,183,216,.8));
+    background-size:9px 9px,100% 100%}
+  @media (prefers-reduced-motion:reduce){
+    body[data-theme="cute-blue"]::before,
+    body[data-theme="cute-blue"] .logo::after,
+    body[data-theme="cute-blue"] .fab::after,
+    body[data-theme="cute-blue"] .post::after{animation:none}
+  }
 </style>
 </head>
 <body data-theme="cute-blue">
