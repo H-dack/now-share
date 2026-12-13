@@ -1461,6 +1461,21 @@
   /* Instagram等の縦長埋め込み用（全テーマ共通） */
   .post-frame.playing.embed-social{aspect-ratio:auto;height:min(560px,78dvh);background:#fff}
   .social-sub-actions{margin-top:8px}
+  /* ===== できること一覧（ヘルプ） ===== */
+  .help-lead{color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+  .help-group{border:1px solid var(--line);background:var(--bg-soft);
+    border-radius:16px;padding:14px 16px 10px;margin-bottom:12px}
+  .help-group h4{margin:0 0 8px;font-size:15px}
+  .help-list{margin:0;padding:0;list-style:none}
+  .help-list li{position:relative;padding:0 0 8px 18px;font-size:14px;line-height:1.65}
+  .help-list li::before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;
+    border-radius:50%;background:var(--accent)}
+  .help-list b{font-weight:700}
+  .help-copy-btn{width:100%;margin:4px 0 6px}
+  body[data-theme="cute-blue"] .help-group{border-radius:20px}
+  body[data-theme="arknights"] .help-group{border-radius:2px;
+    box-shadow:3px 3px 0 rgba(0,0,0,.28)}
+  body[data-theme="arknights"] .help-list li::before{border-radius:0;background:#12a5c4}
 </style>
 </head>
 <body data-theme="cute-blue">
@@ -1477,6 +1492,7 @@ try {
   <header>
     <div class="logo">Now<span>共有</span></div>
     <div class="header-actions">
+      <button class="theme-btn" id="helpBtn" type="button" title="できること一覧" aria-label="できること一覧" style="font-weight:700;font-size:16px">？</button>
       <button class="theme-btn" id="themeBtn" type="button" title="設定" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
       <button class="name-chip" id="nameChip" title="名前を変更">名前：<b>未設定</b></button>
     </div>
@@ -1771,6 +1787,76 @@ try {
   </div>
 </div>
 
+<!-- ===== できること一覧（ヘルプ）シート ===== -->
+<div class="sheet-overlay hidden" id="helpSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h3>できること一覧</h3><button class="sheet-close" data-close-sheet="helpSheet">×</button></div>
+    <p class="help-lead">仲いい人同士で「今聞いてる音楽・今見てる動画・スマホの中」を共有する場所です。</p>
+
+    <div class="help-group">
+      <h4>🚀 はじめ方</h4>
+      <ul class="help-list">
+        <li><b>名前を入れる</b>（友達に表示される名前）</li>
+        <li><b>招待コードでルームに入る</b>（友達からコードをもらってね）</li>
+        <li>右下の<b>＋ボタン</b>から投稿する</li>
+      </ul>
+    </div>
+
+    <div class="help-group">
+      <h4>📤 共有できるもの</h4>
+      <ul class="help-list">
+        <li><b>音楽</b>：Spotify / Apple Music / Amazon Music / YouTube</li>
+        <li><b>動画</b>：YouTube、U-NEXT・Netflixなどの動画サービス、X、Instagram</li>
+        <li><b>サイト</b>：気になったページのリンク</li>
+        <li><b>写真</b>：スマホのライブラリから選ぶだけ（カメラは使いません）</li>
+        <li><b>スマホの状態</b>：今のホーム画面や開いてるアプリなど</li>
+        <li>リンクを貼るだけで<b>タイトルと画像が自動で入ります</b>。「〇〇をシェアしました」みたいな文章ごと貼っても、URLだけ拾います</li>
+      </ul>
+    </div>
+
+    <div class="help-group">
+      <h4>🎧 聞く・見る</h4>
+      <ul class="help-list">
+        <li>カードの<b>「聞く」「見る」ボタン</b>でそのまま再生できます（YouTube・Spotify・Apple Musicはカードの中で再生）</li>
+        <li>音楽のサブスクが友達と違っても大丈夫。設定（歯車）で<b>自分のサブスク</b>を選んでおくと、自分のアプリで開けます</li>
+        <li><b>30秒試聴</b>で、サブスク関係なくその場でちょっと聞けます</li>
+        <li>聞いたら<b>「聞いた」「見た」ボタン</b>や絵文字で反応できます（名前が残ります）</li>
+        <li><b>「まだ聞いてない・見てない」</b>だけに絞る切り替えもあります</li>
+      </ul>
+    </div>
+
+    <div class="help-group">
+      <h4>🎵 プレイリスト</h4>
+      <ul class="help-list">
+        <li>音楽カードから<b>プレイリストに追加</b>できます</li>
+        <li><b>みんな用</b>（ルーム全員で作る）と<b>個人用</b>（自分だけに見える）が選べます</li>
+        <li><b>「YouTubeでまとめて聞く」</b>で、全曲を連続再生できます。サブスクがバラバラでもOK</li>
+      </ul>
+    </div>
+
+    <div class="help-group">
+      <h4>🏠 ルーム</h4>
+      <ul class="help-list">
+        <li><b>招待コード</b>を教えれば友達が参加できます</li>
+        <li>投稿する時に<b>複数のルームへ同時投稿</b>できます</li>
+        <li>投稿は24時間で消えずに貯まります。<b>1日の区切りは朝5時</b>で、過去分はカレンダーから日付を選んで見返せます</li>
+      </ul>
+    </div>
+
+    <div class="help-group">
+      <h4>✨ 便利なこと</h4>
+      <ul class="help-list">
+        <li><b>ホーム画面に追加</b>すると、アプリみたいにアイコンからすぐ開けます</li>
+        <li>見た目は<b>テーマ切替</b>できます（かわいい青 / スタイリッシュ / ミニマル）</li>
+        <li>テーマと自分のサブスクは、上の<b>歯車（設定）</b>から変えられます</li>
+      </ul>
+    </div>
+
+    <button class="btn help-copy-btn" id="helpCopyBtn" type="button">この一覧のリンクをコピー（友達への説明に）</button>
+    <p class="note">リンクを送ると、開いた時にこの一覧が最初に表示されます。</p>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1924,6 +2010,27 @@ $("themeOptions").addEventListener("click", function (e) {
   toast("テーマを変えました");
 });
 renderThemeOptions();
+
+/* ===== できること一覧（ヘルプ） ===== */
+$("helpBtn").addEventListener("click", function () { openSheet("helpSheet"); });
+$("helpCopyBtn").addEventListener("click", function () {
+  var url = window.location.origin + window.location.pathname + "?help=1";
+  function done() { toast("一覧のリンクをコピーしました"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, function () { toast(url); });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast(url); }
+    document.body.removeChild(ta);
+  }
+});
+try {
+  if (new URLSearchParams(window.location.search).get("help") === "1") openSheet("helpSheet");
+} catch (e) {}
+
 
 /* ===== 自分の音楽サブスク（見る側の設定。この端末に保存） ===== */
 var LS_MY_SERVICE = "nowshare_my_service";
