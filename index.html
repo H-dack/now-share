@@ -119,6 +119,18 @@
     font-size:28px;line-height:1;box-shadow:0 6px 20px rgba(17,24,39,.25);display:flex;
     align-items:center;justify-content:center}
   .fab:active{transform:scale(.96)}
+  /* コピーしたリンクをワンタップで共有（FABのすぐ上） */
+  .paste-share-btn{position:fixed;right:max(16px,calc(50% - 244px));
+    bottom:calc(88px + env(safe-area-inset-bottom));z-index:40;
+    border:1.5px solid var(--accent);background:#fff;color:var(--accent);
+    border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:700;
+    box-shadow:0 6px 20px rgba(17,24,39,.18);max-width:calc(100vw - 32px)}
+  .paste-share-btn:active{transform:scale(.96)}
+  body[data-theme="cute-blue"] .paste-share-btn{border:none;color:#fff;
+    background:linear-gradient(135deg,#7cc7f5,#2f9be8 55%,#f2a7c9);
+    box-shadow:0 8px 22px rgba(47,155,232,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+  body[data-theme="arknights"] .paste-share-btn{border-radius:2px;
+    box-shadow:3px 3px 0 rgba(0,0,0,.28)}
   .home-actions{display:flex;gap:8px;flex-wrap:wrap}
   .sheet-overlay{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:60;
     display:flex;align-items:flex-end;justify-content:center}
@@ -264,8 +276,8 @@
     padding-right:max(16px,env(safe-area-inset-right))}
   .sheet{padding-left:max(20px,env(safe-area-inset-left));
     padding-right:max(20px,env(safe-area-inset-right))}
-  /* FAB が最後のカードに重ならないよう下部に余白 */
-  #view-room,#view-folder{padding-bottom:88px}
+  /* FAB＋貼り付け共有ボタンが最後のカードに重ならないよう下部に余白 */
+  #view-room,#view-folder{padding-bottom:144px}
   /* フィルタチップは小さい画面で折り返す（横はみ出し防止） */
   .filter-bar{flex-wrap:wrap}
   .chip{white-space:nowrap}
@@ -1472,6 +1484,11 @@
     border-radius:50%;background:var(--accent)}
   .help-list b{font-weight:700}
   .help-copy-btn{width:100%;margin:4px 0 6px}
+  .help-steps{margin:2px 0 8px;padding-left:22px}
+  .help-steps li{font-size:13.5px;line-height:1.65;padding-bottom:5px}
+  .help-code{display:block;background:#fff;border:1px dashed var(--line);
+    border-radius:8px;padding:6px 8px;margin:4px 0;font-size:12.5px;
+    word-break:break-all;color:var(--text)}
   body[data-theme="cute-blue"] .help-group{border-radius:20px}
   body[data-theme="arknights"] .help-group{border-radius:2px;
     box-shadow:3px 3px 0 rgba(0,0,0,.28)}
@@ -1730,6 +1747,7 @@ try {
           <div id="dayArea" style="margin-top:16px"></div>
         </div>
       </section>
+      <button class="paste-share-btn" id="pasteShareBtn" type="button">📋 コピーしたリンクを共有</button>
       <button class="fab" id="fabBtn" title="投稿する">＋</button>
     </div>
 
@@ -1966,6 +1984,26 @@ try {
         <li><b>招待コードでルームに入る</b>（友達からコードをもらってね）</li>
         <li>右下の<b>＋ボタン</b>から投稿する</li>
       </ul>
+    </div>
+
+    <div class="help-group">
+      <h4>⚡ もっと楽に共有する方法</h4>
+      <ul class="help-list">
+        <li><b>一番楽なのは「📋 コピーしたリンクを共有」ボタン</b>：音楽や動画のアプリでリンクをコピーしたら、ルーム画面のこのボタンを押すだけ。リンクの読み取りまで自動で済むので、あとは投稿ボタンを押すだけです（iPhoneでは「ペーストを許可」と聞かれることがあります）</li>
+        <li><b>ホーム画面に追加</b>しておくと、アイコンからすぐ開けます（ブラウザの共有ボタン→「ホーム画面に追加」）</li>
+        <li><b>Android</b>の人は、ホーム画面に追加（インストール）すると、他のアプリの共有メニューに<b>「Now共有」</b>が出るようになります。選ぶだけで投稿画面が開いて、読み取りまで済んだ状態になります</li>
+        <li><b>iPhone</b>の人は、下のショートカットを一度作っておくと、共有メニューから直接送れるようになります</li>
+      </ul>
+      <p style="margin:4px 0 6px;font-size:13.5px"><b>iPhone：共有メニューから送れるようにする手順</b>（最初に1回だけ）</p>
+      <ol class="help-steps">
+        <li>「ショートカット」アプリを開いて、右上の<b>＋</b>で新規作成する</li>
+        <li>名前を<b>「Now共有に送る」</b>など、分かりやすい名前にする</li>
+        <li>画面下の<b>ⓘ（情報）ボタン</b>を押して<b>「共有シートに表示」</b>をオンにし、受け取るものは<b>「URL」だけ</b>にする</li>
+        <li>アクションの検索で<b>「URLエンコード」</b>を探して追加する（入力はそのままでOK）</li>
+        <li>次に<b>「URLを開く」</b>を追加して、URLの欄に下の文字を入力し、その直後に変数<b>「エンコード済みのテキスト」</b>（さっきのURLエンコードの結果）を入れる
+          <span class="help-code">https://h-dack.github.io/now-share/?share=</span></li>
+        <li>完了を押して保存する。あとは音楽・動画アプリの共有ボタンから<b>「Now共有に送る」</b>を選ぶだけ。投稿画面が開いて読み取りまで済んでいるので、投稿ボタンを押すだけです</li>
+      </ol>
     </div>
 
     <div class="help-group">
@@ -2424,6 +2462,25 @@ function openComposer() {
   }
 }
 $("fabBtn").addEventListener("click", openComposer);
+/* 「コピーしたリンクを共有」：クリップボードのURLを投稿シートに流し込んで自動読み取り。
+   読めない／URLでない時は通常の投稿シートを開いて貼り付け欄にフォーカスする */
+$("pasteShareBtn").addEventListener("click", async function () {
+  var url = "";
+  try {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      url = extractUrl(await navigator.clipboard.readText() || "");
+    }
+  } catch (e) { url = ""; }
+  if (url) {
+    pendingShareUrl = url;
+    openComposer(); /* openComposer が pendingShareUrl を読み取りまで流し込む */
+    return;
+  }
+  openComposer();
+  if (currentKind === "phone" || currentKind === "photo") setKind("music");
+  $("fetchStatus").textContent = "コピーしたリンクを欄に貼り付けてください。貼るだけで自動で読み取ります。";
+  setTimeout(function () { $("postUrl").focus(); }, 80);
+});
 $("inviteBtn").addEventListener("click", function () { openSheet("inviteSheet"); });
 $("calToggleBtn").addEventListener("click", function () {
   var body = $("calendarBody");
@@ -3965,15 +4022,28 @@ window.addEventListener("appinstalled", function () {
   $("installBanner").classList.remove("show");
 });
 
-/* ===== 共有ターゲット: 起動時クエリ（title / text / url）を受け取る ===== */
+/* ===== 共有の受け取り: 起動時クエリ（share / url / text / title）を受け取る =====
+   ?share=<URL> は iPhoneショートカット等からのディープリンク用。
+   share_target（Androidの共有メニュー）は ?url= ?text= ?title= で届く */
+function sharedUrlFromSearch(search) {
+  var params = new URLSearchParams(search || "");
+  var combined = [params.get("share"), params.get("url"), params.get("text"), params.get("title")]
+    .filter(function (v) { return !!v; }).join(" ");
+  var url = extractUrl(combined);
+  if (!url && combined) {
+    /* 二重にURLエンコードされて届いた場合の救済 */
+    try { url = extractUrl(decodeURIComponent(combined)); } catch (e) { url = ""; }
+  }
+  return url;
+}
 function handleShareParams() {
   var url = "";
   try {
     var params = new URLSearchParams(window.location.search);
-    var combined = [params.get("url"), params.get("text"), params.get("title")]
-      .filter(function (v) { return !!v; }).join(" ");
-    url = extractUrl(combined);
-    if (url && window.history && history.replaceState) {
+    var hasShareParam = ["share", "url", "text", "title"].some(function (k) { return params.has(k); });
+    url = sharedUrlFromSearch(window.location.search);
+    /* 処理後はURLからパラメータを消す（再読み込みで二重に開かないように） */
+    if (hasShareParam && window.history && history.replaceState) {
       history.replaceState(null, "", window.location.pathname);
     }
   } catch (e) { console.warn(e); }
@@ -3983,10 +4053,15 @@ function handleShareParams() {
   if (!url) return;
   pendingShareUrl = url;
   try { sessionStorage.setItem("nowshare_pending_share", url); } catch (e) {}
-  /* 名前設定済み＆参加中のルームがあれば、直近のルームを開いて投稿シートに流し込む。
-     そうでなければ保持しておき、ルームを開いた時に流し込む（openRoom → openComposer） */
+  /* 名前設定済み＆参加中のルームがあれば、直近のルームを開いて投稿シートに流し込む
+     （openRoom → openComposer で自動読み取りまで済む）。
+     そうでなければルーム一覧を表示したまま保持し、ルームに入った時点で流し込む */
   if (myName && joinedRooms.length) {
     openRoom(joinedRooms[joinedRooms.length - 1].id);
+  } else if (!myName) {
+    toast("共有リンクを受け取りました。名前を入れてルームに入ると、そのまま投稿できます");
+  } else {
+    toast("共有リンクを受け取りました。ルームに参加すると、そのまま投稿できます");
   }
 }
 
