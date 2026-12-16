@@ -1659,15 +1659,286 @@
     body[data-theme="cute-blue"] .fab::after,
     body[data-theme="cute-blue"] .post::after{animation:none}
   }
+
+  /* ===== かわいいテーマ：色を選べる（2026-12-16） =====
+     色パレットはCSS変数で定義し、かわいいテーマ全体を変数で上書きする。
+     変数は data-cute-color だけで定義するので、設定シートのプレビューも
+     現在のテーマに関係なく選んだ色に追従する（他テーマの見た目には出ない） */
+  body[data-cute-color="blue"]{
+    --c-accent:#1f86d6;--c-light:#5db9f2;--c-accent3:#35a3e6;--c-pale:#7cc4f5;
+    --c-spark:#f2a7c3;--c-deep:#173a5e;--c-muted:#55748f;--c-faint:#8aa9c4;
+    --c-heading:#3d7cae;--c-strong:#1470b8;--c-line:#c4e1f7;--c-line-soft:#d9ecfc;
+    --c-bg-soft:#eaf4ff;--c-bg-top:#d6ecff;--c-bg-bottom:#fdf2f8;
+    --c-accent-soft:#e1f1fd;--c-tint:#fdf3f8;--c-tint2:#fdf6fa;--c-spark-line:#f3c9de;
+    --c-date:#5b93bd;--c-poster:#2c6ea8;
+    --c-rgb:31,134,214;--c-light-rgb:93,185,242;--c-pale-rgb:124,196,245;
+    --c-spark-rgb:244,160,200;--c-deep-rgb:23,58,94;--c-bg-rgb:234,244,255;
+  }
+  body[data-cute-color="pink"]{
+    --c-accent:#d6417c;--c-light:#f78fb8;--c-accent3:#ef6ea3;--c-pale:#f9a8c9;
+    --c-spark:#b79ced;--c-deep:#571c38;--c-muted:#8f5570;--c-faint:#c48aa5;
+    --c-heading:#ae3d6e;--c-strong:#c2336d;--c-line:#f7c4da;--c-line-soft:#fbdcec;
+    --c-bg-soft:#fff0f6;--c-bg-top:#ffe0ee;--c-bg-bottom:#f3efff;
+    --c-accent-soft:#ffe3ef;--c-tint:#f6f0ff;--c-tint2:#faf6ff;--c-spark-line:#ddd0f7;
+    --c-date:#a85f84;--c-poster:#a83a68;
+    --c-rgb:214,65,124;--c-light-rgb:247,143,184;--c-pale-rgb:249,168,201;
+    --c-spark-rgb:183,156,237;--c-deep-rgb:87,28,56;--c-bg-rgb:255,240,246;
+  }
+  body[data-cute-color="purple"]{
+    --c-accent:#7c5cd6;--c-light:#a78bfa;--c-accent3:#8f6fe8;--c-pale:#c4b0f5;
+    --c-spark:#f2a7c3;--c-deep:#35205e;--c-muted:#6f5f8f;--c-faint:#a394c4;
+    --c-heading:#6547ae;--c-strong:#6a4bc4;--c-line:#ddd0f7;--c-line-soft:#e9e1fc;
+    --c-bg-soft:#f3efff;--c-bg-top:#e6dcff;--c-bg-bottom:#fdf2f8;
+    --c-accent-soft:#ece4fd;--c-tint:#fdf3f8;--c-tint2:#fdf6fa;--c-spark-line:#f3c9de;
+    --c-date:#8570b5;--c-poster:#5d439e;
+    --c-rgb:124,92,214;--c-light-rgb:167,139,250;--c-pale-rgb:196,176,245;
+    --c-spark-rgb:244,160,200;--c-deep-rgb:53,32,94;--c-bg-rgb:243,239,255;
+  }
+  body[data-cute-color="mint"]{
+    --c-accent:#0b8a6c;--c-light:#3fd0ae;--c-accent3:#1cb894;--c-pale:#7fe3c8;
+    --c-spark:#f2a7c3;--c-deep:#0f4034;--c-muted:#4f7d70;--c-faint:#8ab5a8;
+    --c-heading:#177a5f;--c-strong:#0a7a5f;--c-line:#bdeadd;--c-line-soft:#d9f5ec;
+    --c-bg-soft:#eafff7;--c-bg-top:#d3f7ea;--c-bg-bottom:#fff7e8;
+    --c-accent-soft:#dcf7ee;--c-tint:#fff8ee;--c-tint2:#fffaf2;--c-spark-line:#f3c9de;
+    --c-date:#5d9484;--c-poster:#146b54;
+    --c-rgb:11,138,108;--c-light-rgb:63,208,174;--c-pale-rgb:127,227,200;
+    --c-spark-rgb:244,160,200;--c-deep-rgb:15,64,52;--c-bg-rgb:234,255,247;
+  }
+  body[data-cute-color="yellow"]{
+    --c-accent:#c96a04;--c-light:#f5b942;--c-accent3:#e08a1e;--c-pale:#fbd38d;
+    --c-spark:#f29bb4;--c-deep:#5c3a10;--c-muted:#8a6d45;--c-faint:#c2a878;
+    --c-heading:#a86a12;--c-strong:#b35f04;--c-line:#f7dfae;--c-line-soft:#fceecb;
+    --c-bg-soft:#fff8e6;--c-bg-top:#ffedb8;--c-bg-bottom:#fff0e6;
+    --c-accent-soft:#fdf0d3;--c-tint:#fff3e8;--c-tint2:#fff7f0;--c-spark-line:#f6c9d8;
+    --c-date:#b08a4f;--c-poster:#9c5c0a;
+    --c-rgb:201,106,4;--c-light-rgb:245,185,66;--c-pale-rgb:251,211,141;
+    --c-spark-rgb:242,155,180;--c-deep-rgb:92,58,16;--c-bg-rgb:255,248,230;
+  }
+  html:has(body[data-theme="cute-blue"][data-cute-color="blue"]){background:#eaf4ff}
+  html:has(body[data-theme="cute-blue"][data-cute-color="pink"]){background:#fff0f6}
+  html:has(body[data-theme="cute-blue"][data-cute-color="purple"]){background:#f3efff}
+  html:has(body[data-theme="cute-blue"][data-cute-color="mint"]){background:#eafff7}
+  html:has(body[data-theme="cute-blue"][data-cute-color="yellow"]){background:#fff8e6}
+  /* 色選びUI（設定シート、かわいいテーマのときだけ表示） */
+  .cute-color-section.hidden{display:none}
+  .cute-color-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .cute-color-btn{display:flex;flex-direction:column;align-items:center;gap:5px;
+    background:none;border:none;padding:2px;cursor:pointer;color:var(--muted);
+    font-size:12px;font-weight:600}
+  .cute-color-dot{position:relative;width:52px;height:52px;border-radius:50%;
+    border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 4px 12px rgba(17,24,39,.14);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-size:20px;font-weight:800;text-shadow:0 1px 4px rgba(17,24,39,.35)}
+  .cute-color-dot::after{content:"✓";opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+  .cute-color-btn.on{color:var(--text)}
+  .cute-color-btn.on .cute-color-dot{box-shadow:0 0 0 2.5px var(--accent),0 6px 16px rgba(17,24,39,.2)}
+  .cute-color-btn.on .cute-color-dot::after{opacity:1;transform:scale(1)}
+  .cute-color-btn[data-cute-color-value="blue"] .cute-color-dot{
+    background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
+      linear-gradient(135deg,#7cc4f5,#1f86d6)}
+  .cute-color-btn[data-cute-color-value="pink"] .cute-color-dot{
+    background:radial-gradient(circle at 78% 22%,#cdb4f6 0 7px,transparent 8px),
+      linear-gradient(135deg,#f9a8c9,#d6417c)}
+  .cute-color-btn[data-cute-color-value="purple"] .cute-color-dot{
+    background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
+      linear-gradient(135deg,#c4b0f5,#7c5cd6)}
+  .cute-color-btn[data-cute-color-value="mint"] .cute-color-dot{
+    background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
+      linear-gradient(135deg,#7fe3c8,#0b8a6c)}
+  .cute-color-btn[data-cute-color-value="yellow"] .cute-color-dot{
+    background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
+      linear-gradient(135deg,#fbd38d,#e08a1e)}
+  @media (max-width:380px){
+    .cute-color-options{gap:10px}
+    .cute-color-dot{width:46px;height:46px}
+  }
+  /* かわいいテーマ全体をパレット変数で上書き（キラキラ感は維持） */
+  body[data-theme="cute-blue"]{
+    --accent:var(--c-accent);--accent-soft:var(--c-accent-soft);
+    --text:var(--c-deep);--muted:var(--c-muted);--faint:var(--c-faint);
+    --line:var(--c-line-soft);--bg-soft:var(--c-bg-soft);
+    background-image:
+      radial-gradient(rgba(255,255,255,.95) 1.5px,transparent 1.7px),
+      radial-gradient(rgba(var(--c-spark-rgb),.55) 1.5px,transparent 1.7px),
+      radial-gradient(420px 300px at 88% -40px,rgba(var(--c-spark-rgb),.45),transparent 70%),
+      radial-gradient(460px 340px at -80px 78%,rgba(var(--c-pale-rgb),.55),transparent 70%),
+      linear-gradient(180deg,var(--c-bg-top) 0%,var(--c-bg-soft) 340px,var(--c-bg-bottom) 100%);
+  }
+  body[data-theme="cute-blue"]::before{
+    text-shadow:
+      64px 46px 0 rgba(var(--c-spark-rgb),.9),150px -34px 0 rgba(var(--c-pale-rgb),.9),
+      238px 30px 0 rgba(255,255,255,.95),330px -18px 0 rgba(247,215,116,.85),
+      420px 52px 0 rgba(var(--c-spark-rgb),.85),492px -30px 0 rgba(255,255,255,.9),
+      36px 168px 0 rgba(var(--c-pale-rgb),.85),128px 128px 0 rgba(255,255,255,.9),
+      214px 188px 0 rgba(247,215,116,.8),306px 140px 0 rgba(var(--c-spark-rgb),.9),
+      398px 196px 0 rgba(255,255,255,.95),478px 150px 0 rgba(var(--c-pale-rgb),.85),
+      74px 292px 0 rgba(255,255,255,.9),168px 252px 0 rgba(var(--c-spark-rgb),.85),
+      262px 312px 0 rgba(var(--c-pale-rgb),.9),352px 266px 0 rgba(255,255,255,.9),
+      446px 322px 0 rgba(247,215,116,.8),24px 428px 0 rgba(var(--c-spark-rgb),.85),
+      118px 388px 0 rgba(255,255,255,.95),208px 448px 0 rgba(var(--c-pale-rgb),.85),
+      300px 402px 0 rgba(255,255,255,.9),392px 458px 0 rgba(var(--c-spark-rgb),.9),
+      482px 412px 0 rgba(255,255,255,.9),58px 556px 0 rgba(var(--c-pale-rgb),.85),
+      152px 516px 0 rgba(247,215,116,.8),244px 576px 0 rgba(255,255,255,.9),
+      338px 530px 0 rgba(var(--c-spark-rgb),.85),430px 586px 0 rgba(var(--c-pale-rgb),.9),
+      96px 668px 0 rgba(255,255,255,.9),196px 632px 0 rgba(var(--c-spark-rgb),.85),
+      288px 688px 0 rgba(255,255,255,.95),382px 646px 0 rgba(247,215,116,.8),
+      560px 90px 0 rgba(255,255,255,.85),660px 30px 0 rgba(var(--c-spark-rgb),.8),
+      760px 110px 0 rgba(var(--c-pale-rgb),.85),870px 44px 0 rgba(255,255,255,.85),
+      980px 120px 0 rgba(247,215,116,.75),1080px 56px 0 rgba(var(--c-spark-rgb),.8),
+      600px 300px 0 rgba(var(--c-pale-rgb),.8),720px 380px 0 rgba(255,255,255,.85),
+      840px 320px 0 rgba(var(--c-spark-rgb),.8),960px 410px 0 rgba(255,255,255,.85),
+      620px 560px 0 rgba(247,215,116,.75),780px 620px 0 rgba(var(--c-pale-rgb),.8),
+      920px 580px 0 rgba(255,255,255,.85),1040px 660px 0 rgba(var(--c-spark-rgb),.8)}
+  body[data-theme="cute-blue"] .shell{border-color:rgba(var(--c-pale-rgb),.6)}
+  body[data-theme="cute-blue"] header{background:rgba(var(--c-bg-rgb),.9);
+    border-bottom-color:rgba(var(--c-pale-rgb),.7);
+    box-shadow:0 4px 18px rgba(var(--c-light-rgb),.14)}
+  body[data-theme="cute-blue"] .logo::after,
+  body[data-theme="cute-blue"] h2::before,
+  body[data-theme="cute-blue"] .room-bar h3::after,
+  body[data-theme="cute-blue"] .sheet-head h3::before{color:var(--c-spark)}
+  body[data-theme="cute-blue"] .name-chip,
+  body[data-theme="cute-blue"] .theme-btn{border-color:var(--c-line);
+    box-shadow:0 2px 8px rgba(var(--c-rgb),.12)}
+  body[data-theme="cute-blue"] h2{color:var(--c-heading)}
+  body[data-theme="cute-blue"] .input{border-color:var(--c-line)}
+  body[data-theme="cute-blue"] .input:focus{border-color:var(--c-pale);
+    box-shadow:0 0 0 3px rgba(var(--c-pale-rgb),.3),0 0 0 6px rgba(var(--c-spark-rgb),.22)}
+  body[data-theme="cute-blue"] .btn,
+  body[data-theme="cute-blue"] .play-btn,
+  body[data-theme="cute-blue"] .chip.active,
+  body[data-theme="cute-blue"] .tab.active,
+  body[data-theme="cute-blue"] .mark-btn.on,
+  body[data-theme="cute-blue"] .pl-listen,
+  body[data-theme="cute-blue"] .my-service-chip.on,
+  body[data-theme="cute-blue"] .preview-btn.playing{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),
+      linear-gradient(135deg,var(--c-light),var(--c-accent) 62%,var(--c-accent3));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),
+      0 6px 16px rgba(var(--c-rgb),.32),0 10px 24px rgba(var(--c-spark-rgb),.18)}
+  body[data-theme="cute-blue"] .btn.ghost{border-color:var(--c-pale)}
+  body[data-theme="cute-blue"] .btn.ghost,
+  body[data-theme="cute-blue"] .btn.plain{
+    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(var(--c-light-rgb),.16)}
+  body[data-theme="cute-blue"] .btn.plain{border-color:var(--c-line)}
+  @keyframes btn-pulse-blue{0%,100%{box-shadow:0 0 0 0 rgba(var(--c-light-rgb),.5)}
+    50%{box-shadow:0 0 0 7px rgba(var(--c-light-rgb),0)}}
+  body[data-theme="cute-blue"] .list-item{
+    background:linear-gradient(135deg,#ffffff 55%,var(--c-tint));
+    border-color:var(--c-line-soft);
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--c-rgb),.10),
+      0 14px 30px rgba(var(--c-spark-rgb),.16)}
+  body[data-theme="cute-blue"] .avatar{
+    background:linear-gradient(135deg,var(--c-pale),var(--c-light) 55%,var(--c-spark));
+    color:var(--c-deep);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 10px rgba(var(--c-light-rgb),.3)}
+  body[data-theme="cute-blue"] .chevron{color:var(--c-spark)}
+  body[data-theme="cute-blue"] .empty{border-color:var(--c-pale)}
+  body[data-theme="cute-blue"] .invite-btn{border-color:var(--c-line);
+    box-shadow:0 2px 8px rgba(var(--c-rgb),.10)}
+  body[data-theme="cute-blue"] .chip,
+  body[data-theme="cute-blue"] .tab{border-color:var(--c-line);
+    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(var(--c-light-rgb),.14)}
+  body[data-theme="cute-blue"] .empty,
+  body[data-theme="cute-blue"] .install-banner,
+  body[data-theme="cute-blue"] .cal-toggle{
+    background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(var(--c-spark-rgb),.10));
+    box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(var(--c-light-rgb),.14)}
+  body[data-theme="cute-blue"] .cal-toggle{border-color:var(--c-line-soft)}
+  body[data-theme="cute-blue"] .install-banner{border-color:var(--c-line)}
+  body[data-theme="cute-blue"] .fab{border:none;box-shadow:none;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 50%),
+      linear-gradient(135deg,var(--c-light),var(--c-accent) 65%,var(--c-accent3))}
+  body[data-theme="cute-blue"] .fab::after{color:#fff}
+  body[data-theme="cute-blue"] .paste-share-btn{border:none;color:#fff;
+    background:linear-gradient(135deg,var(--c-pale),var(--c-accent) 55%,var(--c-spark));
+    box-shadow:0 8px 22px rgba(var(--c-rgb),.35),inset 0 1px 0 rgba(255,255,255,.65)}
+  body[data-theme="cute-blue"] .sheet-overlay{background:rgba(var(--c-deep-rgb),.4)}
+  body[data-theme="cute-blue"] .sheet{
+    background:linear-gradient(180deg,var(--c-bg-soft),#ffffff 150px,var(--c-tint2));
+    box-shadow:0 -10px 36px rgba(var(--c-light-rgb),.28)}
+  body[data-theme="cute-blue"] .date-head{color:var(--c-heading)}
+  body[data-theme="cute-blue"] .date-head span{
+    background:linear-gradient(90deg,rgba(255,255,255,.95),var(--c-tint));
+    border-color:var(--c-spark-line);color:var(--c-date);
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--c-spark-rgb),.20)}
+  body[data-theme="cute-blue"] .date-head span::before{color:var(--c-spark)}
+  body[data-theme="cute-blue"] .date-head span::after{color:var(--c-pale)}
+  body[data-theme="cute-blue"] .post{
+    background:linear-gradient(160deg,#ffffff 60%,var(--c-tint2));
+    border-color:var(--c-line-soft);
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--c-rgb),.10),
+      0 18px 38px rgba(var(--c-light-rgb),.20),0 24px 44px rgba(var(--c-spark-rgb),.16)}
+  body[data-theme="cute-blue"] .post::before{
+    background-image:
+      radial-gradient(rgba(255,255,255,.9) 1.6px,transparent 1.8px),
+      linear-gradient(100deg,rgba(var(--c-pale-rgb),.78),rgba(var(--c-pale-rgb),.55) 55%,rgba(var(--c-spark-rgb),.75));
+    background-size:12px 12px,100% 100%;
+    box-shadow:0 2px 6px rgba(var(--c-light-rgb),.28)}
+  body[data-theme="cute-blue"] .post::after{color:var(--c-spark);
+    text-shadow:0 1px 4px rgba(var(--c-spark-rgb),.55)}
+  body[data-theme="cute-blue"] .post-frame{border-color:var(--c-line-soft);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.65),0 4px 14px rgba(var(--c-light-rgb),.14)}
+  body[data-theme="cute-blue"] .frame-play{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 50%),
+      linear-gradient(135deg,var(--c-light),var(--c-accent));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px rgba(var(--c-rgb),.42)}
+  body[data-theme="cute-blue"] .mark-btn{border-color:var(--c-pale);color:var(--c-strong);
+    background:rgba(255,255,255,.92);
+    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--c-light-rgb),.16)}
+  body[data-theme="cute-blue"] .folder-btn,
+  body[data-theme="cute-blue"] .my-service-chip,
+  body[data-theme="cute-blue"] .post-room-choice{border-color:var(--c-line)}
+  body[data-theme="cute-blue"] .preview-btn{border-color:var(--c-line);color:var(--c-strong)}
+  body[data-theme="cute-blue"] .post-foot{border-top-color:var(--c-line-soft)}
+  body[data-theme="cute-blue"] .post-foot .poster{color:var(--c-poster)}
+  body[data-theme="cute-blue"] .pl-badge{
+    background:linear-gradient(90deg,var(--c-bg-soft),var(--c-tint));
+    border-color:var(--c-spark-line);color:var(--c-strong)}
+  body[data-theme="cute-blue"] .meta-preview,
+  body[data-theme="cute-blue"] .pl-track{
+    background:linear-gradient(135deg,#ffffff 55%,var(--c-tint));
+    border-color:var(--c-line-soft);
+    box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(var(--c-spark-rgb),.15)}
+  body[data-theme="cute-blue"] .help-group{
+    background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(var(--c-spark-rgb),.08));
+    border-color:var(--c-line-soft);
+    box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(var(--c-light-rgb),.13)}
+  body[data-theme="cute-blue"] .help-list li::before{color:var(--c-spark)}
+  body[data-theme="cute-blue"] .emoji-btn.on{
+    background:linear-gradient(135deg,var(--c-accent-soft),var(--c-tint));
+    border-color:var(--c-spark-line)}
+  body[data-theme="cute-blue"] #toast{background:var(--c-deep)}
+  body[data-theme="cute-blue"] footer{border-top-color:rgba(var(--c-pale-rgb),.6)}
+  /* 設定シートのかわいいプレビューも選んだ色に追従 */
+  .theme-preview.cute{
+    background-image:
+      radial-gradient(rgba(255,255,255,.95) 1.4px,transparent 1.6px),
+      radial-gradient(rgba(var(--c-spark-rgb),.6) 1.4px,transparent 1.6px),
+      linear-gradient(160deg,var(--c-bg-top),var(--c-tint));
+    background-size:26px 26px,38px 38px,auto;background-position:0 0,13px 17px,0 0}
+  .theme-preview.cute::before{box-shadow:0 2px 6px rgba(var(--c-rgb),.18)}
+  .theme-preview.cute::after{
+    background-image:
+      radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.6px),
+      linear-gradient(100deg,rgba(var(--c-pale-rgb),.8),rgba(var(--c-spark-rgb),.8));
+    background-size:9px 9px,100% 100%}
 </style>
 </head>
-<body data-theme="cute-blue">
+<body data-theme="cute-blue" data-cute-color="blue">
 <script>
-/* 保存済みテーマを描画前に反映（デフォルトはかわいい青） */
+/* 保存済みテーマとかわいいの色を描画前に反映（デフォルトはかわいい・青） */
 try {
   var savedTheme = localStorage.getItem("nowshare_theme");
   if (savedTheme === "minimal" || savedTheme === "cute-blue" || savedTheme === "arknights") {
     document.body.setAttribute("data-theme", savedTheme);
+  }
+  var savedCuteColor = localStorage.getItem("nowshare_cute_color");
+  if (["blue", "pink", "purple", "mint", "yellow"].indexOf(savedCuteColor) >= 0) {
+    document.body.setAttribute("data-cute-color", savedCuteColor);
   }
 } catch (e) {}
 </script>
@@ -1944,7 +2215,7 @@ try {
     <div class="theme-options" id="themeOptions">
       <button class="theme-option" type="button" data-theme-value="cute-blue">
         <span class="theme-preview cute"></span>
-        <span class="grow"><span class="t">かわいい青</span><br><span class="s">パステル水色・丸み・マステ風</span></span>
+        <span class="grow"><span class="t">かわいい</span><br><span class="s">パステル・丸み・マステ風（色を選べる）</span></span>
         <span class="theme-check">✓</span>
       </button>
       <button class="theme-option" type="button" data-theme-value="arknights">
@@ -1957,6 +2228,17 @@ try {
         <span class="grow"><span class="t">ミニマル</span><br><span class="s">白＋インディゴのシンプル</span></span>
         <span class="theme-check">✓</span>
       </button>
+    </div>
+    <div class="cute-color-section hidden" id="cuteColorSection">
+      <div class="sheet-section-title" style="margin-top:16px">🌈 かわいいの色</div>
+      <p class="note">「かわいい」テーマの色を選べます。この端末だけに保存されます。</p>
+      <div class="cute-color-options" id="cuteColorOptions">
+        <button class="cute-color-btn" type="button" data-cute-color-value="blue" aria-label="青" aria-pressed="false"><span class="cute-color-dot"></span><span>青</span></button>
+        <button class="cute-color-btn" type="button" data-cute-color-value="pink" aria-label="ピンク" aria-pressed="false"><span class="cute-color-dot"></span><span>ピンク</span></button>
+        <button class="cute-color-btn" type="button" data-cute-color-value="purple" aria-label="紫" aria-pressed="false"><span class="cute-color-dot"></span><span>紫</span></button>
+        <button class="cute-color-btn" type="button" data-cute-color-value="mint" aria-label="ミント" aria-pressed="false"><span class="cute-color-dot"></span><span>ミント</span></button>
+        <button class="cute-color-btn" type="button" data-cute-color-value="yellow" aria-label="黄色" aria-pressed="false"><span class="cute-color-dot"></span><span>黄色</span></button>
+      </div>
     </div>
     <div class="sheet-section-title">🎧 自分の音楽サブスク</div>
     <p class="note">設定すると、他のサービスで投稿された曲も自分のサブスクで開けるようになります。この端末だけに保存されます。</p>
@@ -2051,7 +2333,7 @@ try {
       <h4>✨ 便利なこと</h4>
       <ul class="help-list">
         <li><b>ホーム画面に追加</b>すると、アプリみたいにアイコンからすぐ開けます</li>
-        <li>見た目は<b>テーマ切替</b>できます（かわいい青 / スタイリッシュ / ミニマル）</li>
+        <li>見た目は<b>テーマ切替</b>できます（かわいい（色も選べる）/ スタイリッシュ / ミニマル）</li>
         <li>テーマと自分のサブスクは、上の<b>歯車（設定）</b>から変えられます</li>
       </ul>
     </div>
@@ -2189,11 +2471,34 @@ function currentTheme() {
   var t = document.body.getAttribute("data-theme");
   return (t === "minimal" || t === "arknights") ? t : "cute-blue";
 }
+var LS_CUTE_COLOR = "nowshare_cute_color";
+var CUTE_COLORS = ["blue", "pink", "purple", "mint", "yellow"];
+function currentCuteColor() {
+  var c = document.body.getAttribute("data-cute-color");
+  return CUTE_COLORS.indexOf(c) >= 0 ? c : "blue";
+}
+function renderCuteColorOptions() {
+  var cur = currentCuteColor();
+  Array.prototype.forEach.call(document.querySelectorAll("#cuteColorOptions .cute-color-btn"), function (el) {
+    var on = el.getAttribute("data-cute-color-value") === cur;
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  /* 色選びはかわいいテーマのときだけ出す */
+  $("cuteColorSection").classList.toggle("hidden", currentTheme() !== "cute-blue");
+}
+function applyCuteColor(c) {
+  if (CUTE_COLORS.indexOf(c) < 0) c = "blue";
+  document.body.setAttribute("data-cute-color", c);
+  try { localStorage.setItem(LS_CUTE_COLOR, c); } catch (e) {}
+  renderCuteColorOptions();
+}
 function renderThemeOptions() {
   var cur = currentTheme();
   Array.prototype.forEach.call(document.querySelectorAll("#themeOptions .theme-option"), function (el) {
     el.classList.toggle("on", el.getAttribute("data-theme-value") === cur);
   });
+  renderCuteColorOptions();
 }
 function applyTheme(t) {
   if (t !== "minimal" && t !== "cute-blue" && t !== "arknights") t = "cute-blue";
@@ -2209,9 +2514,16 @@ $("themeBtn").addEventListener("click", function () {
 $("themeOptions").addEventListener("click", function (e) {
   var opt = e.target.closest("[data-theme-value]");
   if (!opt) return;
-  applyTheme(opt.getAttribute("data-theme-value"));
+  var t = opt.getAttribute("data-theme-value");
+  applyTheme(t);
+  if (t === "cute-blue") return; /* 色選びをそのまま出せるようシートは閉じない */
   closeSheet("themeSheet");
   toast("テーマを変えました");
+});
+$("cuteColorOptions").addEventListener("click", function (e) {
+  var opt = e.target.closest("[data-cute-color-value]");
+  if (!opt) return;
+  applyCuteColor(opt.getAttribute("data-cute-color-value"));
 });
 renderThemeOptions();
 
