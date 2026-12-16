@@ -1735,19 +1735,19 @@
   .cute-color-btn.on .cute-color-dot::after{opacity:1;transform:scale(1)}
   .cute-color-btn[data-cute-color-value="blue"] .cute-color-dot{
     background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
-      linear-gradient(135deg,#7cc4f5,#1f86d6)}
+      #1f86d6}
   .cute-color-btn[data-cute-color-value="pink"] .cute-color-dot{
     background:radial-gradient(circle at 78% 22%,#cdb4f6 0 7px,transparent 8px),
-      linear-gradient(135deg,#f9a8c9,#d6417c)}
+      #d6417c}
   .cute-color-btn[data-cute-color-value="purple"] .cute-color-dot{
     background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
-      linear-gradient(135deg,#c4b0f5,#7c5cd6)}
+      #7c5cd6}
   .cute-color-btn[data-cute-color-value="mint"] .cute-color-dot{
     background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
-      linear-gradient(135deg,#7fe3c8,#0b8a6c)}
+      #0b8a6c}
   .cute-color-btn[data-cute-color-value="yellow"] .cute-color-dot{
     background:radial-gradient(circle at 78% 22%,#f6b8d4 0 7px,transparent 8px),
-      linear-gradient(135deg,#fbd38d,#e08a1e)}
+      #e08a1e}
   @media (max-width:380px){
     .cute-color-options{gap:10px}
     .cute-color-dot{width:46px;height:46px}
@@ -1812,15 +1812,12 @@
   body[data-theme="cute-blue"] .pl-listen,
   body[data-theme="cute-blue"] .my-service-chip.on,
   body[data-theme="cute-blue"] .preview-btn.playing{
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),
-      linear-gradient(135deg,var(--c-light),var(--c-accent) 62%,var(--c-accent3));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),
-      0 6px 16px rgba(var(--c-rgb),.32),0 10px 24px rgba(var(--c-spark-rgb),.18)}
+    background:var(--c-accent);
+    box-shadow:0 4px 12px rgba(var(--c-rgb),.25)}
   body[data-theme="cute-blue"] .btn.ghost{border-color:var(--c-pale)}
   body[data-theme="cute-blue"] .btn.ghost,
   body[data-theme="cute-blue"] .btn.plain{
-    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(var(--c-light-rgb),.16)}
+    box-shadow:0 2px 8px rgba(var(--c-light-rgb),.14)}
   body[data-theme="cute-blue"] .btn.plain{border-color:var(--c-line)}
   @keyframes btn-pulse-blue{0%,100%{box-shadow:0 0 0 0 rgba(var(--c-light-rgb),.5)}
     50%{box-shadow:0 0 0 7px rgba(var(--c-light-rgb),0)}}
@@ -1839,22 +1836,21 @@
     box-shadow:0 2px 8px rgba(var(--c-rgb),.10)}
   body[data-theme="cute-blue"] .chip,
   body[data-theme="cute-blue"] .tab{border-color:var(--c-line);
-    box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(var(--c-light-rgb),.14)}
+    box-shadow:0 2px 8px rgba(var(--c-light-rgb),.12)}
   body[data-theme="cute-blue"] .empty,
-  body[data-theme="cute-blue"] .install-banner,
-  body[data-theme="cute-blue"] .cal-toggle{
+  body[data-theme="cute-blue"] .install-banner{
     background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(var(--c-spark-rgb),.10));
     box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(var(--c-light-rgb),.14)}
-  body[data-theme="cute-blue"] .cal-toggle{border-color:var(--c-line-soft)}
+  body[data-theme="cute-blue"] .cal-toggle{border-color:var(--c-line-soft);
+    background:rgba(255,255,255,.92);
+    box-shadow:0 2px 8px rgba(var(--c-light-rgb),.12)}
   body[data-theme="cute-blue"] .install-banner{border-color:var(--c-line)}
   body[data-theme="cute-blue"] .fab{border:none;box-shadow:none;
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 50%),
-      linear-gradient(135deg,var(--c-light),var(--c-accent) 65%,var(--c-accent3))}
+    background:var(--c-accent)}
   body[data-theme="cute-blue"] .fab::after{color:#fff}
   body[data-theme="cute-blue"] .paste-share-btn{border:none;color:#fff;
-    background:linear-gradient(135deg,var(--c-pale),var(--c-accent) 55%,var(--c-spark));
-    box-shadow:0 8px 22px rgba(var(--c-rgb),.35),inset 0 1px 0 rgba(255,255,255,.65)}
+    background:var(--c-accent);
+    box-shadow:0 6px 16px rgba(var(--c-rgb),.28)}
   body[data-theme="cute-blue"] .sheet-overlay{background:rgba(var(--c-deep-rgb),.4)}
   body[data-theme="cute-blue"] .sheet{
     background:linear-gradient(180deg,var(--c-bg-soft),#ffffff 150px,var(--c-tint2));
@@ -1882,13 +1878,11 @@
   body[data-theme="cute-blue"] .post-frame{border-color:var(--c-line-soft);
     box-shadow:inset 0 0 0 3px rgba(255,255,255,.65),0 4px 14px rgba(var(--c-light-rgb),.14)}
   body[data-theme="cute-blue"] .frame-play{
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 50%),
-      linear-gradient(135deg,var(--c-light),var(--c-accent));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px rgba(var(--c-rgb),.42)}
+    background:var(--c-accent);
+    box-shadow:0 6px 16px rgba(var(--c-rgb),.32)}
   body[data-theme="cute-blue"] .mark-btn{border-color:var(--c-pale);color:var(--c-strong);
     background:rgba(255,255,255,.92);
-    box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--c-light-rgb),.16)}
+    box-shadow:0 2px 8px rgba(var(--c-light-rgb),.14)}
   body[data-theme="cute-blue"] .folder-btn,
   body[data-theme="cute-blue"] .my-service-chip,
   body[data-theme="cute-blue"] .post-room-choice{border-color:var(--c-line)}
@@ -1909,7 +1903,7 @@
     box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(var(--c-light-rgb),.13)}
   body[data-theme="cute-blue"] .help-list li::before{color:var(--c-spark)}
   body[data-theme="cute-blue"] .emoji-btn.on{
-    background:linear-gradient(135deg,var(--c-accent-soft),var(--c-tint));
+    background:var(--c-accent-soft);
     border-color:var(--c-spark-line)}
   body[data-theme="cute-blue"] #toast{background:var(--c-deep)}
   body[data-theme="cute-blue"] footer{border-top-color:rgba(var(--c-pale-rgb),.6)}
