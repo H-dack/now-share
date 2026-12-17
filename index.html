@@ -1673,6 +1673,7 @@
     --c-date:#5b93bd;--c-poster:#2c6ea8;
     --c-rgb:31,134,214;--c-light-rgb:93,185,242;--c-pale-rgb:124,196,245;
     --c-spark-rgb:244,160,200;--c-deep-rgb:23,58,94;--c-bg-rgb:234,244,255;
+    --c-tape:#a3c6da;--c-tape2:#d3b3c0;
   }
   body[data-cute-color="pink"]{
     --c-accent:#d6417c;--c-light:#f78fb8;--c-accent3:#ef6ea3;--c-pale:#f9a8c9;
@@ -1683,6 +1684,7 @@
     --c-date:#a85f84;--c-poster:#a83a68;
     --c-rgb:214,65,124;--c-light-rgb:247,143,184;--c-pale-rgb:249,168,201;
     --c-spark-rgb:183,156,237;--c-deep-rgb:87,28,56;--c-bg-rgb:255,240,246;
+    --c-tape:#dfb4c3;--c-tape2:#bfb2d8;
   }
   body[data-cute-color="purple"]{
     --c-accent:#7c5cd6;--c-light:#a78bfa;--c-accent3:#8f6fe8;--c-pale:#c4b0f5;
@@ -1693,6 +1695,7 @@
     --c-date:#8570b5;--c-poster:#5d439e;
     --c-rgb:124,92,214;--c-light-rgb:167,139,250;--c-pale-rgb:196,176,245;
     --c-spark-rgb:244,160,200;--c-deep-rgb:53,32,94;--c-bg-rgb:243,239,255;
+    --c-tape:#c0b5da;--c-tape2:#d3b3c0;
   }
   body[data-cute-color="mint"]{
     --c-accent:#0b8a6c;--c-light:#3fd0ae;--c-accent3:#1cb894;--c-pale:#7fe3c8;
@@ -1703,6 +1706,7 @@
     --c-date:#5d9484;--c-poster:#146b54;
     --c-rgb:11,138,108;--c-light-rgb:63,208,174;--c-pale-rgb:127,227,200;
     --c-spark-rgb:244,160,200;--c-deep-rgb:15,64,52;--c-bg-rgb:234,255,247;
+    --c-tape:#a9d2c2;--c-tape2:#d3b3c0;
   }
   body[data-cute-color="yellow"]{
     --c-accent:#c96a04;--c-light:#f5b942;--c-accent3:#e08a1e;--c-pale:#fbd38d;
@@ -1713,6 +1717,7 @@
     --c-date:#b08a4f;--c-poster:#9c5c0a;
     --c-rgb:201,106,4;--c-light-rgb:245,185,66;--c-pale-rgb:251,211,141;
     --c-spark-rgb:242,155,180;--c-deep-rgb:92,58,16;--c-bg-rgb:255,248,230;
+    --c-tape:#e2cc9e;--c-tape2:#d8aebc;
   }
   html:has(body[data-theme="cute-blue"][data-cute-color="blue"]){background:#eaf4ff}
   html:has(body[data-theme="cute-blue"][data-cute-color="pink"]){background:#fff0f6}
@@ -2048,6 +2053,83 @@
       padding-right:max(14px,env(safe-area-inset-right));
     }
   }
+
+  /* ===== 固定バーの移行＋マステ質感（2026-12-17） =====
+     ロゴ・名前のヘッダーはスクロールで流し、ルーム用バー＋メンバー＋
+     フィルタを上部に固定する。？と歯車は固定バー内にも小さく置く */
+  header{position:static}
+  .room-sticky{position:sticky;top:0;z-index:20;
+    margin-top:-6px;margin-bottom:6px;
+    margin-left:calc(-1 * max(16px,env(safe-area-inset-left)));
+    margin-right:calc(-1 * max(16px,env(safe-area-inset-right)));
+    padding-top:9px;padding-bottom:10px;
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right));
+    background:rgba(255,255,255,.88);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 20px rgba(17,24,39,.06)}
+  .room-sticky .filter-bar{margin:6px 0 0}
+  .members-row{display:flex;align-items:center;gap:8px;margin-top:2px}
+  .members-row .members-small{flex:1;min-width:0;margin:0 0 0 2px}
+  .sticky-actions{display:flex;gap:6px;flex:none}
+  .sticky-actions .theme-btn{width:28px;height:28px;font-size:14px}
+  .sticky-actions .theme-btn svg{width:15px;height:15px}
+  /* かわいい：背景に溶け込む半透明＋ぼかし、余白は詰めた分に合わせる */
+  body[data-theme="cute-blue"] .room-sticky{
+    margin-left:calc(-1 * max(10px,env(safe-area-inset-left)));
+    margin-right:calc(-1 * max(10px,env(safe-area-inset-right)));
+    padding-left:max(10px,env(safe-area-inset-left));
+    padding-right:max(10px,env(safe-area-inset-right));
+    background:rgba(var(--c-bg-rgb),.84);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35);
+    backdrop-filter:blur(14px) saturate(1.35);
+    border-bottom:1px solid rgba(var(--c-pale-rgb),.35);
+    box-shadow:0 8px 22px rgba(var(--c-light-rgb),.14)}
+  body[data-theme="cute-blue"] .room-sticky .filter-bar{margin:6px 0 0}
+  body[data-theme="cute-blue"] .members-row .members-small{margin:0 0 0 2px}
+  /* スタイリッシュ（arknights）：灰色の面＋硬い影 */
+  body[data-theme="arknights"] .room-sticky{
+    background:rgba(183,183,183,.92);
+    border-bottom:1px solid rgba(0,0,0,.25);
+    box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  /* 白銀赤黒（非表示テーマだが破綻しないように） */
+  body[data-theme="silver-red"] .room-sticky{
+    background:rgba(251,251,251,.94);
+    border-bottom:1px solid var(--silver-line)}
+  @media (max-width:380px){
+    body[data-theme="cute-blue"] .room-sticky{
+      margin-left:calc(-1 * max(8px,env(safe-area-inset-left)));
+      margin-right:calc(-1 * max(8px,env(safe-area-inset-right)));
+      padding-left:max(8px,env(safe-area-inset-left));
+      padding-right:max(8px,env(safe-area-inset-right));
+    }
+  }
+  /* マステ：彩度を落とした紙色＋紙目・ムラ＋破れ縁＋貼った影（かわいいのみ）
+     影は clip-path で切れないよう drop-shadow で縁の形に沿わせる */
+  body[data-theme="cute-blue"] .post::before{
+    background-color:var(--c-tape);
+    background-image:
+      radial-gradient(rgba(255,255,255,.5) 1.5px,transparent 1.7px),
+      repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),
+      radial-gradient(58px 16px at 22% 38%,rgba(255,255,255,.20),transparent 70%),
+      radial-gradient(52px 15px at 78% 66%,rgba(96,74,52,.08),transparent 70%),
+      linear-gradient(100deg,var(--c-tape) 0%,var(--c-tape) 58%,var(--c-tape2) 132%);
+    background-size:12px 12px,auto,auto,auto,auto,100% 100%;
+    clip-path:polygon(1% 12%,4% 2%,12% 7%,24% 0,38% 6%,52% 1%,66% 7%,79% 2%,90% 8%,97% 3%,100% 18%,98% 42%,100% 68%,97% 90%,91% 98%,78% 93%,64% 100%,50% 94%,36% 99%,23% 93%,11% 98%,4% 92%,0 78%,2% 52%,0 30%);
+    box-shadow:none;
+    filter:drop-shadow(0 2px 2px rgba(80,64,48,.28))}
+  .theme-preview.cute::after{
+    background-color:var(--c-tape);
+    background-image:
+      radial-gradient(rgba(255,255,255,.5) 1.3px,transparent 1.5px),
+      repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px),
+      linear-gradient(100deg,var(--c-tape) 0%,var(--c-tape) 58%,var(--c-tape2) 132%);
+    background-size:9px 9px,auto,100% 100%;
+    box-shadow:none;
+    filter:drop-shadow(0 1px 1px rgba(80,64,48,.28))}
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
@@ -2068,8 +2150,8 @@ try {
   <header>
     <div class="logo">Now<span>共有</span></div>
     <div class="header-actions">
-      <button class="theme-btn" id="helpBtn" type="button" title="できること一覧" aria-label="できること一覧" style="font-weight:700;font-size:16px">？</button>
-      <button class="theme-btn" id="themeBtn" type="button" title="設定" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+      <button class="theme-btn js-help-btn" id="helpBtn" type="button" title="できること一覧" aria-label="できること一覧" style="font-weight:700;font-size:16px">？</button>
+      <button class="theme-btn js-settings-btn" id="themeBtn" type="button" title="設定" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
       <button class="name-chip" id="nameChip" title="名前を変更">名前：<b>未設定</b></button>
     </div>
   </header>
@@ -2110,17 +2192,21 @@ try {
 
     <!-- ===== ルーム ===== -->
     <div id="view-room" class="hidden">
-      <div class="room-bar">
-        <button class="back" id="backBtn">← 一覧</button>
-        <h3 id="roomTitle">ルーム</h3>
-        <button class="invite-btn" id="playlistsBtn" type="button">🎵 プレイリスト</button>
-        <button class="invite-btn" id="inviteBtn" type="button">招待</button>
-      </div>
-      <div class="members-small" id="roomMembersSmall"></div>
-
-      <div class="filter-bar" id="filterBar">
-        <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
-        <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
+      <div class="room-sticky">
+        <div class="room-bar">
+          <button class="back" id="backBtn">← 一覧</button>
+          <h3 id="roomTitle">ルーム</h3>
+          <button class="invite-btn" id="playlistsBtn" type="button">🎵 プレイリスト</button>
+          <button class="invite-btn" id="inviteBtn" type="button">招待</button>
+        </div>
+        <div class="members-row">
+          <div class="members-small" id="roomMembersSmall"></div>
+          <div class="sticky-actions"><button class="theme-btn js-help-btn" type="button" title="できること一覧" aria-label="できること一覧" style="font-weight:700">？</button><button class="theme-btn js-settings-btn" type="button" title="設定" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button></div>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
+          <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
+        </div>
       </div>
 
       <div id="postsArea"></div>
@@ -2146,12 +2232,17 @@ try {
 
     <!-- ===== 共有プレイリスト（中身） ===== -->
     <div id="view-playlist" class="hidden">
-      <div class="room-bar">
-        <button class="back" id="playlistBackBtn" type="button">← ルーム</button>
-        <h3 id="playlistTitle">プレイリスト</h3>
-        <button class="invite-btn" id="playlistDeleteBtn" type="button" style="color:var(--danger)">削除</button>
+      <div class="room-sticky">
+        <div class="room-bar">
+          <button class="back" id="playlistBackBtn" type="button">← ルーム</button>
+          <h3 id="playlistTitle">プレイリスト</h3>
+          <button class="invite-btn" id="playlistDeleteBtn" type="button" style="color:var(--danger)">削除</button>
+        </div>
+        <div class="members-row">
+          <div class="members-small" id="playlistMeta"></div>
+          <div class="sticky-actions"><button class="theme-btn js-help-btn" type="button" title="できること一覧" aria-label="できること一覧" style="font-weight:700">？</button><button class="theme-btn js-settings-btn" type="button" title="設定" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button></div>
+        </div>
       </div>
-      <div class="members-small" id="playlistMeta"></div>
       <button class="play-btn pl-yt-btn" id="ytPlayBtn" type="button">▶ YouTubeでまとめて聞く</button>
       <div class="yt-embed-wrap" id="ytEmbedArea"></div>
       <button class="pl-yt-open" id="ytOpenBtn" type="button">サイト内で再生</button>
@@ -2628,10 +2719,12 @@ function applyTheme(t) {
   try { localStorage.setItem(LS_THEME, t); } catch (e) {}
   renderThemeOptions();
 }
-$("themeBtn").addEventListener("click", function () {
-  renderThemeOptions();
-  renderMyServiceOptions();
-  openSheet("themeSheet");
+Array.prototype.forEach.call(document.querySelectorAll(".js-settings-btn"), function (btn) {
+  btn.addEventListener("click", function () {
+    renderThemeOptions();
+    renderMyServiceOptions();
+    openSheet("themeSheet");
+  });
 });
 $("themeOptions").addEventListener("click", function (e) {
   var opt = e.target.closest("[data-theme-value]");
@@ -2650,7 +2743,9 @@ $("cuteColorOptions").addEventListener("click", function (e) {
 renderThemeOptions();
 
 /* ===== できること一覧（ヘルプ） ===== */
-$("helpBtn").addEventListener("click", function () { openSheet("helpSheet"); });
+Array.prototype.forEach.call(document.querySelectorAll(".js-help-btn"), function (btn) {
+  btn.addEventListener("click", function () { openSheet("helpSheet"); });
+});
 $("helpCopyBtn").addEventListener("click", function () {
   var url = window.location.origin + window.location.pathname + "?help=1";
   function done() { toast("一覧のリンクをコピーしました"); }
