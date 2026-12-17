@@ -2254,6 +2254,50 @@
   .cork-hint{position:absolute;left:8px;bottom:8px;z-index:5;pointer-events:none;
     background:rgba(60,38,18,.55);color:#fff8ec;border-radius:999px;
     padding:4px 10px;font-size:11px;font-weight:700}
+
+  /* ===== チェキ風カード＋テープの形（2026-12-17、かわいいのみ） =====
+     カードは枠線なし・ほぼ直角の白い紙。画像の周りに白フチ、
+     下側を厚くして情報エリアをチェキの下余白に見せる。
+     テープは参考写真どおり上下直線・左右は斜めに破れた切り口、少し透過 */
+  body[data-theme="cute-blue"] .post{
+    border:none;border-radius:3px;
+    padding:14px 14px 24px;
+    background-color:#fffefb;
+    background-image:
+      radial-gradient(rgba(120,105,85,.05) 1px,transparent 1.3px),
+      radial-gradient(rgba(120,105,85,.035) 1px,transparent 1.3px);
+    background-size:7px 7px,11px 11px;
+    background-position:0 0,4px 6px;
+    box-shadow:0 1px 2px rgba(70,58,45,.10),
+      0 6px 14px rgba(70,58,45,.10),
+      0 18px 34px rgba(var(--c-light-rgb),.14)}
+  body[data-theme="cute-blue"] .post-frame{
+    border:none;border-radius:2px;box-shadow:none}
+  body[data-theme="cute-blue"] .post-info{padding:17px 2px 2px}
+  /* カード右上の星はチェキ感を損なうので消す（背景の星はそのまま） */
+  body[data-theme="cute-blue"] .post::after{content:none;display:none}
+  /* テープ：上下直線、左右は斜めに走る破れた切り口（左右で形違い）、透過0.85 */
+  body[data-theme="cute-blue"] .post::before,
+  .theme-preview.cute::after,
+  .cork-grid .cork-card:nth-child(4n) .cork-pin{
+    opacity:.85;
+    clip-path:polygon(9% 0,92% 0,95% 12%,91% 26%,97% 40%,93% 54%,98% 68%,94% 82%,90% 100%,4% 100%,7% 86%,2% 72%,6% 58%,1% 44%,5% 30%,3% 16%)}
+  body[data-theme="cute-blue"] .post::before{
+    background-color:var(--c-tape);background-image:none;
+    box-shadow:none;
+    filter:drop-shadow(0 2px 2px rgba(80,64,48,.25))}
+  .theme-preview.cute::before{border-radius:2px}
+  .theme-preview.cute::after{
+    background-color:var(--c-tape);background-image:none;box-shadow:none;
+    filter:drop-shadow(0 1px 1px rgba(80,64,48,.25))}
+  .cork-grid .cork-card:nth-child(4n) .cork-pin{
+    background:#f6e1a8;box-shadow:none;
+    filter:drop-shadow(0 .5cqw .5cqw rgba(60,38,18,.3))}
+  @media (max-width:380px){
+    body[data-theme="cute-blue"] .post{
+      padding:11px 11px 20px;border-radius:3px}
+    body[data-theme="cute-blue"] .post-info{padding-top:14px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
