@@ -2295,6 +2295,104 @@
       padding:11px 11px 20px;border-radius:3px}
     body[data-theme="cute-blue"] .post-info{padding-top:14px}
   }
+
+  /* ===== 投稿カード圧縮（2026-12-17） =====
+     カード内側は無地。コメントと絵文字はボタン化して普段は畳み、
+     試聴・元のリンク・聞いた/見た・プレイリスト追加は横1列に。
+     1画面にカード全体＋次のカードの頭が見える高さを目指す */
+  [hidden]{display:none !important}
+  .post{padding:11px 11px 13px;margin-bottom:14px;background-image:none}
+  .post-frame{aspect-ratio:16/10}
+  .post[data-kind="photo"] .post-frame{aspect-ratio:1/1}
+  .post-info{padding:9px 2px 0}
+  .post-title{font-size:17px;line-height:1.32}
+  .post-sub{font-size:14px;line-height:1.4;margin-top:2px}
+  .post-kind{font-size:10.5px;margin-top:1px}
+  .play-btn{padding:11px 14px;font-size:15px;margin-top:8px}
+  /* 補助ボタン横1列（試聴・元のリンク・聞いた/見た・プレイリスト追加） */
+  .post-sub-actions{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;
+    margin-top:8px;max-width:100%}
+  .post-sub-actions>*{flex:none;white-space:nowrap}
+  .post-sub-actions .preview-btn,
+  .post-sub-actions .mark-btn,
+  .post-sub-actions .folder-btn,
+  .post-sub-actions .orig-link{
+    font-size:12px;line-height:1.2;padding:6px 8px;border-radius:999px}
+  .post-sub-actions .mark-btn{font-weight:700}
+  .post-sub-actions .orig-link{border:1px solid var(--line);background:#fff;
+    color:var(--muted);text-decoration:none}
+  .playlist-add-btn{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+  .playlist-add-btn .pl-plus{flex:none;width:17px;height:17px;border:1.5px solid currentColor;
+    border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;line-height:1}
+  .preview-note{font-size:11.5px;margin-top:4px}
+  /* リアクション＋コメントの行（普段はこれだけ） */
+  .post-react-row{display:flex;align-items:center;gap:5px;margin-top:8px;max-width:100%}
+  .emoji-attached{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
+  .emoji-attached .emoji-btn{border:1px solid var(--line);background:#fff;
+    padding:3px 7px;font-size:14px;line-height:1.25}
+  .emoji-add-btn{flex:none;border:1px dashed var(--line);background:none;border-radius:999px;
+    padding:4px 9px;font-size:12.5px;line-height:1.25;color:var(--muted);cursor:pointer}
+  .comments-toggle{flex:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:5px 10px;font-size:12.5px;line-height:1.25;
+    color:var(--muted);cursor:pointer;white-space:nowrap}
+  .comments-toggle .n{font-weight:700;margin-left:3px;color:var(--accent)}
+  .comments-toggle[aria-expanded="true"]{background:var(--accent-soft);
+    border-color:var(--accent);color:var(--accent);font-weight:700}
+  /* 絵文字ピッカー（＋を押したときだけ） */
+  .emoji-picker{display:flex;gap:6px;margin-top:8px;padding:8px;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:14px}
+  .emoji-picker .emoji-btn{flex:1;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:6px 0;font-size:20px;line-height:1.25;cursor:pointer}
+  .emoji-picker .emoji-btn.on{background:var(--accent-soft);border-color:var(--accent)}
+  /* コメント欄（ボタンを押したときだけ開く） */
+  .comments{margin-top:8px;padding-top:2px}
+  .comment{margin-top:7px}
+  .comment-form{margin-top:8px}
+  .who{font-size:11px;margin-top:5px}
+  .post-foot{margin-top:8px;padding-top:7px}
+  .date-head{margin:18px 0 10px}
+  /* かわいい：チェキの白い紙は無地に、下フチと余白も一段詰める */
+  body[data-theme="cute-blue"] .post{
+    padding:12px 12px 16px;background-color:#fffefb;background-image:none}
+  body[data-theme="cute-blue"] .post-info{padding:10px 2px 0}
+  body[data-theme="cute-blue"] .post-sub-actions .orig-link,
+  body[data-theme="cute-blue"] .emoji-attached .emoji-btn,
+  body[data-theme="cute-blue"] .comments-toggle{border-color:var(--c-line)}
+  body[data-theme="cute-blue"] .emoji-add-btn{border-color:var(--c-pale);color:var(--c-strong)}
+  body[data-theme="cute-blue"] .emoji-picker{background:rgba(255,255,255,.72);
+    border-color:var(--c-line-soft)}
+  body[data-theme="cute-blue"] .date-head{margin:14px 0 0}
+  /* スタイリッシュ：紙カードも無地に、追加ボタンも硬い影で揃える */
+  body[data-theme="arknights"] .post{background:#ededed;background-image:none}
+  body[data-theme="arknights"] .post .orig-link,
+  body[data-theme="arknights"] .post .emoji-add-btn,
+  body[data-theme="arknights"] .post .comments-toggle{
+    background:#f7f7f7;border:1px solid #b5b5b5;color:#333333;border-radius:2px;
+    box-shadow:2px 2px 0 rgba(0,0,0,.22)}
+  body[data-theme="arknights"] .post .emoji-attached .emoji-btn{border-color:#b5b5b5}
+  body[data-theme="arknights"] .emoji-picker{background:#e2e2e2;border-color:#bcbcbc;border-radius:2px}
+  body[data-theme="arknights"] .emoji-picker .emoji-btn{border-radius:2px;border-color:#b5b5b5}
+  /* 白銀赤黒（非表示）も同じ形に */
+  body[data-theme="silver-red"] .post .orig-link,
+  body[data-theme="silver-red"] .post .emoji-add-btn,
+  body[data-theme="silver-red"] .post .comments-toggle{
+    background:#fff;border:1.5px solid #6b7178;color:#101318;border-radius:2px}
+  @media (max-width:380px){
+    .post{padding:10px 10px 12px;margin-bottom:12px}
+    .post-title{font-size:16px}
+    .post-sub{font-size:13.5px}
+    .play-btn{padding:10px 12px}
+    .post-sub-actions{gap:4px}
+    .post-sub-actions .preview-btn,
+    .post-sub-actions .mark-btn,
+    .post-sub-actions .folder-btn,
+    .post-sub-actions .orig-link{font-size:11px;padding:6px 5px}
+    .playlist-add-btn .pl-plus{width:16px;height:16px;font-size:11px}
+    .comments-toggle{padding:5px 8px;font-size:12px}
+    body[data-theme="cute-blue"] .post{padding:10px 10px 14px}
+    body[data-theme="cute-blue"] .post-info{padding-top:8px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
@@ -2775,6 +2873,8 @@ var roomPosts = [], roomMarks = [], roomReactions = []; // 表示中ルームの
 var roomComments = []; // 表示中ルームのコメント
 var commentsReady = null; // null=未確認 true=使える false=テーブル未作成等で使えない
 var commentDrafts = {}; // post_id -> 入力途中のコメント（再描画で消えないように）
+var openComments = {}; // post_id -> コメント欄を開いているか（自動更新でも保持）
+var openEmojiPicker = {}; // post_id -> 絵文字ピッカーを開いているか
 var summaryOpen = false; // まとめ（コルクボード）を開いているか
 var summaryRange = "week"; // "week"=今週（月曜朝5時〜翌月曜朝5時） / "month"=直近30日間
 var roomMemberNames = []; // 表示中ルームのメンバー名（週の目標の分母・メンバー別集計用）
@@ -3104,7 +3204,7 @@ function openRoom(id) {
   onlyUnseen = false;
   roomPlaylists = []; roomPlaylistItems = []; playlistsReady = null; playlistsSig = "";
   pickPlaylistPostId = null; openPlaylistId = null;
-  roomComments = []; commentsReady = null; commentDrafts = {};
+  roomComments = []; commentsReady = null; commentDrafts = {}; openComments = {}; openEmojiPicker = {};
   roomMemberNames = [];
   summaryOpen = false; summaryRange = "week";
   $("view-summary").classList.add("hidden");
@@ -3129,7 +3229,7 @@ function openRoom(id) {
 function closeRoom() {
   currentRoom = null;
   roomPosts = []; roomMarks = []; roomReactions = [];
-  roomComments = []; commentsReady = null; commentDrafts = {};
+  roomComments = []; commentsReady = null; commentDrafts = {}; openComments = {}; openEmojiPicker = {};
   roomMemberNames = [];
   summaryOpen = false;
   $("view-summary").classList.add("hidden");
@@ -3342,19 +3442,12 @@ function setAreaHtml(area, html) {
   Object.keys(playing).forEach(function (id) {
     var fresh = area.querySelector('.post[data-post-id="' + id + '"]');
     if (!fresh) return;
-    /* 反応まわりだけ新しい表示に差し替えてから、再生中のカードを戻す */
-    var oldActions = playing[id].querySelector(".post-actions");
-    var newActions = fresh.querySelector(".post-actions");
-    if (oldActions && newActions) oldActions.innerHTML = newActions.innerHTML;
-    var oldWho = playing[id].querySelector(".who");
-    var newWho = fresh.querySelector(".who");
-    if (oldWho && newWho) oldWho.textContent = newWho.textContent;
-    var oldHead = playing[id].querySelector(".comments-head");
-    var newHead = fresh.querySelector(".comments-head");
-    if (oldHead && newHead) oldHead.innerHTML = newHead.innerHTML;
-    var oldList = playing[id].querySelector(".comments-list");
-    var newList = fresh.querySelector(".comments-list");
-    if (oldList && newList) oldList.innerHTML = newList.innerHTML;
+    /* 主ボタンより下（補助ボタン・リアクション・コメント）だけ
+       新しい表示に差し替えてから、再生中のカードを戻す。
+       コメント入力は下の退避・復元で内容とフォーカスが戻る */
+    var oldBelow = playing[id].querySelector(".post-below");
+    var newBelow = fresh.querySelector(".post-below");
+    if (oldBelow && newBelow) oldBelow.innerHTML = newBelow.innerHTML;
     fresh.replaceWith(playing[id]);
   });
   /* 退避したコメント入力を復元（フォーカス中だったら戻す） */
@@ -3622,7 +3715,7 @@ function syncPreviewButtons() {
       previewAudio.postId === btn.getAttribute("data-preview") &&
       !previewAudio.audio.paused && !previewAudio.audio.ended);
     btn.classList.toggle("playing", playing);
-    if (!btn.disabled) btn.textContent = playing ? "⏸ 試聴を止める" : "🎧 試聴";
+    if (!btn.disabled) btn.textContent = playing ? "⏸ 止める" : "🎧 試聴";
   });
 }
 function stopPreview() {
@@ -3673,8 +3766,18 @@ async function togglePreview(postId, btn, article) {
   syncPreviewButtons();
 }
 
-/* コメント欄（全テーマ共通）。テーブル未作成の間は「準備中」表示で画面を壊さない */
-function commentsHtml(p, comments) {
+/* コメント（全テーマ共通）。普段はボタンだけ、押したら一覧＋入力欄が開く。
+   テーブル未作成の間は「準備中」表示で画面を壊さない */
+function commentsOpenFor(p) {
+  return !!(openComments[p.id] || commentDrafts[p.id]);
+}
+function commentsToggleHtml(p, comments) {
+  comments = comments || [];
+  return '<button class="comments-toggle" type="button" data-comments-toggle="' + esc(p.id) +
+    '" aria-expanded="' + (commentsOpenFor(p) ? "true" : "false") + '">💬 コメント' +
+    (comments.length ? '<span class="n">' + comments.length + "</span>" : "") + "</button>";
+}
+function commentsPanelHtml(p, comments) {
   comments = comments || [];
   var list = comments.map(function (c) {
     return '<div class="comment"><div class="comment-main">' +
@@ -3692,9 +3795,7 @@ function commentsHtml(p, comments) {
         ? "コメント機能は準備中です。少し待ってから開き直してください。"
         : "まだコメントはありません。最初の一言をどうぞ。") + "</div>";
   }
-  return '<div class="comments">' +
-    '<div class="comments-head">💬 コメント<span class="n">' +
-      (comments.length ? comments.length : "") + "</span></div>" +
+  return '<div class="comments"' + (commentsOpenFor(p) ? "" : " hidden") + ">" +
     '<div class="comments-list">' + list + "</div>" +
     '<div class="comment-form">' +
       '<input class="input comment-input" type="text" maxlength="300" ' +
@@ -3736,71 +3837,78 @@ function postHtml(p, marks, reacts, comments, opts) {
     ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>"
     : esc(p.title);
 
+  /* 補助ボタン横1列: 試聴・元のリンク・聞いた/見た・プレイリスト追加 */
   var markType = p.kind === "music" ? "listened" : (p.kind === "video" || p.kind === "web" || p.kind === "photo") ? "watched" : null;
-  var actions = "";
+  var subActions = "";
   var whoLines = [];
+  if (p.kind === "music") {
+    var pvPlaying = !!(previewAudio && previewAudio.postId === p.id &&
+      !previewAudio.audio.paused && !previewAudio.audio.ended);
+    subActions += '<button class="preview-btn' + (pvPlaying ? " playing" : "") + '" type="button" data-preview="' +
+      esc(p.id) + '">' + (pvPlaying ? "⏸ 止める" : "🎧 試聴") + "</button>";
+  }
+  /* 元のリンク: サブスク変換時と、X / Instagram（埋め込みが表示できない場合の逃げ道） */
+  if (p.url && (convertTo || isXUrl(p.url) || isInstagramUrl(p.url))) {
+    subActions += '<a class="orig-link" href="' + esc(p.url) + '" target="_blank" rel="noopener"' +
+      (p.service ? ' title="元のリンク（' + esc(p.service) + '）"' : "") + ">元のリンク</a>";
+  }
   if (markType) {
     var mine = marks.filter(function (m) { return m.mark_type === markType; });
     var names = mine.map(function (m) { return m.member_name; });
     var on = names.indexOf(myName) >= 0;
     var label = markType === "listened" ? "聞いた" : "見た";
-    actions += '<button class="mark-btn' + (on ? " on" : "") + '" data-mark="' + esc(p.id) + '" data-type="' + markType + '">' +
+    subActions += '<button class="mark-btn' + (on ? " on" : "") + '" type="button" data-mark="' + esc(p.id) + '" data-type="' + markType + '">' +
       (on ? "✓ " : "") + label + (names.length ? " " + names.length : "") + "</button>";
     if (names.length) whoLines.push(label + "：" + names.join("、"));
   }
-  var emojiHtml = "";
+  /* 共有プレイリスト：音楽カードから追加できる（丸で囲んだ＋の小さいボタン） */
+  if (p.kind === "music") {
+    var plCount = roomPlaylistItems.filter(function (it) { return it.post_id === p.id && isPlaylistVisibleById(it.playlist_id); }).length;
+    subActions += '<button class="folder-btn playlist-add-btn' + (plCount ? " in" : "") +
+      '" type="button" data-playlist-pick="' + esc(p.id) + '" title="' +
+      (plCount ? "プレイリストに入ってる" + (plCount > 1 ? "（" + plCount + "）" : "") : "プレイリストに追加") +
+      '"><span class="pl-plus">' + (plCount ? "✓" : "＋") + "</span>プレイリスト" +
+      (plCount > 1 ? " " + plCount : "") + "</button>";
+  }
+
+  /* リアクション: 付けられた絵文字は常に見せ、選択肢は＋ボタンで開く */
+  var attachedHtml = "", pickerHtml = "";
   EMOJIS.forEach(function (em) {
     var names = reacts[em] || [];
     var on = names.indexOf(myName) >= 0;
-    emojiHtml += '<button class="emoji-btn' + (on ? " on" : "") + '" data-emoji="' + esc(em) + '" data-post="' + esc(p.id) + '">' +
-      em + (names.length ? '<span class="n">' + names.length + "</span>" : "") + "</button>";
-    if (names.length) whoLines.push(em + " " + names.join("、"));
+    if (names.length) {
+      attachedHtml += '<button class="emoji-btn' + (on ? " on" : "") + '" type="button" data-emoji="' + esc(em) + '" data-post="' + esc(p.id) + '">' +
+        em + '<span class="n">' + names.length + "</span></button>";
+      whoLines.push(em + " " + names.join("、"));
+    }
+    pickerHtml += '<button class="emoji-btn emoji-pick-btn' + (on ? " on" : "") + '" type="button" data-emoji="' + esc(em) + '" data-post="' + esc(p.id) + '" aria-label="' + esc(em) + 'で反応">' + em + "</button>";
   });
-  /* 共有プレイリスト：音楽カードから追加できる */
-  if (p.kind === "music") {
-    var plCount = roomPlaylistItems.filter(function (it) { return it.post_id === p.id && isPlaylistVisibleById(it.playlist_id); }).length;
-    actions += '<button class="folder-btn' + (plCount ? " in" : "") + '" type="button" data-playlist-pick="' + esc(p.id) + '">' +
-      (plCount ? "✓ プレイリストに入ってる" + (plCount > 1 ? "（" + plCount + "）" : "") : "🎵 プレイリストに追加") + "</button>";
-  }
-  if (emojiHtml) actions += '<span class="emoji-group">' + emojiHtml + "</span>";
+  var pickerOpen = !!openEmojiPicker[p.id];
+  var reactRow = '<div class="post-react-row">' +
+    (attachedHtml ? '<span class="emoji-attached">' + attachedHtml + "</span>" : "") +
+    '<button class="emoji-add-btn" type="button" data-emoji-picker-toggle="' + esc(p.id) +
+      '" aria-expanded="' + (pickerOpen ? "true" : "false") + '" aria-label="リアクションを追加">' +
+      (attachedHtml ? "＋" : "＋ 反応") + "</button>" +
+    commentsToggleHtml(p, comments) +
+    "</div>" +
+    '<div class="emoji-picker"' + (pickerOpen ? "" : " hidden") + ">" + pickerHtml + "</div>";
 
-  /* 音楽カードの補助行：30秒試聴＋（変換時は）元のリンク */
-  var musicSub = "";
-  if (p.kind === "music") {
-    var pvPlaying = !!(previewAudio && previewAudio.postId === p.id &&
-      !previewAudio.audio.paused && !previewAudio.audio.ended);
-    musicSub = '<div class="music-sub-actions">' +
-      '<button class="preview-btn' + (pvPlaying ? " playing" : "") + '" type="button" data-preview="' +
-        esc(p.id) + '">' + (pvPlaying ? "⏸ 試聴を止める" : "🎧 試聴") + "</button>" +
-      (convertTo && p.url
-        ? '<a class="orig-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">元のリンク' +
-          (p.service ? "（" + esc(p.service) + "）" : "") + "</a>"
-        : "") +
-      '</div><div class="preview-note"></div>';
-  }
-
-  /* X / Instagram は埋め込みが表示できない場合に備え、元投稿へのリンクを残す */
-  var socialSub = "";
-  if (p.url && (isXUrl(p.url) || isInstagramUrl(p.url))) {
-    socialSub = '<div class="social-sub-actions"><a class="orig-link" href="' + esc(p.url) +
-      '" target="_blank" rel="noopener">元の投稿を開く' +
-      (p.service ? "（" + esc(p.service) + "）" : "") + "</a></div>";
-  }
-
-  /* 並び: 画像 → タイトル → サブタイトル/サービス → 主ボタン → 反応 →
-     最後に小さく控えめなフッター（投稿者名 ・ 時刻） */
+  /* 並び: 画像 → タイトル → サブタイトル/サービス → 主ボタン →
+     補助ボタン1列 → リアクション/コメント → フッター（投稿者名 ・ 時刻） */
   return '<article class="post" data-post-id="' + esc(p.id) + '" data-kind="' + esc(p.kind) + '">' + frame +
     '<div class="post-info">' +
     '<div class="post-title">' + titleHtml + "</div>" +
     (p.subtitle ? '<div class="post-sub">' + esc(p.subtitle) + "</div>" : "") +
     '<div class="post-kind">' + esc(kindLabel) + service + "</div>" +
     (hasMain ? '<button class="play-btn" type="button"' + mainAttrs + ">" + playLabel + "</button>" : "") +
-    musicSub + socialSub +
-    '<div class="post-actions">' + actions + "</div>" +
+    '<div class="post-below">' +
+    (subActions ? '<div class="post-sub-actions">' + subActions + "</div>" : "") +
+    (p.kind === "music" ? '<div class="preview-note"></div>' : "") +
+    reactRow +
+    commentsPanelHtml(p, comments) +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
-    commentsHtml(p, comments) +
     '<div class="post-foot"><span class="poster">' + esc(p.member_name) + "</span> ・ " + fmtTime(p.created_at) + "</div>" +
-    "</div></article>";
+    "</div></div></article>";
 }
 
 /* コメント送信（テーブル未作成ならトーストで「準備中」と伝えて入力は残す） */
@@ -3876,6 +3984,28 @@ async function onPostAreaClick(e) {
     }
     return;
   }
+  var commentsToggleBtn = e.target.closest("[data-comments-toggle]");
+  if (commentsToggleBtn) {
+    var cPid = commentsToggleBtn.getAttribute("data-comments-toggle");
+    var cCard = commentsToggleBtn.closest(".post");
+    var cPanel = cCard ? cCard.querySelector(".comments") : null;
+    var cOpen = !(cPanel && !cPanel.hidden);
+    openComments[cPid] = cOpen;
+    if (cPanel) cPanel.hidden = !cOpen;
+    commentsToggleBtn.setAttribute("aria-expanded", cOpen ? "true" : "false");
+    return;
+  }
+  var emojiToggleBtn = e.target.closest("[data-emoji-picker-toggle]");
+  if (emojiToggleBtn) {
+    var ePid = emojiToggleBtn.getAttribute("data-emoji-picker-toggle");
+    var eCard = emojiToggleBtn.closest(".post");
+    var ePanel = eCard ? eCard.querySelector(".emoji-picker") : null;
+    var eOpen = !(ePanel && !ePanel.hidden);
+    openEmojiPicker[ePid] = eOpen;
+    if (ePanel) ePanel.hidden = !eOpen;
+    emojiToggleBtn.setAttribute("aria-expanded", eOpen ? "true" : "false");
+    return;
+  }
   var commentSendBtn = e.target.closest("[data-comment-send]");
   if (commentSendBtn) { sendComment(commentSendBtn.getAttribute("data-comment-send"), commentSendBtn); return; }
   var commentDelBtn = e.target.closest("[data-comment-delete]");
@@ -3899,6 +4029,7 @@ async function onPostAreaClick(e) {
       loadRoom(true);
     } else if (emojiBtn) {
       var pid = emojiBtn.getAttribute("data-post"), em = emojiBtn.getAttribute("data-emoji");
+      if (emojiBtn.classList.contains("emoji-pick-btn")) delete openEmojiPicker[pid];
       var ex2 = await sb.from("reactions").select("id").eq("post_id", pid).eq("member_name", myName).eq("emoji", em).limit(1);
       if (ex2.error) throw ex2.error;
       var r2 = ex2.data.length
@@ -4622,7 +4753,7 @@ function playlistTrackHtml(item) {
   }
   actions += '<button class="preview-btn' + (pvPlaying ? " playing" : "") +
     '" type="button" data-preview="' + esc(p.id) + '">' +
-    (pvPlaying ? "⏸ 試聴を止める" : "🎧 試聴") + "</button>";
+    (pvPlaying ? "⏸ 止める" : "🎧 試聴") + "</button>";
   if (convertTo && p.url) {
     actions += '<a class="orig-link" href="' + esc(p.url) +
       '" target="_blank" rel="noopener">元のリンク' +
