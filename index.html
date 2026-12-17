@@ -2146,7 +2146,7 @@
   body[data-theme="cute-blue"] .comment-send{background:var(--c-accent);border-color:var(--c-accent)}
   body[data-theme="arknights"] .comment-form .comment-input,
   body[data-theme="arknights"] .comment-send{border-radius:2px}
-  /* ===== まとめ（コルクボード、全テーマ共通の見た目） ===== */
+  /* ===== ボード（コルクボード、全テーマ共通の見た目） ===== */
   .summary-chip{margin-left:auto}
   .summary-toggle{display:flex;gap:8px;margin:10px 0 4px}
   .summary-range{font-size:12.5px;color:var(--faint);margin-top:6px}
@@ -2195,30 +2195,43 @@
   .cork-viewport:active{cursor:grabbing}
   .cork-board{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;
     box-sizing:border-box;
-    background-color:#c0945f;
+    background-color:#bd8f58;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.10 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.06' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.13 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(rgba(96,60,28,.5) 2px,transparent 3.5px),
-      radial-gradient(rgba(255,230,190,.45) 2px,transparent 3.5px),
-      radial-gradient(rgba(70,42,18,.4) 4px,transparent 6px),
-      radial-gradient(rgba(232,196,148,.5) 5px,transparent 8px),
-      radial-gradient(ellipse 60% 45% at 30% 22%,rgba(255,238,205,.28),transparent 70%),
-      radial-gradient(ellipse 55% 50% at 78% 82%,rgba(90,54,24,.30),transparent 70%),
-      linear-gradient(160deg,#cfa26e,#b88955 55%,#a87a48);
-    background-size:240px 240px,300px 300px,26px 26px,38px 38px,64px 64px,92px 92px,100% 100%,100% 100%,100% 100%;
-    background-position:0 0,70px 40px,0 0,13px 19px,24px 8px,40px 55px,0 0,0 0,0 0;
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.30 0 0 0 0 0.18 0 0 0 0 0.07 0 0 0 0.85 -0.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 0.88 0 0 0 0 0.66 0 0 0 0.8 -0.32'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.055 0.075' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.38 0 0 0 0 0.24 0 0 0 0 0.11 0 0 0 2.6 -1.15'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.06' numOctaves='4' seed='31' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.93 0 0 0 0 0.74 0 0 0 0 0.48 0 0 0 2.4 -1.25'/%3E%3C/filter%3E%3Crect width='380' height='380' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.016' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.29 0 0 0 0 0.14 0 0 0 0.55 -0.08'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(rgba(80,48,20,.55) 1.6px,transparent 3px),
+      radial-gradient(rgba(255,236,200,.5) 1.6px,transparent 3px),
+      radial-gradient(rgba(96,58,26,.45) 3px,transparent 5px),
+      radial-gradient(rgba(240,205,155,.5) 3.5px,transparent 6px),
+      radial-gradient(rgba(66,38,15,.38) 5px,transparent 8px),
+      radial-gradient(rgba(226,186,132,.45) 6px,transparent 10px),
+      radial-gradient(ellipse 62% 46% at 28% 18%,rgba(255,240,210,.30),transparent 70%),
+      radial-gradient(ellipse 58% 52% at 80% 84%,rgba(82,48,20,.34),transparent 72%),
+      linear-gradient(158deg,#d3a671,#ba8a54 52%,#a1763f);
+    background-size:220px 220px,200px 200px,340px 340px,380px 380px,520px 520px,
+      22px 22px,31px 31px,47px 47px,59px 59px,83px 83px,113px 113px,
+      100% 100%,100% 100%,100% 100%;
+    background-position:0 0,60px 90px,0 0,120px 60px,40px 130px,
+      0 0,11px 17px,19px 6px,33px 41px,52px 23px,71px 88px,0 0,0 0,0 0;
     border:44px solid #7d4f2a;border-radius:36px;
-    border-image:repeating-linear-gradient(93deg,#8a5a33 0 14px,#7a4c28 14px 22px,#96683c 22px 38px,#835430 38px 52px,#754824 52px 60px) 1;
-    box-shadow:inset 0 0 0 5px rgba(70,42,18,.5),
-      inset 0 22px 55px rgba(70,42,18,.45),
-      inset 0 -14px 36px rgba(70,42,18,.35),
-      inset 18px 0 40px rgba(70,42,18,.28),
-      inset -18px 0 40px rgba(70,42,18,.28)}
+    border-image:repeating-linear-gradient(93deg,#8f5f36 0 9px,#7c4f2a 9px 15px,#9a6c3e 15px 26px,#845631 26px 33px,#a47444 33px 44px,#755026 44px 52px,#8a5a33 52px 66px) 1;
+    box-shadow:inset 0 0 0 5px rgba(62,36,14,.55),
+      inset 0 3px 0 rgba(255,226,180,.28),
+      inset 0 26px 60px rgba(62,36,14,.5),
+      inset 0 -18px 42px rgba(62,36,14,.42),
+      inset 22px 0 46px rgba(62,36,14,.34),
+      inset -22px 0 46px rgba(62,36,14,.34)}
+  /* 光の当たり方：中央が明るく周辺が少し暗い（カードの上にも薄くかかる） */
+  .cork-board::after{content:"";position:absolute;inset:0;z-index:900;pointer-events:none;
+    background:radial-gradient(ellipse 72% 66% at 42% 36%,transparent 55%,rgba(58,34,12,.20) 100%),
+      linear-gradient(165deg,rgba(255,244,218,.10),transparent 42%,rgba(58,34,12,.12))}
   .cork-card{position:absolute;width:200px;height:280px;display:flex;flex-direction:column;
     background:#fffdf7;color:#3d3226;padding:12px 12px 14px;text-decoration:none;
-    box-shadow:0 2px 4px rgba(50,30,12,.35),6px 14px 24px rgba(50,30,12,.38),
-      14px 34px 54px rgba(50,30,12,.28);
+    box-shadow:1px 2px 3px rgba(46,27,10,.45),5px 10px 18px rgba(46,27,10,.40),
+      16px 36px 56px rgba(46,27,10,.30);
     transform:rotate(var(--tilt,0deg))}
   a.cork-card:active{opacity:.92}
   .cork-card{-webkit-user-drag:none}
@@ -2226,8 +2239,8 @@
   .cork-pin{position:absolute;top:-16px;left:50%;z-index:2;width:36px;height:36px;
     border-radius:50%;transform:translateX(-50%);
     background:radial-gradient(circle at 35% 30%,#ffb3b3,#d92b2b 58%,#9c1212);
-    box-shadow:3px 8px 12px rgba(50,25,8,.5),inset 0 -5px 7px rgba(0,0,0,.3),
-      inset 3px 4px 6px rgba(255,255,255,.35)}
+    box-shadow:4px 9px 13px rgba(46,25,8,.55),1px 2px 3px rgba(46,25,8,.45),
+      inset 0 -6px 8px rgba(0,0,0,.32),inset 3px 4px 6px rgba(255,255,255,.4)}
   .cork-board>.cork-card:nth-child(4n+2) .cork-pin{
     background:radial-gradient(circle at 35% 30%,#b3d9ff,#1f6fd6 58%,#124a94)}
   .cork-board>.cork-card:nth-child(4n+3) .cork-pin{
@@ -2261,6 +2274,18 @@
     cursor:pointer;touch-action:manipulation}
   .cork-controls button:active{transform:scale(.96)}
   .summary-pin-note{font-size:12px;color:var(--muted);margin-top:8px}
+  /* ボードの全体表示（全画面）：暗い背景にボードだけ */
+  .cork-viewport.cork-full{position:fixed;inset:0;width:100dvw;height:100dvh;
+    margin:0;border-radius:0;z-index:300;background:#0d0b09;cursor:grab;
+    box-shadow:none}
+  .cork-viewport.cork-full .cork-controls{top:calc(env(safe-area-inset-top,0px) + 10px);
+    right:calc(env(safe-area-inset-right,0px) + 10px)}
+  .cork-viewport.cork-full .cork-hint{left:calc(env(safe-area-inset-left,0px) + 10px);
+    bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+  .cork-controls .cork-close-btn{display:none}
+  .cork-viewport.cork-full .cork-close-btn{display:block}
+  .cork-viewport.cork-full .cork-full-btn{display:none}
+  body.cork-full-open{overflow:hidden}
   .cork-hint{position:absolute;left:8px;bottom:8px;z-index:5;pointer-events:none;
     background:rgba(60,38,18,.55);color:#fff8ec;border-radius:999px;
     padding:4px 10px;font-size:11px;font-weight:700}
@@ -2482,7 +2507,7 @@ try {
         <div class="filter-bar" id="filterBar">
           <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
           <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
-          <button class="chip summary-chip" id="summaryBtn" type="button">📌 まとめ</button>
+          <button class="chip summary-chip" id="summaryBtn" type="button">📌 ボード</button>
         </div>
       </div>
 
@@ -2527,12 +2552,12 @@ try {
       <div id="playlistItemsArea"></div>
     </div>
 
-    <!-- ===== まとめ（コルクボード） ===== -->
+    <!-- ===== ボード（コルクボード） ===== -->
     <div id="view-summary" class="hidden">
       <div class="room-sticky">
         <div class="room-bar">
           <button class="back" id="summaryBackBtn" type="button">← ルーム</button>
-          <h3>📌 まとめ</h3>
+          <h3>📌 ボード</h3>
         </div>
         <div class="members-row">
           <div class="members-small" id="summaryRoomName"></div>
@@ -2837,7 +2862,7 @@ try {
         <li><b>招待コード</b>を教えれば友達が参加できます</li>
         <li>投稿する時に<b>複数のルームへ同時投稿</b>できます</li>
         <li>投稿は24時間で消えずに貯まります。<b>1日の区切りは朝5時</b>で、過去分はカレンダーから日付を選んで見返せます</li>
-        <li><b>「📌 まとめ」</b>を押すと、今週（月〜日）／直近30日間の投稿が、大きなコルクボードに1枚ずつ貼られていきます。ピンチや＋ボタンで拡大して読めます。週の目標は1人10投稿で、進み具合も見られます。ボードに貼られるのは1人あたり週10枚・月44枚までです</li>
+        <li><b>「📌 ボード」</b>を押すと、今週（月〜日）／直近30日間の投稿が、大きなコルクボードに1枚ずつ貼られていきます。ピンチや＋ボタンで拡大して読めます。ボードの空いている所をタップすると画面全体に表示されます。週の目標は1人10投稿で、進み具合も見られます。ボードに貼られるのは1人あたり週10枚・月44枚までです</li>
       </ul>
     </div>
 
@@ -2888,7 +2913,7 @@ var commentsReady = null; // null=未確認 true=使える false=テーブル未
 var commentDrafts = {}; // post_id -> 入力途中のコメント（再描画で消えないように）
 var openComments = {}; // post_id -> コメント欄を開いているか（自動更新でも保持）
 var openEmojiPicker = {}; // post_id -> 絵文字ピッカーを開いているか
-var summaryOpen = false; // まとめ（コルクボード）を開いているか
+var summaryOpen = false; // ボード（コルクボード）を開いているか
 var summaryRange = "week"; // "week"=今週（月曜朝5時〜翌月曜朝5時） / "month"=直近30日間
 var roomMemberNames = []; // 表示中ルームのメンバー名（週の目標の分母・メンバー別集計用）
 var calYear = null, calMonth = null; // カレンダー表示中の年月（アプリ日付基準）
@@ -4077,7 +4102,7 @@ $("postsArea").addEventListener("keydown", onCommentKeydown);
 $("dayArea").addEventListener("keydown", onCommentKeydown);
 
 
-/* ===== まとめ（コルクボード） =====
+/* ===== ボード（コルクボード） =====
    今週（月曜朝5:00〜翌月曜朝5:00）／直近30日間の投稿を、
    コルクボードにピン留めしたみたいに並べる。全テーマ共通の見た目。
    週の目標は1人10投稿（ルーム全体＝メンバー数×10） */
@@ -4170,22 +4195,41 @@ function weeklyGoalHtml(weekPosts) {
 }
 
 /* コルクボードのズーム/パン。view={z:倍率,x,y:移動量px}。
-   全体表示(z=1)では原点固定、拡大時はボード端より外へ行かないよう制限する */
+   画面上の位置 = view.x + (fit.ox + px) * z（px は全体表示時の座標）。
+   通常表示ではボードがビューポートいっぱい（fit=画面そのもの、ox=oy=0）、
+   全画面ではボード全体が画面に収まるよう中央に寄る（ox,oy が余白）。
+   拡大時はボード端より外へ行かないよう制限し、収まる軸は中央に固定する */
 var CORK_ZOOM_MIN = 1, CORK_ZOOM_MAX = 6;
 var corkView = { z: 1, x: 0, y: 0 };
-function corkClampView(view, vw, vh) {
+var corkFullscreen = false; /* ボードの全体表示（全画面）中か */
+function corkClampAxis(v, viewSize, fitSize, offset, z) {
+  var content = fitSize * z;
+  if (content <= viewSize) return (viewSize - content) / 2 - offset * z;
+  return Math.min(-offset * z, Math.max(viewSize - (offset + fitSize) * z, v));
+}
+function corkClampView(view, vw, vh, fit) {
   var z = Math.min(CORK_ZOOM_MAX, Math.max(CORK_ZOOM_MIN, view.z));
+  fit = fit || { w: vw, h: vh, ox: 0, oy: 0 };
   return {
     z: z,
-    x: Math.min(0, Math.max(vw - vw * z, view.x)),
-    y: Math.min(0, Math.max(vh - vh * z, view.y))
+    x: corkClampAxis(view.x, vw, fit.w, fit.ox, z),
+    y: corkClampAxis(view.y, vh, fit.h, fit.oy, z)
   };
 }
 /* 点(cx,cy)の下にあるボード上の位置を固定したまま倍率を変える */
-function corkZoomAt(view, cx, cy, newZ, vw, vh) {
+function corkZoomAt(view, cx, cy, newZ, vw, vh, fit) {
   var z = Math.min(CORK_ZOOM_MAX, Math.max(CORK_ZOOM_MIN, newZ));
   var px = (cx - view.x) / view.z, py = (cy - view.y) / view.z;
-  return corkClampView({ z: z, x: cx - px * z, y: cy - py * z }, vw, vh);
+  return corkClampView({ z: z, x: cx - px * z, y: cy - py * z }, vw, vh, fit);
+}
+/* ビューポートにボード全体を収めたときの寸法と余白 */
+function corkFit(vp, stage) {
+  var bw = parseFloat(stage.getAttribute("data-board-w")) || vp.clientWidth;
+  var bh = parseFloat(stage.getAttribute("data-board-h")) || vp.clientHeight;
+  var base = Math.min(vp.clientWidth / bw, vp.clientHeight / bh);
+  var w = bw * base, h = bh * base;
+  return { base: base, w: w, h: h,
+    ox: (vp.clientWidth - w) / 2, oy: (vp.clientHeight - h) / 2 };
 }
 /* コルクボードの配置。ボードは目標枚数ぶんの大きな固定キャンバスで、
    カードは実寸固定。スロットを決定的にシャッフルして、n枚目をn番目の
@@ -4252,11 +4296,23 @@ function corkSlotPos(layout, i, postId) {
 function applyCorkView() {
   var vp = $("corkViewport"), stage = $("corkStage");
   if (!vp || !stage) return;
-  corkView = corkClampView(corkView, vp.clientWidth, vp.clientHeight);
-  var base = vp.clientWidth / (parseFloat(stage.getAttribute("data-board-w")) || vp.clientWidth);
-  stage.style.transform = "translate(" + corkView.x + "px," + corkView.y + "px) scale(" + (base * corkView.z) + ")";
+  var fit = corkFit(vp, stage);
+  corkView = corkClampView(corkView, vp.clientWidth, vp.clientHeight, fit);
+  var tx = corkView.x + fit.ox * corkView.z;
+  var ty = corkView.y + fit.oy * corkView.z;
+  stage.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + (fit.base * corkView.z) + ")";
 }
 function resetCorkView() { corkView = { z: 1, x: 0, y: 0 }; applyCorkView(); }
+/* ボードの全体表示（全画面）の切り替え。再描画されても状態が保たれるよう
+   corkFullscreen に持ち、renderSummary がクラスを付け直す */
+function setCorkFullscreen(on) {
+  corkFullscreen = !!on;
+  document.body.classList.toggle("cork-full-open", corkFullscreen);
+  var vp = $("corkViewport");
+  if (vp) vp.classList.toggle("cork-full", corkFullscreen);
+  corkView = { z: 1, x: 0, y: 0 }; /* 入るときも戻るときも全体が見える状態から */
+  requestAnimationFrame(applyCorkView);
+}
 function openSummary() {
   if (!currentRoom) return;
   summaryOpen = true;
@@ -4269,6 +4325,7 @@ function openSummary() {
   renderSummary();
 }
 function closeSummary() {
+  if (corkFullscreen) setCorkFullscreen(false);
   summaryOpen = false;
   $("view-summary").classList.add("hidden");
   if (currentRoom) $("view-room").classList.remove("hidden");
@@ -4364,17 +4421,23 @@ function renderSummary() {
     }).join("") +
     (selection.pinned.length ? "" :
       '<div class="cork-empty">まだ何も貼られていません<br>最初の1枚を貼ってください 📌</div>');
-  var board = '<div class="cork-viewport" id="corkViewport" style="aspect-ratio:' +
+  var board = '<div class="cork-viewport' + (corkFullscreen ? " cork-full" : "") +
+      '" id="corkViewport" style="aspect-ratio:' +
       layout.boardW + "/" + layout.boardH + '">' +
     '<div class="cork-board" id="corkStage" data-board-w="' + layout.boardW +
+      '" data-board-h="' + layout.boardH +
       '" style="width:' + layout.boardW + "px;height:" + layout.boardH + 'px">' +
     boardInner + "</div>" +
     '<div class="cork-controls">' +
       '<button type="button" data-cork-act="out" aria-label="縮小">−</button>' +
       '<button type="button" data-cork-act="reset">全体表示</button>' +
       '<button type="button" data-cork-act="in" aria-label="拡大">＋</button>' +
+      '<button type="button" class="cork-full-btn" data-cork-act="full" aria-label="画面全体に表示">⛶ 全画面</button>' +
+      '<button type="button" class="cork-close-btn" data-cork-act="close" aria-label="全画面を閉じる">✕ 閉じる</button>' +
     "</div>" +
-    '<div class="cork-hint">ピンチで拡大・ドラッグで移動</div>' +
+    '<div class="cork-hint">' + (corkFullscreen
+      ? "ピンチで拡大・ドラッグで移動・空いている所をタップで戻る"
+      : "ピンチで拡大・ドラッグで移動・空いている所をタップで全画面") + "</div>" +
     "</div>";
   var goalHtml = summaryRange === "month" ? "" : weeklyGoalHtml(posts);
   var pinNote = selection.hidden
@@ -4433,8 +4496,10 @@ $("summaryArea").addEventListener("pointermove", function (e) {
     var dx = pt.x - corkGesture.startX, dy = pt.y - corkGesture.startY;
     corkGesture.moved = Math.max(corkGesture.moved, Math.hypot(dx, dy));
     if (corkView.z > 1) {
+      var stage = $("corkStage");
       corkView = corkClampView({ z: corkGesture.view.z,
-        x: corkGesture.view.x + dx, y: corkGesture.view.y + dy }, vw, vh);
+        x: corkGesture.view.x + dx, y: corkGesture.view.y + dy }, vw, vh,
+        stage ? corkFit(vp, stage) : null);
       applyCorkView();
     }
   } else if (corkGesture.type === "pinch") {
@@ -4449,7 +4514,9 @@ $("summaryArea").addEventListener("pointermove", function (e) {
     /* 開始時に指の中心の下にあったボード上の点を、今の中心の下に保つ */
     var px = (g.startCx - g.view.x) / g.view.z;
     var py = (g.startCy - g.view.y) / g.view.z;
-    corkView = corkClampView({ z: newZ, x: cx - px * newZ, y: cy - py * newZ }, vw, vh);
+    var stage2 = $("corkStage");
+    corkView = corkClampView({ z: newZ, x: cx - px * newZ, y: cy - py * newZ }, vw, vh,
+      stage2 ? corkFit(vp, stage2) : null);
     applyCorkView();
   }
 });
@@ -4476,9 +4543,13 @@ $("summaryArea").addEventListener("click", function (e) {
     if (!vp) return;
     var act = btn.getAttribute("data-cork-act");
     if (act === "reset") { resetCorkView(); return; }
+    if (act === "full") { setCorkFullscreen(true); return; }
+    if (act === "close") { setCorkFullscreen(false); return; }
     var factor = act === "in" ? 1.45 : 1 / 1.45;
+    var stage = $("corkStage");
     corkView = corkZoomAt(corkView, vp.clientWidth / 2, vp.clientHeight / 2,
-      corkView.z * factor, vp.clientWidth, vp.clientHeight);
+      corkView.z * factor, vp.clientWidth, vp.clientHeight,
+      stage ? corkFit(vp, stage) : null);
     applyCorkView();
     return;
   }
@@ -4486,6 +4557,13 @@ $("summaryArea").addEventListener("click", function (e) {
       e.target.closest && e.target.closest("#corkViewport")) {
     e.preventDefault();
     e.stopPropagation();
+    return;
+  }
+  /* ボードの空いている所（カード以外）のタップで全画面の入り／戻り。
+     全画面では暗い背景部分のタップでも戻れる */
+  if (e.target.closest && e.target.closest("#corkViewport") &&
+      !e.target.closest(".cork-card") && !e.target.closest(".cork-controls")) {
+    setCorkFullscreen(!corkFullscreen);
   }
 }, true);
 $("summaryArea").addEventListener("wheel", function (e) {
@@ -4494,8 +4572,9 @@ $("summaryArea").addEventListener("wheel", function (e) {
   e.preventDefault();
   var pt = corkLocalPoint(e, vp);
   var factor = Math.exp(-e.deltaY * 0.0016);
+  var stage = $("corkStage");
   corkView = corkZoomAt(corkView, pt.x, pt.y, corkView.z * factor,
-    vp.clientWidth, vp.clientHeight);
+    vp.clientWidth, vp.clientHeight, stage ? corkFit(vp, stage) : null);
   applyCorkView();
 }, { passive: false });
 $("summaryArea").addEventListener("dblclick", function (e) {
@@ -4504,10 +4583,18 @@ $("summaryArea").addEventListener("dblclick", function (e) {
   e.preventDefault();
   var pt = corkLocalPoint(e, vp);
   var target = corkView.z > 1.05 ? 1 : 2.2;
-  corkView = corkZoomAt(corkView, pt.x, pt.y, target, vp.clientWidth, vp.clientHeight);
+  var stage = $("corkStage");
+  corkView = corkZoomAt(corkView, pt.x, pt.y, target, vp.clientWidth, vp.clientHeight,
+    stage ? corkFit(vp, stage) : null);
   applyCorkView();
 });
 window.addEventListener("resize", function () { if (summaryOpen) applyCorkView(); });
+window.addEventListener("orientationchange", function () {
+  if (summaryOpen) setTimeout(applyCorkView, 60); /* 横向きでもボードが画面に収まる */
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && corkFullscreen) setCorkFullscreen(false);
+});
 
 /* ===== 共有プレイリスト＋YouTube一括再生 =====
    テーブル（playlists / playlist_items）と Edge Function（yt-search）が
