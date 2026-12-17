@@ -1673,7 +1673,7 @@
     --c-date:#5b93bd;--c-poster:#2c6ea8;
     --c-rgb:31,134,214;--c-light-rgb:93,185,242;--c-pale-rgb:124,196,245;
     --c-spark-rgb:244,160,200;--c-deep-rgb:23,58,94;--c-bg-rgb:234,244,255;
-    --c-tape:#a3c6da;
+    --c-tape:#2fa8e8;
   }
   body[data-cute-color="pink"]{
     --c-accent:#d6417c;--c-light:#f78fb8;--c-accent3:#ef6ea3;--c-pale:#f9a8c9;
@@ -1684,7 +1684,7 @@
     --c-date:#a85f84;--c-poster:#a83a68;
     --c-rgb:214,65,124;--c-light-rgb:247,143,184;--c-pale-rgb:249,168,201;
     --c-spark-rgb:183,156,237;--c-deep-rgb:87,28,56;--c-bg-rgb:255,240,246;
-    --c-tape:#dfb4c3;
+    --c-tape:#f0609c;
   }
   body[data-cute-color="purple"]{
     --c-accent:#7c5cd6;--c-light:#a78bfa;--c-accent3:#8f6fe8;--c-pale:#c4b0f5;
@@ -1695,7 +1695,7 @@
     --c-date:#8570b5;--c-poster:#5d439e;
     --c-rgb:124,92,214;--c-light-rgb:167,139,250;--c-pale-rgb:196,176,245;
     --c-spark-rgb:244,160,200;--c-deep-rgb:53,32,94;--c-bg-rgb:243,239,255;
-    --c-tape:#c0b5da;
+    --c-tape:#9478e8;
   }
   body[data-cute-color="mint"]{
     --c-accent:#0b8a6c;--c-light:#3fd0ae;--c-accent3:#1cb894;--c-pale:#7fe3c8;
@@ -1706,7 +1706,7 @@
     --c-date:#5d9484;--c-poster:#146b54;
     --c-rgb:11,138,108;--c-light-rgb:63,208,174;--c-pale-rgb:127,227,200;
     --c-spark-rgb:244,160,200;--c-deep-rgb:15,64,52;--c-bg-rgb:234,255,247;
-    --c-tape:#a9d2c2;
+    --c-tape:#1fbf96;
   }
   body[data-cute-color="yellow"]{
     --c-accent:#c96a04;--c-light:#f5b942;--c-accent3:#e08a1e;--c-pale:#fbd38d;
@@ -1717,7 +1717,7 @@
     --c-date:#b08a4f;--c-poster:#9c5c0a;
     --c-rgb:201,106,4;--c-light-rgb:245,185,66;--c-pale-rgb:251,211,141;
     --c-spark-rgb:242,155,180;--c-deep-rgb:92,58,16;--c-bg-rgb:255,248,230;
-    --c-tape:#e2cc9e;
+    --c-tape:#f7b81e;
   }
   html:has(body[data-theme="cute-blue"][data-cute-color="blue"]){background:#eaf4ff}
   html:has(body[data-theme="cute-blue"][data-cute-color="pink"]){background:#fff0f6}
@@ -2106,28 +2106,104 @@
       padding-right:max(8px,env(safe-area-inset-right));
     }
   }
-  /* マステ：彩度を落とした紙色の単色ベタ＋紙目・ムラ＋破れ縁＋貼った影（かわいいのみ）
-     影は clip-path で切れないよう drop-shadow で縁の形に沿わせる */
+  /* マステ最終形：単色ベタ・模様なし・透過なし・彩度高め（かわいいのみ、色選択に追従）
+     破れ縁と影（clip-path で切れない drop-shadow）だけ残す */
   body[data-theme="cute-blue"] .post::before{
     background-color:var(--c-tape);
-    background-image:
-      radial-gradient(rgba(255,255,255,.32) 1.5px,transparent 1.7px),
-      repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px),
-      repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),
-      radial-gradient(58px 16px at 22% 38%,rgba(255,255,255,.20),transparent 70%),
-      radial-gradient(52px 15px at 78% 66%,rgba(96,74,52,.08),transparent 70%);
-    background-size:12px 12px,auto,auto,auto,auto;
+    background-image:none;
+    opacity:1;
     clip-path:polygon(1% 12%,4% 2%,12% 7%,24% 0,38% 6%,52% 1%,66% 7%,79% 2%,90% 8%,97% 3%,100% 18%,98% 42%,100% 68%,97% 90%,91% 98%,78% 93%,64% 100%,50% 94%,36% 99%,23% 93%,11% 98%,4% 92%,0 78%,2% 52%,0 30%);
     box-shadow:none;
     filter:drop-shadow(0 2px 2px rgba(80,64,48,.28))}
   .theme-preview.cute::after{
     background-color:var(--c-tape);
-    background-image:
-      radial-gradient(rgba(255,255,255,.32) 1.3px,transparent 1.5px),
-      repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px);
-    background-size:9px 9px,auto;
+    background-image:none;
+    opacity:1;
     box-shadow:none;
     filter:drop-shadow(0 1px 1px rgba(80,64,48,.28))}
+
+  /* ===== コメント（全テーマ共通） ===== */
+  .comments{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  .comments-head{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .comments-head .n{opacity:.75;font-weight:600;margin-left:2px}
+  .comment{display:flex;gap:8px;align-items:flex-start;margin-top:9px;font-size:13.5px;line-height:1.55}
+  .comment-main{flex:1;min-width:0}
+  .comment-meta{font-size:11.5px;color:var(--faint)}
+  .comment-meta b{color:var(--muted);font-weight:700}
+  .comment-body{overflow-wrap:anywhere;white-space:pre-wrap}
+  .comment-del{flex:none;background:none;border:none;color:var(--faint);
+    font-size:12px;padding:2px 4px}
+  .comments-empty{font-size:12.5px;color:var(--faint);margin-top:6px}
+  .comment-form{display:flex;gap:8px;margin-top:11px}
+  .comment-form .comment-input{flex:1;min-width:0;font-size:16px;
+    border-radius:999px;padding:9px 14px}
+  .comment-send{flex:none;border:1px solid var(--accent);background:var(--accent);
+    color:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700}
+  .comment-send:disabled{opacity:.45;cursor:default}
+  body[data-theme="cute-blue"] .comment-form .comment-input{border-color:var(--c-line)}
+  body[data-theme="cute-blue"] .comment-send{background:var(--c-accent);border-color:var(--c-accent)}
+  body[data-theme="arknights"] .comment-form .comment-input,
+  body[data-theme="arknights"] .comment-send{border-radius:2px}
+  /* ===== まとめ（コルクボード、全テーマ共通の見た目） ===== */
+  .summary-chip{margin-left:auto}
+  .summary-toggle{display:flex;gap:8px;margin:10px 0 4px}
+  .summary-range{font-size:12.5px;color:var(--faint);margin-top:6px}
+  .summary-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 14px}
+  .summary-stat{flex:1;min-width:88px;background:var(--bg-soft);
+    border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+  .summary-stat .v{font-size:20px;font-weight:800;line-height:1.25}
+  .summary-stat .k{font-size:11.5px;color:var(--muted)}
+  .summary-best{font-size:13.5px;margin:0 0 14px;overflow-wrap:anywhere}
+  .summary-best b{font-weight:700}
+  .cork-board{
+    background-color:#c69a68;
+    background-image:
+      radial-gradient(rgba(122,82,44,.35) 1.2px,transparent 1.5px),
+      radial-gradient(rgba(255,232,196,.4) 1.1px,transparent 1.4px),
+      radial-gradient(rgba(90,58,30,.28) 2px,transparent 2.6px),
+      linear-gradient(160deg,#d2a874,#bd8f5c);
+    background-size:13px 13px,17px 17px,29px 29px,100% 100%;
+    background-position:0 0,6px 9px,11px 4px,0 0;
+    border:10px solid #8a5a33;border-radius:14px;
+    box-shadow:inset 0 0 0 2px rgba(90,58,30,.45),inset 0 6px 18px rgba(90,58,30,.35),
+      0 10px 26px rgba(90,58,30,.25);
+    padding:22px 14px 26px}
+  .cork-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
+  .cork-card{position:relative;display:block;background:#fffdf7;color:#3d3226;
+    padding:9px 9px 11px;text-decoration:none;
+    box-shadow:0 3px 7px rgba(60,38,18,.35),0 10px 18px rgba(60,38,18,.22);
+    transform:rotate(var(--tilt,0deg))}
+  a.cork-card:active{opacity:.92}
+  .cork-pin{position:absolute;top:-8px;left:50%;z-index:2;width:17px;height:17px;
+    border-radius:50%;transform:translateX(-50%);
+    background:radial-gradient(circle at 35% 30%,#ffb3b3,#d92b2b 58%,#9c1212);
+    box-shadow:0 3px 5px rgba(60,20,10,.45),inset 0 -2px 3px rgba(0,0,0,.25)}
+  .cork-grid .cork-card:nth-child(4n+2) .cork-pin{
+    background:radial-gradient(circle at 35% 30%,#b3d9ff,#1f6fd6 58%,#124a94)}
+  .cork-grid .cork-card:nth-child(4n+3) .cork-pin{
+    background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8a812 58%,#a87408)}
+  /* 4枚に1枚は画鋲ではなくテープ留め */
+  .cork-grid .cork-card:nth-child(4n) .cork-pin{
+    top:-10px;width:58px;height:18px;border-radius:2px;
+    transform:translateX(-50%) rotate(-4deg);
+    background:rgba(246,225,168,.88);
+    box-shadow:0 2px 4px rgba(60,38,18,.3)}
+  .cork-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9e2d4}
+  .cork-thumb-ph{width:100%;aspect-ratio:4/3;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;background:#f3ead9;color:#8a6d45}
+  .cork-thumb-ph .ph-icon{font-size:34px;line-height:1}
+  .cork-thumb-ph .ph-label{font-size:11px;font-weight:700}
+  .cork-title{font-size:13px;font-weight:700;line-height:1.45;margin-top:8px;
+    overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  .cork-meta{font-size:11.5px;color:#8a7a66;margin-top:4px;overflow-wrap:anywhere}
+  .cork-empty{background:rgba(255,253,247,.92);border-radius:4px;padding:20px 16px;
+    text-align:center;color:#7a6448;font-size:14px;
+    box-shadow:0 3px 7px rgba(60,38,18,.3)}
+  @media (max-width:380px){
+    .cork-board{border-width:8px;padding:20px 11px 24px}
+    .cork-grid{gap:20px 12px}
+  }
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
@@ -2204,6 +2280,7 @@ try {
         <div class="filter-bar" id="filterBar">
           <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
           <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
+          <button class="chip summary-chip" id="summaryBtn" type="button">📌 まとめ</button>
         </div>
       </div>
 
@@ -2246,6 +2323,26 @@ try {
       <button class="pl-yt-open" id="ytOpenBtn" type="button">サイト内で再生</button>
       <div class="pl-yt-note" id="ytPlayNote"></div>
       <div id="playlistItemsArea"></div>
+    </div>
+
+    <!-- ===== まとめ（コルクボード） ===== -->
+    <div id="view-summary" class="hidden">
+      <div class="room-sticky">
+        <div class="room-bar">
+          <button class="back" id="summaryBackBtn" type="button">← ルーム</button>
+          <h3>📌 まとめ</h3>
+        </div>
+        <div class="members-row">
+          <div class="members-small" id="summaryRoomName"></div>
+          <div class="sticky-actions"><button class="theme-btn js-help-btn" type="button" title="できること一覧" aria-label="できること一覧" style="font-weight:700">？</button><button class="theme-btn js-settings-btn" type="button" title="設定" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button></div>
+        </div>
+      </div>
+      <div class="summary-toggle" id="summaryToggle">
+        <button class="chip active" data-summary-range="week" type="button">週（直近7日間）</button>
+        <button class="chip" data-summary-range="month" type="button">月（直近30日間）</button>
+      </div>
+      <div class="summary-range" id="summaryRangeLabel"></div>
+      <div id="summaryArea"></div>
     </div>
   </main>
 
@@ -2518,6 +2615,7 @@ try {
         <li>音楽のサブスクが友達と違っても大丈夫。設定（歯車）で<b>自分のサブスク</b>を選んでおくと、自分のアプリで開けます</li>
         <li><b>30秒試聴</b>で、サブスク関係なくその場でちょっと聞けます</li>
         <li>聞いたら<b>「聞いた」「見た」ボタン</b>や絵文字で反応できます（名前が残ります）</li>
+        <li>カードの下に<b>コメント</b>も書けます。自分のコメントは消せます</li>
         <li><b>「まだ聞いてない・見てない」</b>だけに絞る切り替えもあります</li>
       </ul>
     </div>
@@ -2537,6 +2635,7 @@ try {
         <li><b>招待コード</b>を教えれば友達が参加できます</li>
         <li>投稿する時に<b>複数のルームへ同時投稿</b>できます</li>
         <li>投稿は24時間で消えずに貯まります。<b>1日の区切りは朝5時</b>で、過去分はカレンダーから日付を選んで見返せます</li>
+        <li><b>「📌 まとめ」</b>を押すと、直近7日間／30日間の投稿がコルクボードに貼られたみたいに並びます</li>
       </ul>
     </div>
 
@@ -2582,6 +2681,11 @@ var fetchedImage = "";    // 読み取りで得た画像URL
 var refreshTimer = null;
 var selectedPhotoFile = null; // 写真投稿で選択中のファイル
 var roomPosts = [], roomMarks = [], roomReactions = []; // 表示中ルームのキャッシュ
+var roomComments = []; // 表示中ルームのコメント
+var commentsReady = null; // null=未確認 true=使える false=テーブル未作成等で使えない
+var commentDrafts = {}; // post_id -> 入力途中のコメント（再描画で消えないように）
+var summaryOpen = false; // まとめ（コルクボード）を開いているか
+var summaryRange = "week"; // "week"=直近7日間 / "month"=直近30日間
 var calYear = null, calMonth = null; // カレンダー表示中の年月（アプリ日付基準）
 var selectedDayKey = null; // カレンダーで選択中の日（アプリ日付キー）
 var onlyUnseen = false; // 「まだ聞いてない／見てない」だけ表示するか
@@ -2908,6 +3012,9 @@ function openRoom(id) {
   onlyUnseen = false;
   roomPlaylists = []; roomPlaylistItems = []; playlistsReady = null; playlistsSig = "";
   pickPlaylistPostId = null; openPlaylistId = null;
+  roomComments = []; commentsReady = null; commentDrafts = {};
+  summaryOpen = false; summaryRange = "week";
+  $("view-summary").classList.add("hidden");
   $("view-playlist").classList.add("hidden");
   $("calendarBody").classList.add("hidden");
   $("calToggleBtn").classList.remove("open");
@@ -2929,6 +3036,9 @@ function openRoom(id) {
 function closeRoom() {
   currentRoom = null;
   roomPosts = []; roomMarks = []; roomReactions = [];
+  roomComments = []; commentsReady = null; commentDrafts = {};
+  summaryOpen = false;
+  $("view-summary").classList.add("hidden");
   roomPlaylists = []; roomPlaylistItems = []; playlistsReady = null; playlistsSig = "";
   pickPlaylistPostId = null; openPlaylistId = null;
   closeSheet("composerSheet");
@@ -3056,6 +3166,19 @@ async function loadRoom(silent) {
       if (rc.error) throw rc.error;
       reactions = rc.data || [];
     }
+    /* コメントは別枠で取得。テーブル未作成でも他を止めない */
+    try {
+      var cm = await sb.from("comments").select("*")
+        .eq("room_id", currentRoom.id)
+        .order("created_at", { ascending: true });
+      if (cm.error) throw cm.error;
+      roomComments = cm.data || [];
+      commentsReady = true;
+    } catch (cmErr) {
+      console.warn("comments unavailable", cmErr);
+      roomComments = [];
+      commentsReady = false;
+    }
     showError("");
     roomPosts = posts; roomMarks = marks; roomReactions = reactions;
     renderRoomView();
@@ -3069,7 +3192,7 @@ async function loadRoom(silent) {
 }
 
 function buildMaps() {
-  var markMap = {}, reactMap = {};
+  var markMap = {}, reactMap = {}, commentMap = {};
   roomMarks.forEach(function (m) {
     (markMap[m.post_id] = markMap[m.post_id] || []).push(m);
   });
@@ -3077,7 +3200,10 @@ function buildMaps() {
     var byPost = (reactMap[r.post_id] = reactMap[r.post_id] || {});
     (byPost[r.emoji] = byPost[r.emoji] || []).push(r.member_name);
   });
-  return { marks: markMap, reacts: reactMap };
+  roomComments.forEach(function (c) {
+    (commentMap[c.post_id] = commentMap[c.post_id] || []).push(c);
+  });
+  return { marks: markMap, reacts: reactMap, comments: commentMap };
 }
 
 function postsHtml(posts, maps, opts) {
@@ -3088,7 +3214,7 @@ function postsHtml(posts, maps, opts) {
       html += '<div class="date-head"><span>' + esc(dateLabel(p.created_at)) + "</span></div>";
       lastKey = key;
     }
-    html += postHtml(p, maps.marks[p.id] || [], maps.reacts[p.id] || {}, opts);
+    html += postHtml(p, maps.marks[p.id] || [], maps.reacts[p.id] || {}, maps.comments[p.id] || [], opts);
   });
   return html;
 }
@@ -3103,6 +3229,20 @@ function setAreaHtml(area, html) {
     else if (previewAudio && previewAudio.postId === pid &&
              !previewAudio.audio.paused && !previewAudio.audio.ended) playing[pid] = el;
   });
+  /* コメント入力中の内容・フォーカス・カーソル位置を退避（20秒自動更新対策） */
+  var savedInputs = {};
+  Array.prototype.forEach.call(area.querySelectorAll(".comment-input"), function (inp) {
+    var pid = inp.getAttribute("data-comment-input");
+    if (!pid) return;
+    if (inp.value) commentDrafts[pid] = inp.value;
+    if (document.activeElement === inp || inp.value) {
+      savedInputs[pid] = {
+        value: inp.value,
+        focused: document.activeElement === inp,
+        start: inp.selectionStart, end: inp.selectionEnd
+      };
+    }
+  });
   area.innerHTML = html;
   Object.keys(playing).forEach(function (id) {
     var fresh = area.querySelector('.post[data-post-id="' + id + '"]');
@@ -3114,7 +3254,24 @@ function setAreaHtml(area, html) {
     var oldWho = playing[id].querySelector(".who");
     var newWho = fresh.querySelector(".who");
     if (oldWho && newWho) oldWho.textContent = newWho.textContent;
+    var oldHead = playing[id].querySelector(".comments-head");
+    var newHead = fresh.querySelector(".comments-head");
+    if (oldHead && newHead) oldHead.innerHTML = newHead.innerHTML;
+    var oldList = playing[id].querySelector(".comments-list");
+    var newList = fresh.querySelector(".comments-list");
+    if (oldList && newList) oldList.innerHTML = newList.innerHTML;
     fresh.replaceWith(playing[id]);
+  });
+  /* 退避したコメント入力を復元（フォーカス中だったら戻す） */
+  Object.keys(savedInputs).forEach(function (pid) {
+    var inp = area.querySelector('.comment-input[data-comment-input="' + pid + '"]');
+    if (!inp) return;
+    var saved = savedInputs[pid];
+    inp.value = saved.value;
+    if (saved.focused) {
+      inp.focus({ preventScroll: true });
+      try { inp.setSelectionRange(saved.start, saved.end); } catch (e) {}
+    }
   });
 }
 
@@ -3137,6 +3294,7 @@ function renderRoomView() {
   renderCalendar();
   if (selectedDayKey) renderDay(selectedDayKey, maps);
   if (openPlaylistId) renderPlaylistView();
+  if (summaryOpen) renderSummary();
 }
 
 function renderCalendar() {
@@ -3420,7 +3578,38 @@ async function togglePreview(postId, btn, article) {
   syncPreviewButtons();
 }
 
-function postHtml(p, marks, reacts, opts) {
+/* コメント欄（全テーマ共通）。テーブル未作成の間は「準備中」表示で画面を壊さない */
+function commentsHtml(p, comments) {
+  comments = comments || [];
+  var list = comments.map(function (c) {
+    return '<div class="comment"><div class="comment-main">' +
+      '<div class="comment-meta"><b>' + esc(c.author_name) + "</b> ・ " +
+        esc(dateLabel(c.created_at)) + " " + fmtTime(c.created_at) + "</div>" +
+      '<div class="comment-body">' + esc(c.body) + "</div></div>" +
+      (c.author_name === myName
+        ? '<button class="comment-del" type="button" data-comment-delete="' + esc(c.id) + '">削除</button>'
+        : "") +
+      "</div>";
+  }).join("");
+  if (!list) {
+    list = '<div class="comments-empty">' +
+      (commentsReady === false
+        ? "コメント機能は準備中です。少し待ってから開き直してください。"
+        : "まだコメントはありません。最初の一言をどうぞ。") + "</div>";
+  }
+  return '<div class="comments">' +
+    '<div class="comments-head">💬 コメント<span class="n">' +
+      (comments.length ? comments.length : "") + "</span></div>" +
+    '<div class="comments-list">' + list + "</div>" +
+    '<div class="comment-form">' +
+      '<input class="input comment-input" type="text" maxlength="300" ' +
+        'placeholder="コメントする…" autocomplete="off" enterkeyhint="send" ' +
+        'data-comment-input="' + esc(p.id) + '" value="' + esc(commentDrafts[p.id] || "") + '">' +
+      '<button class="comment-send" type="button" data-comment-send="' + esc(p.id) + '">送信</button>' +
+    "</div></div>";
+}
+
+function postHtml(p, marks, reacts, comments, opts) {
   var kindLabel = KIND_LABEL[p.kind] || p.kind;
   var service = p.service ? ' ・ <span class="service">' + esc(p.service) + "</span>" : "";
   /* 主アクション（聞く／見る／開く）と埋め込み可否 */
@@ -3514,8 +3703,46 @@ function postHtml(p, marks, reacts, opts) {
     musicSub + socialSub +
     '<div class="post-actions">' + actions + "</div>" +
     '<div class="who">' + esc(whoLines.join("　")) + "</div>" +
+    commentsHtml(p, comments) +
     '<div class="post-foot"><span class="poster">' + esc(p.member_name) + "</span> ・ " + fmtTime(p.created_at) + "</div>" +
     "</div></article>";
+}
+
+/* コメント送信（テーブル未作成ならトーストで「準備中」と伝えて入力は残す） */
+async function sendComment(postId, btn) {
+  if (!requireName() || !sb || !currentRoom) return;
+  var card = btn ? btn.closest(".post") : null;
+  var inp = card ? card.querySelector('.comment-input[data-comment-input="' + postId + '"]') : null;
+  var body = inp ? inp.value.trim() : "";
+  if (!body) { if (inp) inp.focus(); return; }
+  if (btn) btn.disabled = true;
+  try {
+    var r = await sb.from("comments").insert({
+      post_id: postId, room_id: currentRoom.id, author_name: myName, body: body
+    });
+    if (r.error) throw r.error;
+    delete commentDrafts[postId];
+    if (inp) inp.value = "";
+    loadRoom(true);
+  } catch (e) {
+    console.warn("comment send failed", e);
+    commentsReady = false;
+    toast("コメント機能は準備中です。少し待ってからもう一度試してください");
+  }
+  if (btn) btn.disabled = false;
+}
+async function deleteComment(commentId) {
+  if (!sb) return;
+  if (!window.confirm("このコメントを削除しますか？")) return;
+  try {
+    var r = await sb.from("comments").delete()
+      .eq("id", commentId).eq("author_name", myName);
+    if (r.error) throw r.error;
+    loadRoom(true);
+  } catch (e) {
+    console.warn("comment delete failed", e);
+    toast("コメントを削除できませんでした");
+  }
 }
 
 /* 反応のトグル（イベント委譲：今日の投稿とカレンダーで選んだ日の両方） */
@@ -3554,6 +3781,10 @@ async function onPostAreaClick(e) {
     }
     return;
   }
+  var commentSendBtn = e.target.closest("[data-comment-send]");
+  if (commentSendBtn) { sendComment(commentSendBtn.getAttribute("data-comment-send"), commentSendBtn); return; }
+  var commentDelBtn = e.target.closest("[data-comment-delete]");
+  if (commentDelBtn) { deleteComment(commentDelBtn.getAttribute("data-comment-delete")); return; }
   if (!requireName() || !sb) return;
   var plPickBtn = e.target.closest("[data-playlist-pick]");
   if (plPickBtn) { openPlaylistPick(plPickBtn.getAttribute("data-playlist-pick")); return; }
@@ -3586,6 +3817,134 @@ async function onPostAreaClick(e) {
 $("postsArea").addEventListener("click", onPostAreaClick);
 $("dayArea").addEventListener("click", onPostAreaClick);
 $("playlistItemsArea").addEventListener("click", onPostAreaClick);
+function onCommentInput(e) {
+  var inp = e.target.closest ? e.target.closest(".comment-input") : null;
+  if (!inp) return;
+  var pid = inp.getAttribute("data-comment-input");
+  if (inp.value) commentDrafts[pid] = inp.value;
+  else delete commentDrafts[pid];
+}
+function onCommentKeydown(e) {
+  var inp = e.target.closest ? e.target.closest(".comment-input") : null;
+  if (!inp || e.key !== "Enter" || e.isComposing) return;
+  e.preventDefault();
+  var card = inp.closest(".post");
+  var btn = card ? card.querySelector("[data-comment-send]") : null;
+  sendComment(inp.getAttribute("data-comment-input"), btn);
+}
+$("postsArea").addEventListener("input", onCommentInput);
+$("dayArea").addEventListener("input", onCommentInput);
+$("postsArea").addEventListener("keydown", onCommentKeydown);
+$("dayArea").addEventListener("keydown", onCommentKeydown);
+
+
+/* ===== まとめ（コルクボード） =====
+   直近7日間／30日間（朝5:00区切りのアプリ日付）の投稿を、
+   コルクボードにピン留めしたみたいに並べる。全テーマ共通の見た目 */
+function summaryPeriod() {
+  var days = summaryRange === "month" ? 30 : 7;
+  var today = appDate(new Date());
+  var start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (days - 1));
+  return { days: days, start: start, today: today };
+}
+function openSummary() {
+  if (!currentRoom) return;
+  summaryOpen = true;
+  $("view-room").classList.add("hidden");
+  $("view-playlist").classList.add("hidden");
+  $("view-summary").classList.remove("hidden");
+  $("summaryRoomName").textContent = currentRoom.name;
+  window.scrollTo({ top: 0 });
+  renderSummary();
+}
+function closeSummary() {
+  summaryOpen = false;
+  $("view-summary").classList.add("hidden");
+  if (currentRoom) $("view-room").classList.remove("hidden");
+  window.scrollTo({ top: 0 });
+}
+function corkCardHtml(p, i, reactionCount) {
+  var tilts = [-2.4, 1.6, -1.2, 2.6, -1.8, 1.1, 2.1, -2.8];
+  var tilt = tilts[i % tilts.length];
+  var thumb = p.image_url
+    ? '<img class="cork-thumb" src="' + esc(p.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+    : '<div class="cork-thumb-ph"><span class="ph-icon">' + (KIND_ICON[p.kind] || "•") + '</span>' +
+      '<span class="ph-label">' + esc(p.service || KIND_LABEL[p.kind] || "") + "</span></div>";
+  var meta = [p.member_name, dateLabel(p.created_at) + " " + fmtTime(p.created_at),
+    reactionCount ? "反応 " + reactionCount : ""]
+    .filter(function (x) { return x; }).join(" ・ ");
+  var inner = '<span class="cork-pin"></span>' + thumb +
+    '<div class="cork-title">' + esc(p.title) + "</div>" +
+    (p.subtitle ? '<div class="cork-meta">' + esc(p.subtitle) + "</div>" : "") +
+    '<div class="cork-meta">' + esc(meta) + "</div>";
+  var link = p.url || p.image_url;
+  var style = ' style="--tilt:' + tilt + 'deg"';
+  return link
+    ? '<a class="cork-card" href="' + esc(link) + '" target="_blank" rel="noopener"' + style + ">" + inner + "</a>"
+    : '<div class="cork-card"' + style + ">" + inner + "</div>";
+}
+function renderSummary() {
+  if (!currentRoom) return;
+  Array.prototype.forEach.call(document.querySelectorAll("#summaryToggle .chip"), function (el) {
+    el.classList.toggle("active", el.getAttribute("data-summary-range") === summaryRange);
+  });
+  var period = summaryPeriod();
+  var fmt = function (d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; };
+  $("summaryRangeLabel").textContent =
+    (summaryRange === "month" ? "直近30日間" : "直近7日間") +
+    "（" + fmt(period.start) + "〜" + fmt(period.today) + "、1日の区切りは朝5:00）";
+  var posts = roomPosts.filter(function (p) {
+    return appDate(new Date(p.created_at)) >= period.start;
+  }).slice().reverse(); /* 古い順に貼っていく */
+  var postIds = {};
+  posts.forEach(function (p) { postIds[p.id] = true; });
+  var markCount = 0, reactCount = 0, commentCount = 0;
+  var perPost = {};
+  roomMarks.forEach(function (m) {
+    if (!postIds[m.post_id]) return;
+    markCount++;
+    perPost[m.post_id] = (perPost[m.post_id] || 0) + 1;
+  });
+  roomReactions.forEach(function (r) {
+    if (!postIds[r.post_id]) return;
+    reactCount++;
+    perPost[r.post_id] = (perPost[r.post_id] || 0) + 1;
+  });
+  roomComments.forEach(function (c) {
+    if (!postIds[c.post_id]) return;
+    commentCount++;
+    perPost[c.post_id] = (perPost[c.post_id] || 0) + 1;
+  });
+  var best = null, bestCount = 0;
+  posts.forEach(function (p) {
+    var n = perPost[p.id] || 0;
+    if (n > bestCount) { best = p; bestCount = n; }
+  });
+  var stats = '<div class="summary-stats">' +
+    '<div class="summary-stat"><div class="v">' + posts.length + '</div><div class="k">投稿</div></div>' +
+    '<div class="summary-stat"><div class="v">' + markCount + '</div><div class="k">聞いた・見た</div></div>' +
+    '<div class="summary-stat"><div class="v">' + reactCount + '</div><div class="k">絵文字</div></div>' +
+    '<div class="summary-stat"><div class="v">' + commentCount + '</div><div class="k">コメント</div></div>' +
+    "</div>";
+  var bestHtml = best
+    ? '<p class="summary-best">🏆 一番反応が多かったのは <b>「' + esc(best.title) + '」</b>（' +
+      esc(best.member_name) + "、反応 " + bestCount + "）</p>"
+    : "";
+  var board = posts.length
+    ? '<div class="cork-board"><div class="cork-grid">' +
+        posts.map(function (p, i) { return corkCardHtml(p, i, perPost[p.id] || 0); }).join("") +
+        "</div></div>"
+    : '<div class="cork-board"><div class="cork-empty">この期間の投稿はまだありません。<br>ルームに戻って最初の1枚を貼ってください 📌</div></div>';
+  $("summaryArea").innerHTML = stats + bestHtml + board;
+}
+$("summaryBtn").addEventListener("click", openSummary);
+$("summaryBackBtn").addEventListener("click", closeSummary);
+$("summaryToggle").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-summary-range]");
+  if (!b) return;
+  summaryRange = b.getAttribute("data-summary-range") === "month" ? "month" : "week";
+  renderSummary();
+});
 
 /* ===== 共有プレイリスト＋YouTube一括再生 =====
    テーブル（playlists / playlist_items）と Edge Function（yt-search）が
