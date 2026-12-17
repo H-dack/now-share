@@ -1927,6 +1927,127 @@
       linear-gradient(100deg,var(--c-pale) 0%,var(--c-pale) 62%,var(--c-spark) 135%);
     background-size:9px 9px,100% 100%;
     box-shadow:inset 0 -1px 2px rgba(var(--c-rgb),.20),0 2px 4px rgba(var(--c-rgb),.28)}
+
+  /* ===== かわいいテーマ：余白を詰めて画面全体に世界観（2026-12-17） =====
+     左右の白っぽい隙間を減らし、星・ドット・グラデーションを画面いっぱいに敷く。
+     カードは背景の上に浮かぶ感じを維持し、タップ領域・文字サイズは変えない。
+     色はすべてパレット変数経由なので5色に追従する */
+  body[data-theme="cute-blue"]{
+    background-color:var(--c-bg-soft);
+    background-image:
+      radial-gradient(rgba(255,255,255,.95) 1.6px,transparent 1.8px),
+      radial-gradient(rgba(var(--c-spark-rgb),.62) 1.6px,transparent 1.8px),
+      radial-gradient(rgba(var(--c-pale-rgb),.5) 1.2px,transparent 1.4px),
+      radial-gradient(520px 380px at 92% -60px,rgba(var(--c-spark-rgb),.52),transparent 70%),
+      radial-gradient(560px 420px at -100px 72%,rgba(var(--c-pale-rgb),.62),transparent 70%),
+      radial-gradient(420px 320px at 108% 88%,rgba(var(--c-light-rgb),.34),transparent 72%),
+      linear-gradient(180deg,var(--c-bg-top) 0%,var(--c-bg-soft) 320px,var(--c-bg-bottom) 100%);
+    background-size:72px 72px,104px 104px,56px 56px,auto,auto,auto,auto;
+    background-position:0 0,36px 48px,18px 26px,0 0,0 0,0 0,0 0;
+    background-attachment:fixed;
+  }
+  /* シェルの左右の罫線を消し、背景が画面端まで続くように */
+  body[data-theme="cute-blue"] .shell{border-left:none;border-right:none}
+  /* ヘッダーは白い帯にせず、背景に溶け込む半透明＋ぼかしに */
+  body[data-theme="cute-blue"] header{
+    background:rgba(var(--c-bg-rgb),.74);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35);
+    backdrop-filter:blur(14px) saturate(1.35);
+    border-bottom:1px solid rgba(var(--c-pale-rgb),.28);
+    box-shadow:0 6px 22px rgba(var(--c-light-rgb),.12);
+    padding-top:11px;padding-bottom:11px;
+    padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right));
+  }
+  /* コンテンツを画面幅いっぱい近くまで広げる */
+  body[data-theme="cute-blue"] main{
+    padding-top:10px;padding-bottom:8px;
+    padding-left:max(10px,env(safe-area-inset-left));
+    padding-right:max(10px,env(safe-area-inset-right));
+  }
+  body[data-theme="cute-blue"] section{margin-bottom:20px}
+  body[data-theme="cute-blue"] h2{margin-bottom:8px}
+  body[data-theme="cute-blue"] p.note{margin:3px 0 9px}
+  body[data-theme="cute-blue"] .room-bar{gap:8px}
+  body[data-theme="cute-blue"] .members-small{margin:0 0 6px 2px}
+  body[data-theme="cute-blue"] .filter-bar{margin:2px 0 10px}
+  body[data-theme="cute-blue"] .install-banner{margin-bottom:12px;padding:9px 11px}
+  /* 投稿カード：横いっぱい・縦の間隔も少し詰める（マステ分の上余白は残す） */
+  body[data-theme="cute-blue"] .date-head{margin:16px 0 0}
+  body[data-theme="cute-blue"] #postsArea .date-head:first-child,
+  body[data-theme="cute-blue"] #dayArea .date-head:first-child,
+  body[data-theme="cute-blue"] #folderPostsArea .date-head:first-child{margin-top:2px}
+  body[data-theme="cute-blue"] .post{
+    margin-top:15px;margin-bottom:14px;
+    padding:10px 10px 12px;border-radius:22px;
+    background:linear-gradient(160deg,rgba(255,255,255,.97) 42%,var(--c-tint2));
+    border-color:rgba(var(--c-pale-rgb),.55);
+  }
+  body[data-theme="cute-blue"] .post-info{padding:9px 2px 0}
+  /* ルーム一覧・空表示・カレンダートグルも同じ密度に */
+  body[data-theme="cute-blue"] .list-item{
+    padding:12px 14px;margin-bottom:8px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.97) 45%,var(--c-tint));
+    border-color:rgba(var(--c-pale-rgb),.5);
+  }
+  body[data-theme="cute-blue"] .empty{padding:18px 14px}
+  body[data-theme="cute-blue"] .cal-toggle{padding:11px 14px}
+  /* プレイリスト */
+  body[data-theme="cute-blue"] .pl-list{margin-top:12px;gap:8px}
+  body[data-theme="cute-blue"] .pl-track{
+    padding:10px;gap:10px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.97) 45%,var(--c-tint));
+    border-color:rgba(var(--c-pale-rgb),.5);
+  }
+  /* シートの中も世界観を続け、余白は一段詰める */
+  body[data-theme="cute-blue"] .sheet{
+    padding-top:16px;
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right));
+    background-image:
+      radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.6px),
+      radial-gradient(rgba(var(--c-spark-rgb),.45) 1.4px,transparent 1.6px),
+      linear-gradient(180deg,var(--c-bg-soft),#ffffff 170px,var(--c-tint2));
+    background-size:64px 64px,92px 92px,auto;
+    background-position:0 0,30px 40px,0 0;
+  }
+  body[data-theme="cute-blue"] .sheet hr{margin:16px 0}
+  body[data-theme="cute-blue"] .field{margin-bottom:10px}
+  body[data-theme="cute-blue"] .tabs{margin-bottom:10px}
+  body[data-theme="cute-blue"] .theme-option{padding:12px}
+  body[data-theme="cute-blue"] .help-group{padding:12px 14px 8px;margin-bottom:10px}
+  body[data-theme="cute-blue"] .help-lead{margin-bottom:10px}
+  /* フッターも区切り線なしで背景に溶け込ませる */
+  body[data-theme="cute-blue"] footer{
+    border-top:none;padding:14px 12px calc(18px + env(safe-area-inset-bottom));
+  }
+  /* FAB・貼り付け共有ボタンは詰めた余白に合わせて画面端寄りに */
+  body[data-theme="cute-blue"] .fab,
+  body[data-theme="cute-blue"] .paste-share-btn{
+    right:max(12px,calc(50% - 248px));
+  }
+  body[data-theme="cute-blue"] .paste-share-btn{max-width:calc(100vw - 24px)}
+  @media (max-width:380px){
+    body[data-theme="cute-blue"] header{
+      padding-top:10px;padding-bottom:10px;
+      padding-left:max(10px,env(safe-area-inset-left));
+      padding-right:max(10px,env(safe-area-inset-right));
+    }
+    body[data-theme="cute-blue"] main{
+      padding-top:8px;
+      padding-left:max(8px,env(safe-area-inset-left));
+      padding-right:max(8px,env(safe-area-inset-right));
+    }
+    body[data-theme="cute-blue"] .post{
+      margin-top:14px;margin-bottom:12px;padding:9px 9px 11px;border-radius:20px;
+    }
+    body[data-theme="cute-blue"] .list-item{padding:11px 12px}
+    body[data-theme="cute-blue"] .sheet{
+      padding-top:14px;
+      padding-left:max(14px,env(safe-area-inset-left));
+      padding-right:max(14px,env(safe-area-inset-right));
+    }
+  }
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
