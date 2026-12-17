@@ -2190,24 +2190,35 @@
      1枚ずつまばらに貼られていく。大きさはすべてキャンバス座標のpx */
   .cork-viewport{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;
     border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;
-    background:#bd8f5c;
-    box-shadow:0 10px 26px rgba(90,58,30,.25);cursor:grab}
+    background:#a97c4c;
+    box-shadow:0 14px 32px rgba(70,44,20,.35),0 3px 8px rgba(70,44,20,.25);cursor:grab}
   .cork-viewport:active{cursor:grabbing}
   .cork-board{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;
     box-sizing:border-box;
-    background-color:#c69a68;
+    background-color:#c0945f;
     background-image:
-      radial-gradient(rgba(122,82,44,.35) 3px,transparent 4px),
-      radial-gradient(rgba(255,232,196,.4) 3px,transparent 4px),
-      radial-gradient(rgba(90,58,30,.28) 5px,transparent 7px),
-      linear-gradient(160deg,#d2a874,#bd8f5c);
-    background-size:34px 34px,44px 44px,76px 76px,100% 100%;
-    background-position:0 0,16px 24px,28px 10px,0 0;
-    border:44px solid #8a5a33;border-radius:36px;
-    box-shadow:inset 0 0 0 5px rgba(90,58,30,.45),inset 0 16px 48px rgba(90,58,30,.35)}
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.10 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.06' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.13 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(rgba(96,60,28,.5) 2px,transparent 3.5px),
+      radial-gradient(rgba(255,230,190,.45) 2px,transparent 3.5px),
+      radial-gradient(rgba(70,42,18,.4) 4px,transparent 6px),
+      radial-gradient(rgba(232,196,148,.5) 5px,transparent 8px),
+      radial-gradient(ellipse 60% 45% at 30% 22%,rgba(255,238,205,.28),transparent 70%),
+      radial-gradient(ellipse 55% 50% at 78% 82%,rgba(90,54,24,.30),transparent 70%),
+      linear-gradient(160deg,#cfa26e,#b88955 55%,#a87a48);
+    background-size:240px 240px,300px 300px,26px 26px,38px 38px,64px 64px,92px 92px,100% 100%,100% 100%,100% 100%;
+    background-position:0 0,70px 40px,0 0,13px 19px,24px 8px,40px 55px,0 0,0 0,0 0;
+    border:44px solid #7d4f2a;border-radius:36px;
+    border-image:repeating-linear-gradient(93deg,#8a5a33 0 14px,#7a4c28 14px 22px,#96683c 22px 38px,#835430 38px 52px,#754824 52px 60px) 1;
+    box-shadow:inset 0 0 0 5px rgba(70,42,18,.5),
+      inset 0 22px 55px rgba(70,42,18,.45),
+      inset 0 -14px 36px rgba(70,42,18,.35),
+      inset 18px 0 40px rgba(70,42,18,.28),
+      inset -18px 0 40px rgba(70,42,18,.28)}
   .cork-card{position:absolute;width:200px;height:280px;display:flex;flex-direction:column;
     background:#fffdf7;color:#3d3226;padding:12px 12px 14px;text-decoration:none;
-    box-shadow:0 8px 18px rgba(60,38,18,.35),0 24px 44px rgba(60,38,18,.2);
+    box-shadow:0 2px 4px rgba(50,30,12,.35),6px 14px 24px rgba(50,30,12,.38),
+      14px 34px 54px rgba(50,30,12,.28);
     transform:rotate(var(--tilt,0deg))}
   a.cork-card:active{opacity:.92}
   .cork-card{-webkit-user-drag:none}
@@ -2215,7 +2226,8 @@
   .cork-pin{position:absolute;top:-16px;left:50%;z-index:2;width:36px;height:36px;
     border-radius:50%;transform:translateX(-50%);
     background:radial-gradient(circle at 35% 30%,#ffb3b3,#d92b2b 58%,#9c1212);
-    box-shadow:0 6px 10px rgba(60,20,10,.45),inset 0 -4px 6px rgba(0,0,0,.25)}
+    box-shadow:3px 8px 12px rgba(50,25,8,.5),inset 0 -5px 7px rgba(0,0,0,.3),
+      inset 3px 4px 6px rgba(255,255,255,.35)}
   .cork-board>.cork-card:nth-child(4n+2) .cork-pin{
     background:radial-gradient(circle at 35% 30%,#b3d9ff,#1f6fd6 58%,#124a94)}
   .cork-board>.cork-card:nth-child(4n+3) .cork-pin{
@@ -2227,7 +2239,7 @@
     background:rgba(246,225,168,.92);
     clip-path:polygon(7% 0,93% 0,97% 16%,92% 30%,100% 46%,94% 60%,99% 76%,93% 88%,96% 100%,6% 100%,1% 86%,7% 70%,0 54%,5% 40%,1% 24%,8% 12%);
     box-shadow:none;
-    filter:drop-shadow(0 5px 5px rgba(60,38,18,.35))}
+    filter:drop-shadow(3px 7px 6px rgba(50,30,12,.4))}
   .cork-thumb{width:100%;height:150px;flex:none;object-fit:cover;display:block;background:#e9e2d4}
   .cork-thumb-ph{width:100%;height:150px;flex:none;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:6px;background:#f3ead9;color:#8a6d45;overflow:hidden}
@@ -2248,6 +2260,7 @@
     font-size:15px;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(60,38,18,.3);
     cursor:pointer;touch-action:manipulation}
   .cork-controls button:active{transform:scale(.96)}
+  .summary-pin-note{font-size:12px;color:var(--muted);margin-top:8px}
   .cork-hint{position:absolute;left:8px;bottom:8px;z-index:5;pointer-events:none;
     background:rgba(60,38,18,.55);color:#fff8ec;border-radius:999px;
     padding:4px 10px;font-size:11px;font-weight:700}
@@ -2289,7 +2302,7 @@
     filter:drop-shadow(0 1px 1px rgba(80,64,48,.25))}
   .cork-board>.cork-card:nth-child(4n) .cork-pin{
     background:#f6e1a8;box-shadow:none;
-    filter:drop-shadow(0 5px 5px rgba(60,38,18,.3))}
+    filter:drop-shadow(3px 7px 6px rgba(50,30,12,.4))}
   @media (max-width:380px){
     body[data-theme="cute-blue"] .post{
       padding:11px 11px 20px;border-radius:3px}
@@ -2459,6 +2472,7 @@ try {
         <div class="room-bar">
           <button class="back" id="backBtn">← 一覧</button>
           <h3 id="roomTitle">ルーム</h3>
+          <button class="invite-btn" id="summaryBtn" type="button">📌 まとめ</button>
           <button class="invite-btn" id="playlistsBtn" type="button">🎵 プレイリスト</button>
           <button class="invite-btn" id="inviteBtn" type="button">招待</button>
         </div>
@@ -2469,7 +2483,6 @@ try {
         <div class="filter-bar" id="filterBar">
           <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
           <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
-          <button class="chip summary-chip" id="summaryBtn" type="button">📌 まとめ</button>
         </div>
       </div>
 
@@ -2824,7 +2837,7 @@ try {
         <li><b>招待コード</b>を教えれば友達が参加できます</li>
         <li>投稿する時に<b>複数のルームへ同時投稿</b>できます</li>
         <li>投稿は24時間で消えずに貯まります。<b>1日の区切りは朝5時</b>で、過去分はカレンダーから日付を選んで見返せます</li>
-        <li><b>「📌 まとめ」</b>を押すと、今週（月〜日）／直近30日間の投稿が、大きなコルクボードに1枚ずつ貼られていきます。ピンチや＋ボタンで拡大して読めます。週の目標は1人10投稿で、進み具合も見られます</li>
+        <li><b>「📌 まとめ」</b>を押すと、今週（月〜日）／直近30日間の投稿が、大きなコルクボードに1枚ずつ貼られていきます。ピンチや＋ボタンで拡大して読めます。週の目標は1人10投稿で、進み具合も見られます。ボードに貼られるのは1人あたり週10枚・月44枚までです</li>
       </ul>
     </div>
 
@@ -4069,6 +4082,24 @@ $("dayArea").addEventListener("keydown", onCommentKeydown);
    コルクボードにピン留めしたみたいに並べる。全テーマ共通の見た目。
    週の目標は1人10投稿（ルーム全体＝メンバー数×10） */
 var WEEKLY_GOAL_PER_MEMBER = 10;
+/* ボードに貼る上限（1人あたり）。週=10枚、月=10÷7×31≒44枚。
+   投稿が上限を超えた人は古い順に最初の上限枚だけ貼る。
+   集計・目標の数字は実際の投稿数で出す（上限とは別） */
+var MONTHLY_PIN_PER_MEMBER = Math.round(WEEKLY_GOAL_PER_MEMBER / 7 * 31); /* 44 */
+function corkPinLimit(range) {
+  return range === "month" ? MONTHLY_PIN_PER_MEMBER : WEEKLY_GOAL_PER_MEMBER;
+}
+/* posts（古い順）から、1人あたり limit 枚までを貼る対象として選ぶ。
+   返り値: { pinned: 貼る投稿（古い順のまま）, hidden: 貼られなかった枚数 } */
+function selectCorkPosts(posts, limit) {
+  var counts = {}, pinned = [], hidden = 0;
+  posts.forEach(function (p) {
+    var n = counts[p.member_name] || 0;
+    if (n < limit) { pinned.push(p); counts[p.member_name] = n + 1; }
+    else hidden++;
+  });
+  return { pinned: pinned, hidden: hidden };
+}
 /* アプリ日付（朝5:00区切り）で、その週の月曜を返す。
    例: 月曜04:59はまだ前日（日曜）扱いなので前週の月曜になる */
 function weekStartDate(d) {
@@ -4310,8 +4341,9 @@ function renderSummary() {
     ? '<p class="summary-best">🏆 一番反応が多かったのは <b>「' + esc(best.title) + '」</b>（' +
       esc(best.member_name) + "、反応 " + bestCount + "）</p>"
     : "";
-  /* ボードの大きさは目標枚数で決まる（週=メンバー数×10、月=30日分相当）。
-     投稿数では変わらないので、少ないうちは空きがたくさん見える */
+  /* ボードの大きさは容量で決まる（週=人数×10、月=人数×44）。
+     投稿数では変わらないので、少ないうちは空きがたくさん見える。
+     貼るのは1人あたり上限まで（古い順）。集計・目標は実投稿数のまま */
   var memberNames = [];
   roomMemberNames.forEach(function (n) {
     if (n && memberNames.indexOf(n) < 0) memberNames.push(n);
@@ -4323,14 +4355,14 @@ function renderSummary() {
     if (myName && memberNames.indexOf(myName) < 0) memberNames.push(myName);
   }
   var memberCount = Math.max(1, memberNames.length);
-  var capacity = summaryRange === "month"
-    ? memberCount * Math.ceil(WEEKLY_GOAL_PER_MEMBER * 30 / 7)
-    : memberCount * WEEKLY_GOAL_PER_MEMBER;
+  var pinLimit = corkPinLimit(summaryRange);
+  var capacity = memberCount * pinLimit;
   var layout = corkLayout(capacity);
-  var boardInner = posts.map(function (p, i) {
+  var selection = selectCorkPosts(posts, pinLimit);
+  var boardInner = selection.pinned.map(function (p, i) {
       return corkCardHtml(p, i, perPost[p.id] || 0, corkSlotPos(layout, i, p.id));
     }).join("") +
-    (posts.length ? "" :
+    (selection.pinned.length ? "" :
       '<div class="cork-empty">まだ何も貼られていません<br>最初の1枚を貼ってください 📌</div>');
   var board = '<div class="cork-viewport" id="corkViewport" style="aspect-ratio:' +
       layout.boardW + "/" + layout.boardH + '">' +
@@ -4345,7 +4377,12 @@ function renderSummary() {
     '<div class="cork-hint">ピンチで拡大・ドラッグで移動</div>' +
     "</div>";
   var goalHtml = summaryRange === "month" ? "" : weeklyGoalHtml(posts);
-  $("summaryArea").innerHTML = goalHtml + stats + bestHtml + board;
+  var pinNote = selection.hidden
+    ? '<p class="summary-pin-note">📌 ボードには1人 ' + pinLimit +
+      " 枚まで貼っています（上限を超えた " + selection.hidden +
+      " 枚は貼られていません。集計には含まれます）</p>"
+    : "";
+  $("summaryArea").innerHTML = goalHtml + stats + bestHtml + board + pinNote;
   applyCorkView(); /* 20秒自動更新の再描画でもズーム位置を保つ */
 }
 $("summaryBtn").addEventListener("click", openSummary);
