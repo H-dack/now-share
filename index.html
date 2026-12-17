@@ -2107,12 +2107,12 @@
     }
   }
   /* マステ最終形：単色ベタ・模様なし・透過なし・彩度高め（かわいいのみ、色選択に追従）
-     破れ縁と影（clip-path で切れない drop-shadow）だけ残す */
+     形は本物のマステ同様、上下の辺は直線・左右の切り口だけ破れてギザギザ。影は drop-shadow */
   body[data-theme="cute-blue"] .post::before{
     background-color:var(--c-tape);
     background-image:none;
     opacity:1;
-    clip-path:polygon(1% 12%,4% 2%,12% 7%,24% 0,38% 6%,52% 1%,66% 7%,79% 2%,90% 8%,97% 3%,100% 18%,98% 42%,100% 68%,97% 90%,91% 98%,78% 93%,64% 100%,50% 94%,36% 99%,23% 93%,11% 98%,4% 92%,0 78%,2% 52%,0 30%);
+    clip-path:polygon(6% 0,94% 0,97% 14%,93% 28%,100% 42%,95% 55%,99% 70%,94% 84%,97% 100%,5% 100%,1% 86%,6% 72%,0 58%,4% 44%,1% 30%,7% 16%);
     box-shadow:none;
     filter:drop-shadow(0 2px 2px rgba(80,64,48,.28))}
   .theme-preview.cute::after{
@@ -2120,6 +2120,7 @@
     background-image:none;
     opacity:1;
     box-shadow:none;
+    clip-path:polygon(6% 0,94% 0,97% 14%,93% 28%,100% 42%,95% 55%,99% 70%,94% 84%,97% 100%,5% 100%,1% 86%,6% 72%,0 58%,4% 44%,1% 30%,7% 16%);
     filter:drop-shadow(0 1px 1px rgba(80,64,48,.28))}
 
   /* ===== コメント（全テーマ共通） ===== */
@@ -2215,7 +2216,9 @@
     top:-10px;width:58px;height:18px;border-radius:2px;
     transform:translateX(-50%) rotate(-4deg);
     background:rgba(246,225,168,.88);
-    box-shadow:0 2px 4px rgba(60,38,18,.3)}
+    clip-path:polygon(6% 0,94% 0,97% 14%,93% 28%,100% 42%,95% 55%,99% 70%,94% 84%,97% 100%,5% 100%,1% 86%,6% 72%,0 58%,4% 44%,1% 30%,7% 16%);
+    box-shadow:none;
+    filter:drop-shadow(0 2px 2px rgba(60,38,18,.35))}
   .cork-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9e2d4}
   .cork-thumb-ph{width:100%;aspect-ratio:4/3;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:4px;background:#f3ead9;color:#8a6d45}
