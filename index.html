@@ -1673,7 +1673,7 @@
     --c-date:#5b93bd;--c-poster:#2c6ea8;
     --c-rgb:31,134,214;--c-light-rgb:93,185,242;--c-pale-rgb:124,196,245;
     --c-spark-rgb:244,160,200;--c-deep-rgb:23,58,94;--c-bg-rgb:234,244,255;
-    --c-tape:#a3c6da;--c-tape2:#d3b3c0;
+    --c-tape:#a3c6da;
   }
   body[data-cute-color="pink"]{
     --c-accent:#d6417c;--c-light:#f78fb8;--c-accent3:#ef6ea3;--c-pale:#f9a8c9;
@@ -1684,7 +1684,7 @@
     --c-date:#a85f84;--c-poster:#a83a68;
     --c-rgb:214,65,124;--c-light-rgb:247,143,184;--c-pale-rgb:249,168,201;
     --c-spark-rgb:183,156,237;--c-deep-rgb:87,28,56;--c-bg-rgb:255,240,246;
-    --c-tape:#dfb4c3;--c-tape2:#bfb2d8;
+    --c-tape:#dfb4c3;
   }
   body[data-cute-color="purple"]{
     --c-accent:#7c5cd6;--c-light:#a78bfa;--c-accent3:#8f6fe8;--c-pale:#c4b0f5;
@@ -1695,7 +1695,7 @@
     --c-date:#8570b5;--c-poster:#5d439e;
     --c-rgb:124,92,214;--c-light-rgb:167,139,250;--c-pale-rgb:196,176,245;
     --c-spark-rgb:244,160,200;--c-deep-rgb:53,32,94;--c-bg-rgb:243,239,255;
-    --c-tape:#c0b5da;--c-tape2:#d3b3c0;
+    --c-tape:#c0b5da;
   }
   body[data-cute-color="mint"]{
     --c-accent:#0b8a6c;--c-light:#3fd0ae;--c-accent3:#1cb894;--c-pale:#7fe3c8;
@@ -1706,7 +1706,7 @@
     --c-date:#5d9484;--c-poster:#146b54;
     --c-rgb:11,138,108;--c-light-rgb:63,208,174;--c-pale-rgb:127,227,200;
     --c-spark-rgb:244,160,200;--c-deep-rgb:15,64,52;--c-bg-rgb:234,255,247;
-    --c-tape:#a9d2c2;--c-tape2:#d3b3c0;
+    --c-tape:#a9d2c2;
   }
   body[data-cute-color="yellow"]{
     --c-accent:#c96a04;--c-light:#f5b942;--c-accent3:#e08a1e;--c-pale:#fbd38d;
@@ -1717,7 +1717,7 @@
     --c-date:#b08a4f;--c-poster:#9c5c0a;
     --c-rgb:201,106,4;--c-light-rgb:245,185,66;--c-pale-rgb:251,211,141;
     --c-spark-rgb:242,155,180;--c-deep-rgb:92,58,16;--c-bg-rgb:255,248,230;
-    --c-tape:#e2cc9e;--c-tape2:#d8aebc;
+    --c-tape:#e2cc9e;
   }
   html:has(body[data-theme="cute-blue"][data-cute-color="blue"]){background:#eaf4ff}
   html:has(body[data-theme="cute-blue"][data-cute-color="pink"]){background:#fff0f6}
@@ -2106,28 +2106,26 @@
       padding-right:max(8px,env(safe-area-inset-right));
     }
   }
-  /* マステ：彩度を落とした紙色＋紙目・ムラ＋破れ縁＋貼った影（かわいいのみ）
+  /* マステ：彩度を落とした紙色の単色ベタ＋紙目・ムラ＋破れ縁＋貼った影（かわいいのみ）
      影は clip-path で切れないよう drop-shadow で縁の形に沿わせる */
   body[data-theme="cute-blue"] .post::before{
     background-color:var(--c-tape);
     background-image:
-      radial-gradient(rgba(255,255,255,.5) 1.5px,transparent 1.7px),
+      radial-gradient(rgba(255,255,255,.32) 1.5px,transparent 1.7px),
       repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px),
       repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),
       radial-gradient(58px 16px at 22% 38%,rgba(255,255,255,.20),transparent 70%),
-      radial-gradient(52px 15px at 78% 66%,rgba(96,74,52,.08),transparent 70%),
-      linear-gradient(100deg,var(--c-tape) 0%,var(--c-tape) 58%,var(--c-tape2) 132%);
-    background-size:12px 12px,auto,auto,auto,auto,100% 100%;
+      radial-gradient(52px 15px at 78% 66%,rgba(96,74,52,.08),transparent 70%);
+    background-size:12px 12px,auto,auto,auto,auto;
     clip-path:polygon(1% 12%,4% 2%,12% 7%,24% 0,38% 6%,52% 1%,66% 7%,79% 2%,90% 8%,97% 3%,100% 18%,98% 42%,100% 68%,97% 90%,91% 98%,78% 93%,64% 100%,50% 94%,36% 99%,23% 93%,11% 98%,4% 92%,0 78%,2% 52%,0 30%);
     box-shadow:none;
     filter:drop-shadow(0 2px 2px rgba(80,64,48,.28))}
   .theme-preview.cute::after{
     background-color:var(--c-tape);
     background-image:
-      radial-gradient(rgba(255,255,255,.5) 1.3px,transparent 1.5px),
-      repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px),
-      linear-gradient(100deg,var(--c-tape) 0%,var(--c-tape) 58%,var(--c-tape2) 132%);
-    background-size:9px 9px,auto,100% 100%;
+      radial-gradient(rgba(255,255,255,.32) 1.3px,transparent 1.5px),
+      repeating-linear-gradient(0deg,rgba(96,74,52,.055) 0 1px,transparent 1px 3px);
+    background-size:9px 9px,auto;
     box-shadow:none;
     filter:drop-shadow(0 1px 1px rgba(80,64,48,.28))}
 </style>
