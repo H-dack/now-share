@@ -1867,12 +1867,17 @@
     border-color:var(--c-line-soft);
     box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--c-rgb),.10),
       0 18px 38px rgba(var(--c-light-rgb),.20),0 24px 44px rgba(var(--c-spark-rgb),.16)}
+  /* マステ：透け感をなくし、不透明な淡色ベタ＋ドット＋紙の質感でマットに */
   body[data-theme="cute-blue"] .post::before{
+    background-color:var(--c-pale);
     background-image:
-      radial-gradient(rgba(255,255,255,.9) 1.6px,transparent 1.8px),
-      linear-gradient(100deg,rgba(var(--c-pale-rgb),.78),rgba(var(--c-pale-rgb),.55) 55%,rgba(var(--c-spark-rgb),.75));
-    background-size:12px 12px,100% 100%;
-    box-shadow:0 2px 6px rgba(var(--c-light-rgb),.28)}
+      radial-gradient(rgba(255,255,255,.85) 1.6px,transparent 1.8px),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 2px,transparent 2px 5px),
+      linear-gradient(100deg,var(--c-pale) 0%,var(--c-pale) 62%,var(--c-spark) 135%);
+    background-size:12px 12px,auto,100% 100%;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+      inset 0 -2px 3px rgba(var(--c-rgb),.20),
+      0 3px 7px rgba(var(--c-rgb),.30)}
   body[data-theme="cute-blue"] .post::after{color:var(--c-spark);
     text-shadow:0 1px 4px rgba(var(--c-spark-rgb),.55)}
   body[data-theme="cute-blue"] .post-frame{border-color:var(--c-line-soft);
@@ -1916,10 +1921,12 @@
     background-size:26px 26px,38px 38px,auto;background-position:0 0,13px 17px,0 0}
   .theme-preview.cute::before{box-shadow:0 2px 6px rgba(var(--c-rgb),.18)}
   .theme-preview.cute::after{
+    background-color:var(--c-pale);
     background-image:
-      radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.6px),
-      linear-gradient(100deg,rgba(var(--c-pale-rgb),.8),rgba(var(--c-spark-rgb),.8));
-    background-size:9px 9px,100% 100%}
+      radial-gradient(rgba(255,255,255,.85) 1.4px,transparent 1.6px),
+      linear-gradient(100deg,var(--c-pale) 0%,var(--c-pale) 62%,var(--c-spark) 135%);
+    background-size:9px 9px,100% 100%;
+    box-shadow:inset 0 -1px 2px rgba(var(--c-rgb),.20),0 2px 4px rgba(var(--c-rgb),.28)}
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
