@@ -478,7 +478,8 @@
     .my-service-chip{padding:8px 12px;font-size:13px}
     .preview-btn{padding:7px 11px}
   }
-  /* ===== 共有プレイリスト＋YouTube一括再生 ===== */
+  
+/* ===== 共有プレイリスト＋YouTube一括再生 ===== */
   #view-playlist{padding-bottom:88px}
   .pl-yt-btn{margin-top:6px}
   .pl-yt-btn:disabled{opacity:.55}
@@ -2184,7 +2185,14 @@
   body[data-theme="arknights"] .goal-bar-fill,
   body[data-theme="arknights"] .goal-member .gm-bar,
   body[data-theme="arknights"] .goal-member .gm-fill{border-radius:2px}
-  .cork-board{
+  /* 横長ボード（16:10）を画面幅に収め、ピンチ/ドラッグでズーム・パンする。
+     カードは小さくたくさん貼り、拡大して読む前提。大きさはボード幅基準(cqw) */
+  .cork-viewport{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;
+    border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;
+    container-type:inline-size;background:#bd8f5c;
+    box-shadow:0 10px 26px rgba(90,58,30,.25);cursor:grab}
+  .cork-viewport:active{cursor:grabbing}
+  .cork-board{position:absolute;inset:0;transform-origin:0 0;will-change:transform;
     background-color:#c69a68;
     background-image:
       radial-gradient(rgba(122,82,44,.35) 1.2px,transparent 1.5px),
@@ -2193,48 +2201,59 @@
       linear-gradient(160deg,#d2a874,#bd8f5c);
     background-size:13px 13px,17px 17px,29px 29px,100% 100%;
     background-position:0 0,6px 9px,11px 4px,0 0;
-    border:10px solid #8a5a33;border-radius:14px;
-    box-shadow:inset 0 0 0 2px rgba(90,58,30,.45),inset 0 6px 18px rgba(90,58,30,.35),
-      0 10px 26px rgba(90,58,30,.25);
-    padding:22px 14px 26px}
-  .cork-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
-  .cork-card{position:relative;display:block;background:#fffdf7;color:#3d3226;
-    padding:9px 9px 11px;text-decoration:none;
-    box-shadow:0 3px 7px rgba(60,38,18,.35),0 10px 18px rgba(60,38,18,.22);
+    border:2.6cqw solid #8a5a33;border-radius:14px;
+    box-shadow:inset 0 0 0 2px rgba(90,58,30,.45),inset 0 6px 18px rgba(90,58,30,.35);
+    padding:4.6cqw 3.6cqw}
+  .cork-grid{display:grid;height:100%;
+    grid-template-columns:repeat(var(--cork-cols,5),minmax(0,1fr));
+    grid-template-rows:repeat(var(--cork-rows,2),minmax(0,1fr));
+    gap:3.4cqw 2.6cqw}
+  .cork-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;
+    background:#fffdf7;color:#3d3226;padding:1.1cqw 1.1cqw 1.3cqw;text-decoration:none;
+    box-shadow:0 .8cqw 1.8cqw rgba(60,38,18,.35),0 2.4cqw 4cqw rgba(60,38,18,.2);
     transform:rotate(var(--tilt,0deg))}
   a.cork-card:active{opacity:.92}
-  .cork-pin{position:absolute;top:-8px;left:50%;z-index:2;width:17px;height:17px;
+  .cork-card{-webkit-user-drag:none}
+  .cork-card img{-webkit-user-drag:none;pointer-events:none}
+  .cork-pin{position:absolute;top:-1.5cqw;left:50%;z-index:2;width:3.4cqw;height:3.4cqw;
     border-radius:50%;transform:translateX(-50%);
     background:radial-gradient(circle at 35% 30%,#ffb3b3,#d92b2b 58%,#9c1212);
-    box-shadow:0 3px 5px rgba(60,20,10,.45),inset 0 -2px 3px rgba(0,0,0,.25)}
+    box-shadow:0 .6cqw 1cqw rgba(60,20,10,.45),inset 0 -.4cqw .6cqw rgba(0,0,0,.25)}
   .cork-grid .cork-card:nth-child(4n+2) .cork-pin{
     background:radial-gradient(circle at 35% 30%,#b3d9ff,#1f6fd6 58%,#124a94)}
   .cork-grid .cork-card:nth-child(4n+3) .cork-pin{
     background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8a812 58%,#a87408)}
-  /* 4枚に1枚は画鋲ではなくテープ留め */
+  /* 4枚に1枚は画鋲ではなくテープ留め（上下直線・左右ギザギザ） */
   .cork-grid .cork-card:nth-child(4n) .cork-pin{
-    top:-10px;width:58px;height:18px;border-radius:2px;
+    top:-1.9cqw;width:11cqw;height:3.4cqw;border-radius:0;
     transform:translateX(-50%) rotate(-4deg);
-    background:rgba(246,225,168,.88);
-    clip-path:polygon(6% 0,94% 0,97% 14%,93% 28%,100% 42%,95% 55%,99% 70%,94% 84%,97% 100%,5% 100%,1% 86%,6% 72%,0 58%,4% 44%,1% 30%,7% 16%);
+    background:rgba(246,225,168,.92);
+    clip-path:polygon(7% 0,93% 0,97% 16%,92% 30%,100% 46%,94% 60%,99% 76%,93% 88%,96% 100%,6% 100%,1% 86%,7% 70%,0 54%,5% 40%,1% 24%,8% 12%);
     box-shadow:none;
-    filter:drop-shadow(0 2px 2px rgba(60,38,18,.35))}
-  .cork-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9e2d4}
-  .cork-thumb-ph{width:100%;aspect-ratio:4/3;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:4px;background:#f3ead9;color:#8a6d45}
-  .cork-thumb-ph .ph-icon{font-size:34px;line-height:1}
-  .cork-thumb-ph .ph-label{font-size:11px;font-weight:700}
-  .cork-title{font-size:13px;font-weight:700;line-height:1.45;margin-top:8px;
+    filter:drop-shadow(0 .5cqw .5cqw rgba(60,38,18,.35))}
+  .cork-thumb{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;display:block;background:#e9e2d4}
+  .cork-thumb-ph{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:.6cqw;background:#f3ead9;color:#8a6d45;overflow:hidden}
+  .cork-thumb-ph .ph-icon{font-size:6cqw;line-height:1}
+  .cork-thumb-ph .ph-label{font-size:2.1cqw;font-weight:700;white-space:nowrap}
+  .cork-title{flex:none;font-size:2.5cqw;font-weight:700;line-height:1.3;margin-top:1cqw;
     overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;
     -webkit-box-orient:vertical;overflow:hidden}
-  .cork-meta{font-size:11.5px;color:#8a7a66;margin-top:4px;overflow-wrap:anywhere}
-  .cork-empty{background:rgba(255,253,247,.92);border-radius:4px;padding:20px 16px;
-    text-align:center;color:#7a6448;font-size:14px;
-    box-shadow:0 3px 7px rgba(60,38,18,.3)}
-  @media (max-width:380px){
-    .cork-board{border-width:8px;padding:20px 11px 24px}
-    .cork-grid{gap:20px 12px}
-  }
+  .cork-meta{flex:none;font-size:2cqw;line-height:1.3;color:#8a7a66;margin-top:.5cqw;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cork-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(255,253,247,.92);border-radius:4px;padding:4cqw;text-align:center;
+    color:#7a6448;font-size:3.6cqw;line-height:1.7;
+    box-shadow:0 .8cqw 1.8cqw rgba(60,38,18,.3)}
+  .cork-controls{position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:6px}
+  .cork-controls button{border:1px solid rgba(90,58,30,.35);background:rgba(255,253,247,.92);
+    color:#5a4028;border-radius:999px;min-width:36px;height:36px;padding:0 12px;
+    font-size:15px;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(60,38,18,.3);
+    cursor:pointer;touch-action:manipulation}
+  .cork-controls button:active{transform:scale(.96)}
+  .cork-hint{position:absolute;left:8px;bottom:8px;z-index:5;pointer-events:none;
+    background:rgba(60,38,18,.55);color:#fff8ec;border-radius:999px;
+    padding:4px 10px;font-size:11px;font-weight:700}
 </style>
 </head>
 <body data-theme="cute-blue" data-cute-color="blue">
@@ -2666,7 +2685,7 @@ try {
         <li><b>招待コード</b>を教えれば友達が参加できます</li>
         <li>投稿する時に<b>複数のルームへ同時投稿</b>できます</li>
         <li>投稿は24時間で消えずに貯まります。<b>1日の区切りは朝5時</b>で、過去分はカレンダーから日付を選んで見返せます</li>
-        <li><b>「📌 まとめ」</b>を押すと、今週（月〜日）／直近30日間の投稿がコルクボードに貼られたみたいに並びます。週の目標は1人10投稿で、進み具合も見られます</li>
+        <li><b>「📌 まとめ」</b>を押すと、今週（月〜日）／直近30日間の投稿が横長のコルクボードに小さくたくさん貼られたみたいに並びます。ピンチや＋ボタンで拡大して読めます。週の目標は1人10投稿で、進み具合も見られます</li>
       </ul>
     </div>
 
@@ -3946,6 +3965,42 @@ function weeklyGoalHtml(weekPosts) {
     (rows ? '<div class="goal-members">' + rows + "</div>" : "") +
     "</div>";
 }
+
+/* コルクボードのズーム/パン。view={z:倍率,x,y:移動量px}。
+   全体表示(z=1)では原点固定、拡大時はボード端より外へ行かないよう制限する */
+var CORK_ZOOM_MIN = 1, CORK_ZOOM_MAX = 3.5;
+var corkView = { z: 1, x: 0, y: 0 };
+function corkClampView(view, vw, vh) {
+  var z = Math.min(CORK_ZOOM_MAX, Math.max(CORK_ZOOM_MIN, view.z));
+  return {
+    z: z,
+    x: Math.min(0, Math.max(vw - vw * z, view.x)),
+    y: Math.min(0, Math.max(vh - vh * z, view.y))
+  };
+}
+/* 点(cx,cy)の下にあるボード上の位置を固定したまま倍率を変える */
+function corkZoomAt(view, cx, cy, newZ, vw, vh) {
+  var z = Math.min(CORK_ZOOM_MAX, Math.max(CORK_ZOOM_MIN, newZ));
+  var px = (cx - view.x) / view.z, py = (cy - view.y) / view.z;
+  return corkClampView({ z: z, x: cx - px * z, y: cy - py * z }, vw, vh);
+}
+/* 枚数に応じた列数（横長ボードに小さくたくさん貼る） */
+function corkCols(n) {
+  if (n <= 4) return 4;
+  if (n <= 10) return 5;
+  if (n <= 18) return 6;
+  if (n <= 28) return 7;
+  if (n <= 40) return 8;
+  if (n <= 60) return 10;
+  return 12;
+}
+function applyCorkView() {
+  var vp = $("corkViewport"), stage = $("corkStage");
+  if (!vp || !stage) return;
+  corkView = corkClampView(corkView, vp.clientWidth, vp.clientHeight);
+  stage.style.transform = "translate(" + corkView.x + "px," + corkView.y + "px) scale(" + corkView.z + ")";
+}
+function resetCorkView() { corkView = { z: 1, x: 0, y: 0 }; applyCorkView(); }
 function openSummary() {
   if (!currentRoom) return;
   summaryOpen = true;
@@ -3953,6 +4008,7 @@ function openSummary() {
   $("view-playlist").classList.add("hidden");
   $("view-summary").classList.remove("hidden");
   $("summaryRoomName").textContent = currentRoom.name;
+  corkView = { z: 1, x: 0, y: 0 };
   window.scrollTo({ top: 0 });
   renderSummary();
 }
@@ -3979,7 +4035,7 @@ function corkCardHtml(p, i, reactionCount) {
   var link = p.url || p.image_url;
   var style = ' style="--tilt:' + tilt + 'deg"';
   return link
-    ? '<a class="cork-card" href="' + esc(link) + '" target="_blank" rel="noopener"' + style + ">" + inner + "</a>"
+    ? '<a class="cork-card" draggable="false" href="' + esc(link) + '" target="_blank" rel="noopener"' + style + ">" + inner + "</a>"
     : '<div class="cork-card"' + style + ">" + inner + "</div>";
 }
 function renderSummary() {
@@ -4030,13 +4086,26 @@ function renderSummary() {
     ? '<p class="summary-best">🏆 一番反応が多かったのは <b>「' + esc(best.title) + '」</b>（' +
       esc(best.member_name) + "、反応 " + bestCount + "）</p>"
     : "";
-  var board = posts.length
-    ? '<div class="cork-board"><div class="cork-grid">' +
+  var cols = corkCols(posts.length);
+  var rows = Math.max(1, Math.ceil(posts.length / cols));
+  var boardInner = posts.length
+    ? '<div class="cork-grid">' +
         posts.map(function (p, i) { return corkCardHtml(p, i, perPost[p.id] || 0); }).join("") +
-        "</div></div>"
-    : '<div class="cork-board"><div class="cork-empty">この期間の投稿はまだありません。<br>ルームに戻って最初の1枚を貼ってください 📌</div></div>';
+        "</div>"
+    : '<div class="cork-empty">この期間の投稿はまだありません。<br>ルームに戻って最初の1枚を貼ってください 📌</div>';
+  var board = '<div class="cork-viewport" id="corkViewport">' +
+    '<div class="cork-board" id="corkStage" style="--cork-cols:' + cols + ";--cork-rows:" + rows + '">' +
+    boardInner + "</div>" +
+    '<div class="cork-controls">' +
+      '<button type="button" data-cork-act="out" aria-label="縮小">−</button>' +
+      '<button type="button" data-cork-act="reset">全体表示</button>' +
+      '<button type="button" data-cork-act="in" aria-label="拡大">＋</button>' +
+    "</div>" +
+    '<div class="cork-hint">ピンチで拡大・ドラッグで移動</div>' +
+    "</div>";
   var goalHtml = summaryRange === "month" ? "" : weeklyGoalHtml(posts);
   $("summaryArea").innerHTML = goalHtml + stats + bestHtml + board;
+  applyCorkView(); /* 20秒自動更新の再描画でもズーム位置を保つ */
 }
 $("summaryBtn").addEventListener("click", openSummary);
 $("summaryBackBtn").addEventListener("click", closeSummary);
@@ -4044,8 +4113,123 @@ $("summaryToggle").addEventListener("click", function (e) {
   var b = e.target.closest("[data-summary-range]");
   if (!b) return;
   summaryRange = b.getAttribute("data-summary-range") === "month" ? "month" : "week";
+  corkView = { z: 1, x: 0, y: 0 };
   renderSummary();
 });
+
+/* コルクボードのジェスチャ（ピンチ/ドラッグ/ホイール/ボタン）。
+   summaryArea への委任なので、再描画されても配線が切れない */
+var corkPointers = {};   /* pointerId -> {x,y}（ビューポート内座標） */
+var corkGesture = null;  /* 進行中のドラッグ/ピンチの開始状態 */
+var corkSuppressClickUntil = 0;
+function corkLocalPoint(e, vp) {
+  var r = vp.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+$("summaryArea").addEventListener("pointerdown", function (e) {
+  var vp = e.target.closest ? e.target.closest("#corkViewport") : null;
+  if (!vp || (e.target.closest && e.target.closest(".cork-controls"))) return;
+  var pt = corkLocalPoint(e, vp);
+  corkPointers[e.pointerId] = pt;
+  try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+  var ids = Object.keys(corkPointers);
+  if (ids.length === 1) {
+    corkGesture = { type: "drag", startX: pt.x, startY: pt.y,
+      view: { z: corkView.z, x: corkView.x, y: corkView.y }, moved: 0 };
+  } else if (ids.length === 2) {
+    var a = corkPointers[ids[0]], b = corkPointers[ids[1]];
+    corkGesture = { type: "pinch",
+      startDist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      startCx: (a.x + b.x) / 2, startCy: (a.y + b.y) / 2,
+      view: { z: corkView.z, x: corkView.x, y: corkView.y }, moved: 999 };
+  }
+});
+$("summaryArea").addEventListener("pointermove", function (e) {
+  if (!corkPointers[e.pointerId] || !corkGesture) return;
+  var vp = $("corkViewport");
+  if (!vp) return;
+  var pt = corkLocalPoint(e, vp);
+  corkPointers[e.pointerId] = pt;
+  var vw = vp.clientWidth, vh = vp.clientHeight;
+  if (corkGesture.type === "drag") {
+    var dx = pt.x - corkGesture.startX, dy = pt.y - corkGesture.startY;
+    corkGesture.moved = Math.max(corkGesture.moved, Math.hypot(dx, dy));
+    if (corkView.z > 1) {
+      corkView = corkClampView({ z: corkGesture.view.z,
+        x: corkGesture.view.x + dx, y: corkGesture.view.y + dy }, vw, vh);
+      applyCorkView();
+    }
+  } else if (corkGesture.type === "pinch") {
+    var ids = Object.keys(corkPointers);
+    if (ids.length < 2) return;
+    var a = corkPointers[ids[0]], b = corkPointers[ids[1]];
+    var dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    var cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    var g = corkGesture;
+    var newZ = Math.min(CORK_ZOOM_MAX, Math.max(CORK_ZOOM_MIN,
+      g.view.z * dist / g.startDist));
+    /* 開始時に指の中心の下にあったボード上の点を、今の中心の下に保つ */
+    var px = (g.startCx - g.view.x) / g.view.z;
+    var py = (g.startCy - g.view.y) / g.view.z;
+    corkView = corkClampView({ z: newZ, x: cx - px * newZ, y: cy - py * newZ }, vw, vh);
+    applyCorkView();
+  }
+});
+function corkPointerEnd(e) {
+  if (!corkPointers[e.pointerId]) return;
+  delete corkPointers[e.pointerId];
+  if (corkGesture && corkGesture.moved > 8) {
+    /* ドラッグ/ピンチ直後のクリックでリンクが開かないようにする */
+    corkSuppressClickUntil = Date.now() + 350;
+  }
+  var ids = Object.keys(corkPointers);
+  if (!ids.length) { corkGesture = null; return; }
+  /* ピンチから指が1本残ったら、その位置からドラッグに切り替える */
+  var pt = corkPointers[ids[0]];
+  corkGesture = { type: "drag", startX: pt.x, startY: pt.y,
+    view: { z: corkView.z, x: corkView.x, y: corkView.y }, moved: 999 };
+}
+$("summaryArea").addEventListener("pointerup", corkPointerEnd);
+$("summaryArea").addEventListener("pointercancel", corkPointerEnd);
+$("summaryArea").addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest("[data-cork-act]") : null;
+  if (btn) {
+    var vp = $("corkViewport");
+    if (!vp) return;
+    var act = btn.getAttribute("data-cork-act");
+    if (act === "reset") { resetCorkView(); return; }
+    var factor = act === "in" ? 1.45 : 1 / 1.45;
+    corkView = corkZoomAt(corkView, vp.clientWidth / 2, vp.clientHeight / 2,
+      corkView.z * factor, vp.clientWidth, vp.clientHeight);
+    applyCorkView();
+    return;
+  }
+  if (Date.now() < corkSuppressClickUntil &&
+      e.target.closest && e.target.closest("#corkViewport")) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);
+$("summaryArea").addEventListener("wheel", function (e) {
+  var vp = e.target.closest ? e.target.closest("#corkViewport") : null;
+  if (!vp) return;
+  e.preventDefault();
+  var pt = corkLocalPoint(e, vp);
+  var factor = Math.exp(-e.deltaY * 0.0016);
+  corkView = corkZoomAt(corkView, pt.x, pt.y, corkView.z * factor,
+    vp.clientWidth, vp.clientHeight);
+  applyCorkView();
+}, { passive: false });
+$("summaryArea").addEventListener("dblclick", function (e) {
+  var vp = e.target.closest ? e.target.closest("#corkViewport") : null;
+  if (!vp || (e.target.closest && e.target.closest(".cork-controls"))) return;
+  e.preventDefault();
+  var pt = corkLocalPoint(e, vp);
+  var target = corkView.z > 1.05 ? 1 : 2.2;
+  corkView = corkZoomAt(corkView, pt.x, pt.y, target, vp.clientWidth, vp.clientHeight);
+  applyCorkView();
+});
+window.addEventListener("resize", function () { if (summaryOpen) applyCorkView(); });
 
 /* ===== 共有プレイリスト＋YouTube一括再生 =====
    テーブル（playlists / playlist_items）と Edge Function（yt-search）が
