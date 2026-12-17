@@ -2188,7 +2188,7 @@
   /* でかいコルクボード（固定キャンバス座標系、横長）を画面幅に収めて全体表示し、
      ピンチ/ドラッグでズーム・パンする。カードは実寸固定で、投稿のたびに
      1枚ずつまばらに貼られていく。大きさはすべてキャンバス座標のpx */
-  .cork-viewport{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;
+  .cork-viewport{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;margin-top:10px;
     border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;
     background:#a97c4c;
     box-shadow:0 14px 32px rgba(70,44,20,.35),0 3px 8px rgba(70,44,20,.25);cursor:grab}
@@ -2472,7 +2472,6 @@ try {
         <div class="room-bar">
           <button class="back" id="backBtn">← 一覧</button>
           <h3 id="roomTitle">ルーム</h3>
-          <button class="invite-btn" id="summaryBtn" type="button">📌 まとめ</button>
           <button class="invite-btn" id="playlistsBtn" type="button">🎵 プレイリスト</button>
           <button class="invite-btn" id="inviteBtn" type="button">招待</button>
         </div>
@@ -2483,6 +2482,7 @@ try {
         <div class="filter-bar" id="filterBar">
           <button class="chip active" data-filter="all" type="button">すべて<span class="n" id="filterAllCount"></span></button>
           <button class="chip" data-filter="unseen" type="button">まだ聞いてない・見てない<span class="n" id="filterUnseenCount"></span></button>
+          <button class="chip summary-chip" id="summaryBtn" type="button">📌 まとめ</button>
         </div>
       </div>
 
@@ -3481,7 +3481,7 @@ function renderRoomView() {
   var tKey = todayKey();
   var todayPosts = roomPosts.filter(function (p) { return dateKey(p.created_at) === tKey; });
   var unseenPosts = todayPosts.filter(function (p) { return isUnseen(p, maps.marks[p.id] || []); });
-  Array.prototype.forEach.call(document.querySelectorAll("#filterBar .chip"), function (el) {
+  Array.prototype.forEach.call(document.querySelectorAll("#filterBar .chip[data-filter]"), function (el) {
     el.classList.toggle("active", (el.getAttribute("data-filter") === "unseen") === onlyUnseen);
   });
   $("filterAllCount").textContent = todayPosts.length ? todayPosts.length : "";
@@ -4382,7 +4382,7 @@ function renderSummary() {
       " 枚まで貼っています（上限を超えた " + selection.hidden +
       " 枚は貼られていません。集計には含まれます）</p>"
     : "";
-  $("summaryArea").innerHTML = goalHtml + stats + bestHtml + board + pinNote;
+  $("summaryArea").innerHTML = board + pinNote + goalHtml + stats + bestHtml;
   applyCorkView(); /* 20秒自動更新の再描画でもズーム位置を保つ */
 }
 $("summaryBtn").addEventListener("click", openSummary);
